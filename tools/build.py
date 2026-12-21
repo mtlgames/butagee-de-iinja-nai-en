@@ -1,6 +1,6 @@
-"""build.py: unpack the original disc (if needed) and rebuild build/butagee_en.bin + .cue.
+"""build.py: unpack the original disc (if needed), patch it (tools/insert.py) and build build/butagee_en.bin + .cue.
 
-Phase 3 is an identity build: unpack with dumpsxiso (relative paths in XML) and repack with mkpsxiso with no edits.
+--identity repacks with no edits; --marker, --ruler and --qa write build/marker.bin + .cue for measuring boxes.
 Calls check_rom.check() first so a wrong or missing dump fails immediately.
 """
 import argparse
@@ -90,8 +90,35 @@ def unpack(force=False, out_dir=DISC_ORIG, xml_path=DISC_ORIG_XML, rom_cue=ROM_C
     return out_dir, xml_path
 
 
-def build(out_bin=OUT_BIN, out_cue=OUT_CUE, identity=False, force_unpack=False, quiet=False):
-    """Check the original dump, ensure it is unpacked, and repack the disc image."""
+def write_patched_tree(files, tree):
+    """Write the changed files into tree and an XML that takes them from there and the rest from disc_orig."""
+    if tree.exists():
+        shutil.rmtree(tree)
+    doc = ET.parse(DISC_ORIG_XML)
+    left = dict(files)
+
+    def walk(elem, prefix):
+        for child in elem:
+            path = prefix + child.get("name", "")
+            if child.tag == "dir":
+                walk(child, path + "/")
+            elif child.tag == "file" and path in left:
+                out = tree / path
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_bytes(left.pop(path))
+                child.set("source", f"{tree.name}/{path}")
+
+    walk(doc.getroot().find("track/directory_tree"), "")
+    if left:
+        raise ValueError(f"not on the disc: {sorted(left)}")
+    xml = tree.with_suffix(".xml")
+    doc.write(xml, encoding="utf-8")
+    verify_xml_relative(xml)
+    return xml
+
+
+def build(out_bin=OUT_BIN, out_cue=OUT_CUE, identity=False, force_unpack=False, quiet=False, texts=None):
+    """Check the original dump, ensure it is unpacked, patch it (texts: {id: English}, default script/) and repack."""
     t0 = time.monotonic()
     check_rom.check()
     unpack(force=force_unpack, quiet=quiet)
@@ -101,11 +128,19 @@ def build(out_bin=OUT_BIN, out_cue=OUT_CUE, identity=False, force_unpack=False, 
     out_bin.parent.mkdir(parents=True, exist_ok=True)
     out_cue.parent.mkdir(parents=True, exist_ok=True)
 
+    xml = DISC_ORIG_XML
+    if not identity:
+        import insert  # needs Pillow and armips; the identity build doesn't
+        files, bank = insert.patched_files(texts if texts is not None else insert.script_texts(),
+                                           tmp=WORK_DIR / f"asm_{out_bin.stem}")
+        print(f"patched {len(files)} files, string bank {bank} B")
+        xml = write_patched_tree(files, WORK_DIR / f"disc_{out_bin.stem}")
+
     mkpsxiso = _find_tool("mkpsxiso")
     cmd = [str(mkpsxiso), "-y"]
     if quiet:
         cmd.append("-q")
-    cmd += ["-o", str(out_bin), "-c", str(out_cue), str(DISC_ORIG_XML)]
+    cmd += ["-o", str(out_bin), "-c", str(out_cue), str(xml)]
     subprocess.run(cmd, cwd=ROOT, check=True)
 
     got_size = out_bin.stat().st_size
@@ -128,12 +163,23 @@ def build(out_bin=OUT_BIN, out_cue=OUT_CUE, identity=False, force_unpack=False, 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--identity", action="store_true", help="verify output matches rom.sha1 byte-for-byte")
+    ap.add_argument("--marker", action="store_true", help="QA: every string shows its [file offset]")
+    ap.add_argument("--ruler", action="store_true", help="QA: every string is 1234567890... to measure its box")
+    ap.add_argument("--qa", action="append", default=[], metavar="ID=TEXT", help="QA: override one string (repeatable)")
     ap.add_argument("--unpack", action="store_true", help="force re-unpacking work/disc_orig from the original disc")
     ap.add_argument("--out-bin", type=Path, default=OUT_BIN, help="output .bin path")
     ap.add_argument("--out-cue", type=Path, default=OUT_CUE, help="output .cue path")
     ap.add_argument("--quiet", "-q", action="store_true", help="suppress tool progress output")
     args = ap.parse_args()
+    texts = None
+    if args.marker or args.ruler or args.qa:
+        import insert
+        texts = insert.marker_texts(args.ruler) if args.marker or args.ruler else insert.script_texts()
+        texts.update((k, v.replace("\\n", "\n")) for k, v in (q.split("=", 1) for q in args.qa))
+        if args.out_bin == OUT_BIN:  # never leave a QA image where the real build belongs
+            args.out_bin, args.out_cue = BUILD_DIR / "marker.bin", BUILD_DIR / "marker.cue"
     build(
+        texts=texts,
         out_bin=args.out_bin,
         out_cue=args.out_cue,
         identity=args.identity,

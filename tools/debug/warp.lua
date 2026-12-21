@@ -129,6 +129,10 @@ local last
 
 L.on_frame(function(n)
   cheats()
+  -- shots.py: AFTER="8 right;40 -" is pressed once from frame AFTER_AT
+  if AFTER and n == AFTER_AT then
+    for frames, keys in AFTER:gmatch("(%d+) ([^;]+)") do L.press(keys, tonumber(frames)) end
+  end
   if stage == 0 and peek32(SAFE_ADDR) == SAFE_VAL then
     if def.mode == "title" then
       for _, step in ipairs(def.route) do L.press(step[1], step[2]) end
