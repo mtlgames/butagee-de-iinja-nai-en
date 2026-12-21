@@ -10,5 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CUE = "rom/'Butagee' de Iinja Nai (Japan).cue"
 smoke = subprocess.list2cmdline([sys.executable, "-X", "utf8", f"{SCRIPTS}/emu.py", CUE,
                                  "--out", "work/qa/smoke", "--frames", "2600", "--smoke"])
+smoke = smoke.replace("\\", "/")  # doctor.py may run it through sh, which eats backslashes
 sys.exit(subprocess.run([sys.executable, "-X", "utf8", f"{SCRIPTS}/doctor.py", ".", "--guard", "--smoke", smoke],
                         cwd=ROOT).returncode)
