@@ -13,8 +13,8 @@
    "ptr:0x80014a88"
   ],
   "jp": "エントリ～",
-  "en": "",
-  "status": "todo",
+  "en": "{c:90}Entry",
+  "status": "done",
   "notes": ""
  },
  {
@@ -30,8 +30,8 @@
    "ptr:0x80014a60"
   ],
   "jp": "グレ～ド",
-  "en": "",
-  "status": "todo",
+  "en": "{c:90}Grade",
+  "status": "done",
   "notes": ""
  },
  {
@@ -47,8 +47,8 @@
    "ptr:0x80014a64"
   ],
   "jp": "　コ～ス",
-  "en": "",
-  "status": "todo",
+  "en": "{c:90}Course",
+  "status": "done",
   "notes": ""
  },
  {
@@ -64,8 +64,8 @@
    "ptr:0x80014a68"
   ],
   "jp": "レ～スする",
-  "en": "",
-  "status": "todo",
+  "en": "{c:90}Start Race",
+  "status": "done",
   "notes": ""
  },
  {
@@ -81,8 +81,8 @@
    "ptr:0x80014a6c"
   ],
   "jp": "すべてＯＫ",
-  "en": "",
-  "status": "todo",
+  "en": "{c:90}All OK",
+  "status": "done",
   "notes": ""
  },
  {
@@ -98,8 +98,8 @@
    "ptr:0x80014a70"
   ],
   "jp": "　なし",
-  "en": "",
-  "status": "todo",
+  "en": "{c:76}None",
+  "status": "done",
   "notes": ""
  },
  {
@@ -115,8 +115,8 @@
    "ptr:0x80014a74"
   ],
   "jp": "　１豚",
-  "en": "",
-  "status": "todo",
+  "en": "{c:76}1 Pig",
+  "status": "done",
   "notes": ""
  },
  {
@@ -132,8 +132,8 @@
    "ptr:0x80014a78"
   ],
   "jp": "　２豚",
-  "en": "",
-  "status": "todo",
+  "en": "{c:76}2 Pigs",
+  "status": "done",
   "notes": ""
  },
  {
@@ -149,8 +149,8 @@
    "ptr:0x80014a7c"
   ],
   "jp": "　３豚",
-  "en": "",
-  "status": "todo",
+  "en": "{c:76}3 Pigs",
+  "status": "done",
   "notes": ""
  },
  {
@@ -166,8 +166,8 @@
    "ptr:0x80014a80"
   ],
   "jp": "　４豚",
-  "en": "",
-  "status": "todo",
+  "en": "{c:76}4 Pigs",
+  "status": "done",
   "notes": ""
  },
  {
@@ -183,8 +183,8 @@
    "ptr:0x80014a84"
   ],
   "jp": "　ＯＫ",
-  "en": "",
-  "status": "todo",
+  "en": "{c:76}OK",
+  "status": "done",
   "notes": ""
  },
  {
@@ -200,8 +200,8 @@
    "ptr:0x80014a8c"
   ],
   "jp": "パスワ～ド",
-  "en": "",
-  "status": "todo",
+  "en": "Password",
+  "status": "done",
   "notes": ""
  },
  {
@@ -217,8 +217,8 @@
    "ptr:0x80014a90"
   ],
   "jp": "さくせん",
-  "en": "",
-  "status": "todo",
+  "en": "{c:90}Strategy",
+  "status": "done",
   "notes": ""
  },
  {
@@ -234,8 +234,8 @@
    "ptr:0x80014a94"
   ],
   "jp": "ポイントクリア",
-  "en": "",
-  "status": "todo",
+  "en": "{c:126}Clear Points",
+  "status": "done",
   "notes": ""
  },
  {
@@ -251,8 +251,8 @@
    "lui:0x800498c0"
   ],
   "jp": "豚エントリ～の",
-  "en": "",
-  "status": "todo",
+  "en": "Pig entries are now",
+  "status": "done",
   "notes": ""
  },
  {
@@ -268,8 +268,8 @@
    "lui:0x800498e4"
   ],
   "jp": "うけつけちゅうです！",
-  "en": "",
-  "status": "todo",
+  "en": "being accepted!",
+  "status": "done",
   "notes": ""
  },
  {
@@ -285,8 +285,8 @@
    "lui:0x800498b0"
   ],
   "jp": "豚エントリ～へんこう",
-  "en": "",
-  "status": "todo",
+  "en": "Change Pig Entries",
+  "status": "done",
   "notes": ""
  },
  {
@@ -302,8 +302,8 @@
    "lui:0x8004af0c"
   ],
   "jp": "タイトルにもどるとエントリ～",
-  "en": "",
-  "status": "todo",
+  "en": "Your entry data will be lost if",
+  "status": "done",
   "notes": ""
  },
  {
@@ -319,8 +319,8 @@
    "lui:0x8004af44"
   ],
   "jp": "したデ～タがきえてしまいますが",
-  "en": "",
-  "status": "todo",
+  "en": "you return to the title screen.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -336,8 +336,8 @@
    "lui:0x8004af7c"
   ],
   "jp": "よろしいですか？（はい／いいえ）",
-  "en": "",
-  "status": "todo",
+  "en": "Is that OK?{x:144}({x:166}Yes{x:200}/{x:232}No  )",
+  "status": "done",
   "notes": ""
  },
  {
@@ -353,8 +353,8 @@
    "lui:0x8004b9dc"
   ],
   "jp": "メモリ～カ～ドをチェックします．　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Checking the Memory Card.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -370,8 +370,8 @@
    "lui:0x8004b9ec"
   ],
   "jp": "メモリ～カ～ドがささっていません　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "There is no Memory Card inserted.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -387,8 +387,8 @@
    "lui:0x8004b9fc"
   ],
   "jp": "メモリ～カ～ドこわれています！　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The Memory Card is damaged!",
+  "status": "done",
   "notes": ""
  },
  {
@@ -404,8 +404,8 @@
    "lui:0x8004ba0c"
   ],
   "jp": "このメモリ～カ～ドはフォ～マット　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "This Memory Card has not",
+  "status": "done",
   "notes": ""
  },
  {
@@ -421,8 +421,8 @@
    "lui:0x8004ba44"
   ],
   "jp": "されてません．フォ～マットをして　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "been formatted. Please",
+  "status": "done",
   "notes": ""
  },
  {
@@ -438,8 +438,8 @@
    "lui:0x8004ba7c"
   ],
   "jp": "からしようしてください．　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "format it before use.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -455,8 +455,8 @@
    "lui:0x8004bab4"
   ],
   "jp": "フォ～マットしています．　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Formatting.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -472,8 +472,8 @@
    "lui:0x8004bac4"
   ],
   "jp": "フォ～マットにしっぱいしました．　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Formatting failed.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -489,8 +489,8 @@
    "lui:0x8004baf8"
   ],
   "jp": "ロ～ドするエントリ～デ～タを　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Checking for entry data",
+  "status": "done",
   "notes": ""
  },
  {
@@ -506,8 +506,8 @@
    "lui:0x8004bb30"
   ],
   "jp": "チェックしています．　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "to load.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -523,8 +523,8 @@
    "lui:0x8004bc24"
   ],
   "jp": "エントリ～するための豚デ～タが　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "There is no pig data for entry",
+  "status": "done",
   "notes": ""
  },
  {
@@ -540,8 +540,8 @@
    "lui:0x8004bc58"
   ],
   "jp": "ありません．　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "on this card.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -557,8 +557,8 @@
    "lui:0x8004bcb4"
   ],
   "jp": "どの豚をエントリ～しますか？　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Which pig would you like to enter?",
+  "status": "done",
   "notes": ""
  },
  {
@@ -574,8 +574,8 @@
    "lui:0x8004bd10"
   ],
   "jp": "プレイじかん　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Play Time",
+  "status": "done",
   "notes": ""
  },
  {
@@ -591,8 +591,8 @@
    "lui:0x8004bd54"
   ],
   "jp": "　　　じかん　　ふん　　びょう",
-  "en": "",
-  "status": "todo",
+  "en": "　　　h {x:68}{x:68}　　m {x:122}　　s",
+  "status": "done",
   "notes": ""
  },
  {
@@ -608,8 +608,8 @@
    "lui:0x8004c140"
   ],
   "jp": "ほかのゲ～ムのファイルです．　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "This file is from another game.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -625,8 +625,8 @@
    "lui:0x8004c184"
   ],
   "jp": "なにもデ～タがはいっていません．　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "There is no data here.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -642,8 +642,8 @@
    "lui:0x8004c1b8"
   ],
   "jp": "この豚をエントリ～しますか？　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Enter this pig?",
+  "status": "done",
   "notes": ""
  },
  {
@@ -659,8 +659,8 @@
    "lui:0x8004c1ec"
   ],
   "jp": "　　　　　　　（　はい／いいえ）　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "{x:126}({x:166}Yes{x:200}/{x:232}No  )",
+  "status": "done",
   "notes": ""
  },
  {
@@ -676,8 +676,8 @@
    "lui:0x8004c268"
   ],
   "jp": "豚デ～タをロ～ドします．　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Loading the pig data.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -693,8 +693,8 @@
    "lui:0x8004c290"
   ],
   "jp": "ロ～ドにしっぱいしました．　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Loading failed.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -710,8 +710,8 @@
    "lui:0x8004c2bc"
   ],
   "jp": "ロ～ドしています．　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Loading.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -727,8 +727,8 @@
    "lui:0x8004c2fc"
   ],
   "jp": "エントリ～をうけつけました！！　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Your entry has been accepted!!",
+  "status": "done",
   "notes": ""
  },
  {
@@ -744,8 +744,8 @@
    "lui:0x8004c324"
   ],
   "jp": "エントリ～うけつけにもどります．　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Returning to the entry screen.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -761,8 +761,8 @@
    "lui:0x8004c34c"
   ],
   "jp": "げんいんフメイのエラ～だぞ☆　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Whoa, it's a total mystery error☆",
+  "status": "done",
   "notes": ""
  }
 ]

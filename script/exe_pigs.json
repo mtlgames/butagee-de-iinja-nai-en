@@ -12,8 +12,8 @@
    "lui:0x8006aa80"
   ],
   "jp": "ナリタブ～",
-  "en": "",
-  "status": "todo",
+  "en": "Narita Boo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -27,8 +27,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "フジキントン",
-  "en": "",
-  "status": "todo",
+  "en": "Fuji Kinton",
+  "status": "done",
   "notes": ""
  },
  {
@@ -42,8 +42,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "サクラ",
-  "en": "",
-  "status": "todo",
+  "en": "Sakura",
+  "status": "done",
   "notes": ""
  },
  {
@@ -57,8 +57,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "マヤノピッグ",
-  "en": "",
-  "status": "todo",
+  "en": "Mayano Pig",
+  "status": "done",
   "notes": ""
  },
  {
@@ -72,8 +72,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "アナライロ～ス",
-  "en": "",
-  "status": "todo",
+  "en": "Anarai Roast",
+  "status": "done",
   "notes": ""
  },
  {
@@ -87,8 +87,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "ユ～リ～",
-  "en": "",
-  "status": "todo",
+  "en": "Yuri",
+  "status": "done",
   "notes": ""
  },
  {
@@ -102,8 +102,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "ブ～タリアン",
-  "en": "",
-  "status": "todo",
+  "en": "Bootalion",
+  "status": "done",
   "notes": ""
  },
  {
@@ -117,8 +117,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "ルリルリ",
-  "en": "",
-  "status": "todo",
+  "en": "Ruri-Ruri",
+  "status": "done",
   "notes": ""
  },
  {
@@ -132,8 +132,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "ブラックピッガ～",
-  "en": "",
-  "status": "todo",
+  "en": "Black Porker",
+  "status": "done",
   "notes": ""
  },
  {
@@ -147,8 +147,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "バブルトンフェロ～",
-  "en": "",
-  "status": "todo",
+  "en": "Bubble Pork Fellow",
+  "status": "done",
   "notes": ""
  },
  {
@@ -162,8 +162,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "ブ～ブ～Ｚ",
-  "en": "",
-  "status": "todo",
+  "en": "Boo Boo Z",
+  "status": "done",
   "notes": ""
  },
  {
@@ -177,8 +177,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "イチゴピンブ～",
-  "en": "",
-  "status": "todo",
+  "en": "Strawberry Pinkboo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -192,8 +192,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "レツアンドブ～",
-  "en": "",
-  "status": "todo",
+  "en": "Let's & Boo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -207,8 +207,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "スピ～ドブ～イ",
-  "en": "",
-  "status": "todo",
+  "en": "Speed Booy",
+  "status": "done",
   "notes": ""
  },
  {
@@ -222,8 +222,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "ツインタ～ブ",
-  "en": "",
-  "status": "todo",
+  "en": "Twin Turboo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -237,8 +237,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "マイネルブ～ト",
-  "en": "",
-  "status": "todo",
+  "en": "Meiner Boot",
+  "status": "done",
   "notes": ""
  },
  {
@@ -252,8 +252,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "ギガブン",
-  "en": "",
-  "status": "todo",
+  "en": "Giga Boon",
+  "status": "done",
   "notes": ""
  },
  {
@@ -267,8 +267,8 @@
   "group": "pig_name_all",
   "ptrs": [],
   "jp": "ピカブ～",
-  "en": "",
-  "status": "todo",
+  "en": "Pikaboo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -289,8 +289,8 @@
    "lui:0x8005f488"
   ],
   "jp": "ナリタブ～",
-  "en": "",
-  "status": "todo",
+  "en": "Narita Boo",
+  "status": "done",
   "notes": "Main 11 pig names (matches first 11 entries of pig_name_all)"
  },
  {
@@ -304,8 +304,8 @@
   "group": "pig_name_main",
   "ptrs": [],
   "jp": "フジキントン",
-  "en": "",
-  "status": "todo",
+  "en": "Fuji Kinton",
+  "status": "done",
   "notes": "Main 11 pig names (matches first 11 entries of pig_name_all)"
  },
  {
@@ -319,8 +319,8 @@
   "group": "pig_name_main",
   "ptrs": [],
   "jp": "サクラ",
-  "en": "",
-  "status": "todo",
+  "en": "Sakura",
+  "status": "done",
   "notes": "Main 11 pig names (matches first 11 entries of pig_name_all)"
  },
  {
@@ -334,8 +334,8 @@
   "group": "pig_name_main",
   "ptrs": [],
   "jp": "マヤノピッグ",
-  "en": "",
-  "status": "todo",
+  "en": "Mayano Pig",
+  "status": "done",
   "notes": "Main 11 pig names (matches first 11 entries of pig_name_all)"
  },
  {
@@ -349,8 +349,8 @@
   "group": "pig_name_main",
   "ptrs": [],
   "jp": "アナライロ～ス",
-  "en": "",
-  "status": "todo",
+  "en": "Anarai Roast",
+  "status": "done",
   "notes": "Main 11 pig names (matches first 11 entries of pig_name_all)"
  },
  {
@@ -364,8 +364,8 @@
   "group": "pig_name_main",
   "ptrs": [],
   "jp": "ユ～リ～",
-  "en": "",
-  "status": "todo",
+  "en": "Yuri",
+  "status": "done",
   "notes": "Main 11 pig names (matches first 11 entries of pig_name_all)"
  },
  {
@@ -379,8 +379,8 @@
   "group": "pig_name_main",
   "ptrs": [],
   "jp": "ブ～タリアン",
-  "en": "",
-  "status": "todo",
+  "en": "Bootalion",
+  "status": "done",
   "notes": "Main 11 pig names (matches first 11 entries of pig_name_all)"
  },
  {
@@ -394,8 +394,8 @@
   "group": "pig_name_main",
   "ptrs": [],
   "jp": "ルリルリ",
-  "en": "",
-  "status": "todo",
+  "en": "Ruri-Ruri",
+  "status": "done",
   "notes": "Main 11 pig names (matches first 11 entries of pig_name_all)"
  },
  {
@@ -409,8 +409,8 @@
   "group": "pig_name_main",
   "ptrs": [],
   "jp": "ブラックピッガ～",
-  "en": "",
-  "status": "todo",
+  "en": "Black Porker",
+  "status": "done",
   "notes": "Main 11 pig names (matches first 11 entries of pig_name_all)"
  },
  {
@@ -424,8 +424,8 @@
   "group": "pig_name_main",
   "ptrs": [],
   "jp": "バブルトンフェロ～",
-  "en": "",
-  "status": "todo",
+  "en": "Bubble Pork Fellow",
+  "status": "done",
   "notes": "Main 11 pig names (matches first 11 entries of pig_name_all)"
  },
  {
@@ -439,8 +439,8 @@
   "group": "pig_name_main",
   "ptrs": [],
   "jp": "ブ～ブ～Ｚ",
-  "en": "",
-  "status": "todo",
+  "en": "Boo Boo Z",
+  "status": "done",
   "notes": "Main 11 pig names (matches first 11 entries of pig_name_all)"
  }
 ]

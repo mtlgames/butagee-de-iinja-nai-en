@@ -15,11 +15,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "tools"))
 import extract
 import font
+import gfx
 from tbl import Table
 
 ASM = ROOT / "asm" / "text.asm"
 BOXES = ROOT / "docs" / "boxes.tsv"
 HOOK, HOOK_END = 0x80029F2C, 0x8002A6A8  # the draw routine plus the dead twin after it
+BANK = 0x6780  # file offset of the commentary table; asm/text.asm has the RAM address
 FONT_COPIES = 19
 FONT_AMI, FONT_OFF = "D/MAP/BUTACONF.AMI", 0x12E20 + 8 + 44 + 12
 
@@ -127,35 +129,42 @@ def check_pokes(entry, raw):
 
 
 class Bank:
-    """Long strings, after the hook code. 14-bit offsets, both bytes with bit 7 set so they are never NUL."""
+    """Long strings, in the unused tails of the commentary slots (77 B each, English fills about half). Offsets from
+    BANK are 14-bit, both bytes with bit 7 set so they are never NUL."""
 
-    def __init__(self):
-        self.data, self.seen = bytearray(), {}
+    def __init__(self, exe, free):
+        self.exe, self.free, self.seen, self.used = exe, free, {}, 0  # free: [[file offset, size]]
 
     def ref(self, raw):
         if raw not in self.seen:
-            self.seen[raw] = len(self.data)
-            self.data += raw + b"\0"
+            need = len(raw) + 1
+            fits = [f for f in self.free if f[1] >= need]
+            if not fits:
+                sys.exit(f"string bank full: no gap of {need} B left for {raw!r}")
+            gap = min(fits, key=lambda f: f[1])
+            self.exe[gap[0]:gap[0] + need] = raw + b"\0"
+            self.seen[raw] = gap[0] - BANK
+            gap[0], gap[1] = gap[0] + need, gap[1] - need
+            self.used += need
         off = self.seen[raw]
-        assert off < 0x4000
+        assert 0 <= off < 0x4000
         return bytes((1, 0x80 | off >> 7, 0x80 | off & 0x7F))
 
 
-def assemble(exe, widths, bank, tmp):
+def assemble(exe, widths, tmp):
     """Run armips over a copy of the EXE; return the patched bytes."""
     tmp.mkdir(parents=True, exist_ok=True)
-    out, wbin, bbin = tmp / "hook.exe", tmp / "widths.bin", tmp / "bank.bin"
+    out, wbin = tmp / "hook.exe", tmp / "widths.bin"
     out.write_bytes(exe)
     wbin.write_bytes(bytes(widths))
-    bbin.write_bytes(bank)
-    names = [("EXE_OUT", out), ("WIDTHS_BIN", wbin), ("BANK_BIN", bbin)]
+    names = [("EXE_OUT", out), ("WIDTHS_BIN", wbin)]
     cmd = [str(ROOT / "tools/armips/armips.exe" if sys.platform == "win32" else ROOT / "tools/armips/armips"),
            str(ASM), "-erroronwarning"]
     for name, path in names:
         cmd += ["-strequ", name, path.resolve().as_posix()]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
-        sys.exit(f"armips failed (bank {len(bank)} B):\n{r.stdout}{r.stderr}")
+        sys.exit(f"armips failed:\n{r.stdout}{r.stderr}")
     return out.read_bytes()
 
 
@@ -164,36 +173,50 @@ def patched_files(texts, tmp, disc=extract.DISC_ORIG):
     tbl = Table.load(extract.TBL_PATH)
     entries = {e["id"]: e for e in load_script()}
     files = {rel: bytearray((disc / rel).read_bytes()) for rel in (extract.EXE_REL, extract.MAP_REL)}
-    bank = Bank()
     widths, pix = font.load()
+    encoded = {}
     for sid, text in texts.items():
         e = entries[sid]
         if e["status"] == "data":
             raise ValueError(f"{sid} is data, not text")
         raw = encode_bios(e, text) if e["group"] in BIOS_GROUPS else encode(text, tbl, widths)
         check_pokes(e, raw)
-        if len(raw) >= e["slot_len"]:
-            if e["group"] in BIOS_GROUPS | IN_SLOT:
-                raise ValueError(f"{sid}: {len(raw)} B does not fit its {e['slot_len']} B slot")
-            raw = bank.ref(raw)
-        off = int(e["off"], 16)
-        files[e["file"]][off:off + e["slot_len"]] = raw.ljust(e["slot_len"], b"\0")
+        if len(raw) >= e["slot_len"] and e["group"] in BIOS_GROUPS | IN_SLOT:
+            raise ValueError(f"{sid}: {len(raw)} B does not fit its {e['slot_len']} B slot")
+        encoded[sid] = raw
 
-    files[extract.EXE_REL] = assemble(bytes(files[extract.EXE_REL]), widths, bytes(bank.data), tmp)
+    free = []
+    for sid, raw in encoded.items():
+        if entries[sid]["group"] == "commentary":
+            off, slot = int(entries[sid]["off"], 16), entries[sid]["slot_len"]
+            kept = len(raw) + 1 if len(raw) < slot else 4  # a 3-byte reference and its NUL
+            free.append([off + kept, slot - kept])
+    bank = Bank(files[extract.EXE_REL], free)
+    for sid, raw in sorted(encoded.items(), key=lambda kv: -len(kv[1])):  # longest first, while gaps are whole
+        e = entries[sid]
+        off, slot = int(e["off"], 16), e["slot_len"]
+        if len(raw) >= slot:
+            raw = bank.ref(raw)
+        end = len(raw) + 1 if e["group"] == "commentary" else slot  # the tail of a commentary slot is the bank's
+        files[e["file"]][off:off + end] = raw.ljust(end, b"\0")
+
+    files[extract.EXE_REL] = assemble(bytes(files[extract.EXE_REL]), widths, tmp)
 
     atlas = (disc / FONT_AMI).read_bytes()[FONT_OFF:FONT_OFF + 0x8000]
     new_atlas, copies = font.patch_atlas(atlas, pix), 0
+    files.update(gfx.patched(disc))
     for ami in sorted(disc.rglob("*.AMI")):
-        data = ami.read_bytes()
+        rel = ami.relative_to(disc).as_posix()
+        data = files.get(rel) or ami.read_bytes()
         n = data.count(atlas)
         if n:
-            files[ami.relative_to(disc).as_posix()] = data.replace(atlas, new_atlas)
+            files[rel] = data.replace(atlas, new_atlas)
             copies += n
     assert copies == FONT_COPIES, f"patched {copies} font copies, expected {FONT_COPIES}"
     assert struct.unpack_from("<I", atlas)[0]  # not a blank region
     for rel, data in files.items():
         assert len(data) == (disc / rel).stat().st_size, f"{rel} changed size"
-    return {rel: bytes(data) for rel, data in files.items()}, len(bank.data)
+    return {rel: bytes(data) for rel, data in files.items()}, bank.used
 
 
 def marker_texts(ruler=False):

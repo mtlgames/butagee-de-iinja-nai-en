@@ -3,7 +3,7 @@
 # Shots are sheets of the --ruler build: digits filling the budget exactly, a "|" on its last 3 px. Regenerate: docs/re/engine.md.
 # group	wrap	line_max	shot	lines	note
 barn_menu	px	100	work/qa/shots/menus.png	1	white bubble, 9 positions; centre with {c:98}
-time_label	px	140	work/qa/shots/saves.png	1	digits poked at fixed cells: copy the marker layout in insert.py
+time_label	px	168	work/qa/shots/saves.png	1	digits poked at fixed cells: copy the marker layout in insert.py
 feed_desc_barn	px	288	work/qa/shots/menus.png	1	bottom strip, x 16
 feed_desc_shop	px	288	work/qa/shots/menus.png	1	bottom strip, x 16
 shop_choice:698	px	73	work/qa/shots/menus.png	1	bubble over the van; centre with {c:32}

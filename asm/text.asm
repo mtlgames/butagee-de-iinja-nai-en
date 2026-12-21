@@ -16,6 +16,7 @@ KANJI   equ 0x80096180
 ; Ring position (u16 slot, u16 quad). It must not live in the code: VS mode checksums 0x80017E60-0x8008BC26 on entry and
 ; again every frame, and hangs on purpose when a byte changed. Entry 0 of the kanji table (白, used by no text).
 ring    equ 0x80096180
+bank    equ 0x80015F80          ; the commentary table: insert.py puts long strings in the unused tails of its slots
 
 .org ring
     .word   0
@@ -296,9 +297,10 @@ ranges:                             ; first code, count, first font cell
     .halfword 0, 0
 widths:
     .incbin WIDTHS_BIN
-bank:
-    .incbin BANK_BIN
 .endarea
+
+.org 0x8002E508                 ; memory card title: pig name one cell later, "Butagee" is longer than the Japanese
+    addiu   a1, s0, 0x10
 
 .org 0x8005EEE8
     jal     name_len0

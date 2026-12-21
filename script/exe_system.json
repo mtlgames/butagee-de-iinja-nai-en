@@ -15,8 +15,8 @@
    "lui:0x8003379c"
   ],
   "jp": "セ～ブ",
-  "en": "",
-  "status": "todo",
+  "en": "Save",
+  "status": "done",
   "notes": ""
  },
  {
@@ -35,8 +35,8 @@
    "lui:0x800337d8"
   ],
   "jp": "ロ～ド",
-  "en": "",
-  "status": "todo",
+  "en": "Load",
+  "status": "done",
   "notes": ""
  },
  {
@@ -55,8 +55,8 @@
    "lui:0x8003381c"
   ],
   "jp": "コンフィグ",
-  "en": "",
-  "status": "todo",
+  "en": "Config",
+  "status": "done",
   "notes": ""
  },
  {
@@ -74,8 +74,8 @@
    "lui:0x80033860"
   ],
   "jp": "パスワ～ド",
-  "en": "",
-  "status": "todo",
+  "en": "Password",
+  "status": "done",
   "notes": ""
  },
  {
@@ -94,8 +94,8 @@
    "lui:0x800338ac"
   ],
   "jp": "サウンド",
-  "en": "",
-  "status": "todo",
+  "en": "Sound",
+  "status": "done",
   "notes": ""
  },
  {
@@ -114,8 +114,8 @@
    "lui:0x800338ec"
   ],
   "jp": "ボタンはいち",
-  "en": "",
-  "status": "todo",
+  "en": "Button Layout",
+  "status": "done",
   "notes": ""
  },
  {
@@ -134,8 +134,8 @@
    "lui:0x80033930"
   ],
   "jp": "がめんちょうせい",
-  "en": "",
-  "status": "todo",
+  "en": "Screen Position",
+  "status": "done",
   "notes": ""
  },
  {
@@ -153,8 +153,8 @@
    "lui:0x800333ac"
   ],
   "jp": "モノラル",
-  "en": "",
-  "status": "todo",
+  "en": "Mono",
+  "status": "done",
   "notes": ""
  },
  {
@@ -172,8 +172,8 @@
    "lui:0x800333f8"
   ],
   "jp": "ステレオ",
-  "en": "",
-  "status": "todo",
+  "en": "Stereo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -191,8 +191,8 @@
    "lui:0x800336e4"
   ],
   "jp": "ひょうじゅん－キャンセルボタン",
-  "en": "",
-  "status": "todo",
+  "en": "Reset - Cancel button",
+  "status": "done",
   "notes": ""
  },
  {
@@ -210,8 +210,8 @@
    "lui:0x80033710"
   ],
   "jp": "けってい　　－けっていぼたん",
-  "en": "",
-  "status": "todo",
+  "en": "Done - Confirm button",
+  "status": "done",
   "notes": ""
  },
  {

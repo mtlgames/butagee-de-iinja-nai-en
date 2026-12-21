@@ -29,8 +29,8 @@
    "lui:0x800cde54"
   ],
   "jp": "レ～スめい",
-  "en": "",
-  "status": "todo",
+  "en": "Race",
+  "status": "done",
   "notes": ""
  },
  {
@@ -48,8 +48,8 @@
    "lui:0x800ce628"
   ],
   "jp": "けっか",
-  "en": "",
-  "status": "todo",
+  "en": "Result",
+  "status": "done",
   "notes": ""
  },
  {
@@ -65,8 +65,8 @@
    "lui:0x800cdee8"
   ],
   "jp": "かくとく賞金",
-  "en": "",
-  "status": "todo",
+  "en": "Prize Money",
+  "status": "done",
   "notes": ""
  },
  {
@@ -102,8 +102,8 @@
    "lui:0x800ce7d0"
   ],
   "jp": "ぶ～",
-  "en": "",
-  "status": "todo",
+  "en": "Boo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -139,8 +139,8 @@
    "lui:0x800ce248"
   ],
   "jp": "．．．．あたった！",
-  "en": "",
-  "status": "todo",
+  "en": "... A winner!",
+  "status": "done",
   "notes": ""
  },
  {
@@ -156,8 +156,8 @@
    "lui:0x800ce290"
   ],
   "jp": "．．．．はずれたぁ",
-  "en": "",
-  "status": "todo",
+  "en": "... Awww, no luck!",
+  "status": "done",
   "notes": ""
  },
  {
@@ -192,8 +192,8 @@
    "lui:0x800ce71c"
   ],
   "jp": "けいひん",
-  "en": "",
-  "status": "todo",
+  "en": "Prize",
+  "status": "done",
   "notes": ""
  },
  {
@@ -209,8 +209,8 @@
    "lui:0x800ce424"
   ],
   "jp": "Ｘ",
-  "en": "",
-  "status": "todo",
+  "en": "x",
+  "status": "done",
   "notes": ""
  },
  {
@@ -227,8 +227,8 @@
    "lui:0x800ce754"
   ],
   "jp": "もちぶ～",
-  "en": "",
-  "status": "todo",
+  "en": "Your Boo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -244,8 +244,8 @@
    "ptr:0x800c53d4"
   ],
   "jp": "　　豚券",
-  "en": "",
-  "status": "todo",
+  "en": "{c:120}Pig Tickets",
+  "status": "done",
   "notes": ""
  },
  {
@@ -261,8 +261,8 @@
    "ptr:0x800c53d8"
   ],
   "jp": "　レ～ス場",
-  "en": "",
-  "status": "todo",
+  "en": "{c:120}Racecourse",
+  "status": "done",
   "notes": ""
  },
  {
@@ -278,8 +278,8 @@
    "ptr:0x800c53dc"
   ],
   "jp": "　パドック",
-  "en": "",
-  "status": "todo",
+  "en": "{c:120}Paddock",
+  "status": "done",
   "notes": ""
  }
 ]

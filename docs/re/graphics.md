@@ -1,5 +1,17 @@
 # Graphics-text survey (Phase 1)
 
+> **Phase 6: every row below is redrawn in English** by `tools/gfx.py` (engine) + `gfx/plan.py` (what goes where) +
+> `gfx/names.py` (names), at build time, in the pictures' own palettes. Compare: `python -X utf8 tools/gfx.py D/S/SH.AMI
+> --only 0-30`. Kept Japanese: the title logo (D5; `TLE.AMI` #3 #5 #6 and its small copy on the menu backgrounds) and
+> the brush crest on the shop's tablecloth.
+>
+> Rows this survey missed, found and redrawn in phase 6: `D/TIM/COURSE.AMI` (7272 TIMs, 177 distinct: the race HUD
+> `とっぷ`/`びり`, stamina and guts labels, cameras, prize table, course record, 18 pig names, Game Over, start and goal
+> signs; `plan.track()` + `every_copy()`), `D/E/TLE.AMI` #23 #25 (Key Config, empty slot), `D/MAP/BARN01.AMI` #0-#7 of
+> all 11 blocks (barn background, calendar corner) and `D/K/CEREM.AMI` (11 blocks of 8, not one). `CHAR.AMI` is 396
+> sheets of one size and was only counted; `CHAR_V.AMI` was looked at: pig sprites, no text.
+> The movies (`D/MOV/*.STR`) are still unwatched.
+
 Every tile/TIM-drawn Japanese element found by inspecting all `.AMI` archives in `work/disc_orig/`. Most files are uncompressed back-to-back PS1 TIMs (`tag=0x10`); sizes and indices below are **verified** from the rendered contact sheets in `work/qa/survey/` and `work/qa/survey2/`.
 
 > [!IMPORTANT]

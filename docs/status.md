@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate, not started. Last QA builds: `build/marker.bin`, `build/ruler.bin` (all scenes smoke ok). No English build yet: every `en` is empty.
+- **Phase:** 7. Insert, fit, check: not started. `build/butagee_en.bin` is a full English build (text and pictures).
 - **Done:**
   - Phase 0 (2026-12-21): repo wired, emulator and disc tools fetched, dump hash recorded, original disc boots
     headless, pad input and Lua work, guard hook blocks the `sed -i` canary in session.
@@ -37,11 +37,17 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `docs/re/engine.md`), Varela Round font in all 19 atlas copies, `--marker` / `--ruler` builds, all scenes and a full
     race boot with them, every ASCII glyph seen in game. 263 strings have a measured pixel budget (`docs/boxes.tsv`,
     proof sheets `work/qa/shots/{menus,saves,race}.png`), checked by `tools/box_gate.py`; `tests/test_insert.py`.
-- **Next:** Phase 6 (translate): copy the skill's `batches.py` and briefs, wire its width adapter to
-  `insert.box_of` / `insert.line_width`, fill `glossary.md`, translate `script/*.json`. Read the notes column of
-  `docs/boxes.tsv` first ({c:NN} centring, Yes/No rows, digit templates that stay Japanese, 18-character pig names).
-- **Graphics text still Japanese** (not strings): VS password screen (kana grid), training results and titles, ending
-  stats, race result words, feed names, plates. Listed in `docs/re/graphics.md`.
+  - Phase 6 (2026-12-22): all 283 strings translated (`batches.py check` 0 problems, `box_gate.py` 0 over); the batch
+    review's Critical/Important findings fixed; the 4 story chapters `ok` (`work/qa/story/verdicts`), Minors in
+    `docs/polish.md`. Every picture with Japanese lettering redrawn (`tools/gfx.py`, `gfx/plan.py`), including
+    `COURSE.AMI` and other copies the survey had missed (`docs/re/graphics.md`); `tests/test_gfx.py` proves that only
+    planned pixels change. Seen in the emulator: menus, barn, status, shop, a race from hub to podium, training, ending.
+  - VS passwords: the 92 kana became 92 distinct signs in the same cells (capitals and digits for hiragana, pink small
+    letters and signs for katakana), so a Japanese password must be converted cell by cell (`gfx/plan.py` `keyboard`).
+- **Next:** Phase 7: write the one-command check (`tools/check.py` + `batches.py lint` + `box_gate.py` + `romdiff.py`
+  over the changed files) and put it in `docs/status.json`. Then phase 8's tour; not yet seen in game: calendar pages,
+  race record, course records, won-race list, betting hall, Game Over, password entry, a race win, Triple Crown, the
+  start/goal signs of the other courses, full credits, and the movies (`D/MOV/*.STR`, unwatched).
 - **Open bugs:** none.
 - **Not verified:** the BIOS memory card title: the console's card screen stays black in PCSX-Redux, so `save_title` and
   `pig_name_bios` are only held to the Japanese cell counts by `insert.py`, never seen. The winning-bet page

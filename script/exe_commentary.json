@@ -12,8 +12,8 @@
    "lui:0x8006ab48"
   ],
   "jp": "ちょっとおおきすぎるようなきがするね",
-  "en": "",
-  "status": "todo",
+  "en": "This one looks a little too big to me.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -27,8 +27,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "やせすぎ．．．．これしかいえません",
-  "en": "",
-  "status": "todo",
+  "en": "Too skinny... That's all I can say.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -42,8 +42,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "いいからだつきですね",
-  "en": "",
-  "status": "todo",
+  "en": "Now that's a nice build.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -57,8 +57,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "豚とはおもえないほどいいからだですねぇ",
-  "en": "",
-  "status": "todo",
+  "en": "What a body! You'd hardly believe\nit's a pig.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -72,8 +72,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "だいじょうぶ．これならやってくれそうです",
-  "en": "",
-  "status": "todo",
+  "en": "No worries. This one looks ready\nto deliver.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -87,8 +87,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "そ～ですね．いけるかもしれないっすね",
-  "en": "",
-  "status": "todo",
+  "en": "Hmm, let's see... Yeah, this one\njust might have a shot.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -102,8 +102,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "これはどうですかね．かくしてるようにもみえますけど．．",
-  "en": "",
-  "status": "todo",
+  "en": "What to make of this one? It almost\nlooks like it's hiding something...",
+  "status": "done",
   "notes": ""
  },
  {
@@ -117,8 +117,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "がんばれば．なんとかなりそうです",
-  "en": "",
-  "status": "todo",
+  "en": "With some effort, this one could\npull it off.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -132,8 +132,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "げんき！げんき！さいこうですよ！",
-  "en": "",
-  "status": "todo",
+  "en": "Full of pep! Pep, pep! In top form!",
+  "status": "done",
   "notes": ""
  },
  {
@@ -147,8 +147,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "ちゅうとはんぱなげんきのような．．．",
-  "en": "",
-  "status": "todo",
+  "en": "Peppy, but only sort of...",
+  "status": "done",
   "notes": ""
  },
  {
@@ -162,8 +162,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "カラげんきですね．これは",
-  "en": "",
-  "status": "todo",
+  "en": "Ah, that pep is all for show.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -177,8 +177,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "げんきないっすね～",
-  "en": "",
-  "status": "todo",
+  "en": "Not much pep there, huh?",
+  "status": "done",
   "notes": ""
  },
  {
@@ -192,8 +192,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "がんばれ！ないしょだけどきみから豚券かってるぞ",
-  "en": "",
-  "status": "todo",
+  "en": "Go for it! Don't tell anyone, but\nI've got a Pig Ticket on you!",
+  "status": "done",
   "notes": ""
  },
  {
@@ -207,8 +207,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "この豚はにんきにこたえてくれるでしょうか",
-  "en": "",
-  "status": "todo",
+  "en": "Will this pig live up to\nits popularity?",
+  "status": "done",
   "notes": ""
  },
  {
@@ -222,8 +222,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "にんきがない豚ですが．．．",
-  "en": "",
-  "status": "todo",
+  "en": "Not a popular pig, but still...",
+  "status": "done",
   "notes": ""
  },
  {
@@ -252,8 +252,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "やるきじゅうぶんってやつですかね",
-  "en": "",
-  "status": "todo",
+  "en": "Motivation to spare, I'd say.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -267,8 +267,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "ほどほどにやるきがあるんじゃないですか",
-  "en": "",
-  "status": "todo",
+  "en": "Seems reasonably motivated to me.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -282,8 +282,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "やるきがまったくかんじられませんね",
-  "en": "",
-  "status": "todo",
+  "en": "I sense no motivation whatsoever.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -312,8 +312,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "じしんたっぷりですね．これはこれでいいでしょう",
-  "en": "",
-  "status": "todo",
+  "en": "Brimming with confidence.\nHey, that works, too.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -327,8 +327,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "じしんなさげですが．．．．",
-  "en": "",
-  "status": "todo",
+  "en": "Doesn't look very confident, though...",
+  "status": "done",
   "notes": ""
  },
  {
@@ -342,8 +342,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "これでもかってくらいじしんなさそうですね",
-  "en": "",
-  "status": "todo",
+  "en": "I don't think a pig could look\nany less confident.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -372,8 +372,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "スピ～ドがありますね．スタミナに気をつけてはしればいいでしょう",
-  "en": "",
-  "status": "todo",
+  "en": "Got good speed. Watch the stamina\nand it'll be fine.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -387,8 +387,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "スタミナがおおそうです．しんぱいいらなそうですね",
-  "en": "",
-  "status": "todo",
+  "en": "Plenty of stamina, by the look of it.\nNothing to worry about here.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -402,8 +402,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "骨がつよそうですね．これならすこしくらいのむりはだいじょうぶでしょう",
-  "en": "",
-  "status": "todo",
+  "en": "Strong bones on this one. It can\nhandle being pushed a bit.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -417,8 +417,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "きょうそう豚は骨がいのちですね",
-  "en": "",
-  "status": "todo",
+  "en": "A racing pig lives and dies\nby its bones.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -432,8 +432,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "いや～この豚はいけそうですね．なにかオ～ラをかんじますよ",
-  "en": "",
-  "status": "todo",
+  "en": "Wow, this pig could really do it.\nI sense some kind of aura!",
+  "status": "done",
   "notes": ""
  },
  {
@@ -447,8 +447,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "この豚！！この豚しかいない！！",
-  "en": "",
-  "status": "todo",
+  "en": "This pig!! It has to be this pig!!",
+  "status": "done",
   "notes": ""
  },
  {
@@ -462,8 +462,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "よゆうといったものがかんじられますね",
-  "en": "",
-  "status": "todo",
+  "en": "You can really sense its composure.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -492,8 +492,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "この豚にきたいするほうがまちがってますね",
-  "en": "",
-  "status": "todo",
+  "en": "If you're expecting anything from\nthis pig, that's on you.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -507,8 +507,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "やめやめ！さっさとかえってほしいですね",
-  "en": "",
-  "status": "todo",
+  "en": "No, no, no! I wish it would\njust go home already.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -522,8 +522,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "じぶんのつよさをわかってないですね．あきらかにこのレ～スでつかうのはむりです",
-  "en": "",
-  "status": "todo",
+  "en": "It doesn't know its own level.\nIt clearly can't handle this race.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -552,8 +552,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "ぜんそうのＰ１しょうりはだてじゃないですね",
-  "en": "",
-  "status": "todo",
+  "en": "That P1 win last time out\nwas no fluke.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -567,8 +567,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "ぜんそうのＰ２しょうりはまぐれではないですね",
-  "en": "",
-  "status": "todo",
+  "en": "That P2 win last time out\nwasn't just luck.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -582,8 +582,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "ぜんそうのＰ３しょうりできたいができます",
-  "en": "",
-  "status": "todo",
+  "en": "After that P3 win last time out,\nI've got high hopes.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -597,8 +597,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "かつてのライバルにとうしをもやしてるぞ",
-  "en": "",
-  "status": "todo",
+  "en": "It's burning to beat an old rival!",
+  "status": "done",
   "notes": ""
  },
  {
@@ -612,8 +612,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "きょう１ばんのしあがりですね",
-  "en": "",
-  "status": "todo",
+  "en": "The best-conditioned pig here today.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -627,8 +627,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "しっかりしあがってますね",
-  "en": "",
-  "status": "todo",
+  "en": "In solid racing condition.",
+  "status": "done",
   "notes": ""
  },
  {
@@ -642,8 +642,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "ちょうきょうのしかたをまちがえたのではないでしょうか",
-  "en": "",
-  "status": "todo",
+  "en": "Could it be that somebody got\nthe training all wrong?",
+  "status": "done",
   "notes": ""
  },
  {
@@ -657,8 +657,8 @@
   "group": "commentary",
   "ptrs": [],
   "jp": "この豚うごくのですか？",
-  "en": "",
-  "status": "todo",
+  "en": "Does this pig even move?",
+  "status": "done",
   "notes": ""
  }
 ]

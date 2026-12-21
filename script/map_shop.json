@@ -12,8 +12,8 @@
    "lui:0x800c881c"
   ],
   "jp": "えらんでるものをかい．外にでます",
-  "en": "",
-  "status": "todo",
+  "en": "Buy the selected goods and leave.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -27,8 +27,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "かろやかにまいはちのようにさす　",
-  "en": "",
-  "status": "todo",
+  "en": "Float lightly, sting like a bee.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -42,8 +42,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "骨をきょうかします．　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Strengthens the bones.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -57,8 +57,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "スタミナがプリプリッ！　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Stamina so plump it bounces!",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -72,8 +72,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "かぜのようにはやくはしります　　",
-  "en": "",
-  "status": "todo",
+  "en": "Runs as fast as the wind.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -87,8 +87,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "根性をあげるのはこれしかない　　",
-  "en": "",
-  "status": "todo",
+  "en": "The one and only way to build guts.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -102,8 +102,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "からだがまるくなっていくのだ　　",
-  "en": "",
-  "status": "todo",
+  "en": "Thus does the body grow ever rounder.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -117,8 +117,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "カモン！スリムスピ～ド　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Come on, slim speed!",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -132,8 +132,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "スタミナドンドンＵＰ　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Stamina goes up, up, UP!",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -147,8 +147,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "スタミナと骨きわめてふとし　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Extra-thick stamina, extra-thick bones!",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -162,8 +162,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "スピ～ドアップ　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Speed UP!",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -177,8 +177,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "おなかまんぷくＯＫ？　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Tummy full, OK?",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -192,8 +192,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "なんでもたべる豚はこれでＯＫ　　",
-  "en": "",
-  "status": "todo",
+  "en": "For a pig that'll eat anything, this is OK.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -207,8 +207,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "骨をかなりきょうかしちゃいます．",
-  "en": "",
-  "status": "todo",
+  "en": "Makes the bones a whole lot stronger.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -222,8 +222,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "すべてのステ～タスがアップ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Raises every stat.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -237,8 +237,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "おおものになるにはからだから　　",
-  "en": "",
-  "status": "todo",
+  "en": "To be a big shot, start with a big body.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -252,8 +252,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "スタ～トはまかせておけ！　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Leave the start to me!",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -267,8 +267,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "プラズマのようなハ～トがたいせつ",
-  "en": "",
-  "status": "todo",
+  "en": "What counts is a heart like plasma.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -282,8 +282,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "しのびぶたがあいようしている　　",
-  "en": "",
-  "status": "todo",
+  "en": "The favorite of ninja pigs.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -297,8 +297,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "いかにもよわくなりそうだよ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Sure looks like it'll make a pig weaker.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -312,8 +312,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "これでこっせつなんかこわくない　",
-  "en": "",
-  "status": "todo",
+  "en": "Never fear a broken bone again.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -327,8 +327,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "根性がたりないあなたへあいを　　",
-  "en": "",
-  "status": "todo",
+  "en": "Sending love to the gutless. Get some guts!",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -342,8 +342,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "ダイエット餌です　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "It's diet feed.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -357,8 +357,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "スタミナＯＫ！ほかもＢＥＴＴＥＲ",
-  "en": "",
-  "status": "todo",
+  "en": "Stamina OK! The rest gets BETTER, too.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -372,8 +372,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "うまのようにスピ～ドＵＰ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Speed UP, just like a horse!",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -387,8 +387,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "こうか？そりゃひ．み．つ♪　　　",
-  "en": "",
-  "status": "todo",
+  "en": "What does it do? That's a se-cret♪",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -402,8 +402,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "キングオブフ～ド．　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The king of foods.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -417,8 +417,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "おなかをいっぱいまんじゅう　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Buns to fill that belly.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -432,8 +432,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "こんじょう～～～～～～～～～～！",
-  "en": "",
-  "status": "todo",
+  "en": "Guuuuuuuuuuuuuuuts!",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -447,8 +447,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "すたみなバッチシ！　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Stamina? Nailed it!",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -462,8 +462,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "これでいいの　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Yeah, this'll do just fine.",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -477,8 +477,8 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "なぜ？どうしてここにくるの？　　",
-  "en": "",
-  "status": "todo",
+  "en": "Why? How did you end up here?",
+  "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
  {
@@ -494,8 +494,8 @@
    "lui:0x800c8938"
   ],
   "jp": "かう",
-  "en": "",
-  "status": "todo",
+  "en": "{c:32}Buy",
+  "status": "done",
   "notes": ""
  },
  {
@@ -511,8 +511,8 @@
    "lui:0x800c8968"
   ],
   "jp": "外にでる",
-  "en": "",
-  "status": "todo",
+  "en": "{c:68}Leave",
+  "status": "done",
   "notes": ""
  }
 ]
