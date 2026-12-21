@@ -1,0 +1,234 @@
+[
+ {
+  "id": "exe_0047e8",
+  "file": "SLPS_011.69",
+  "off": "0x0047e8",
+  "ram": "0x80013fe8",
+  "raw_len": 6,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "config_menu",
+  "ptrs": [
+   "lui:0x8003269c",
+   "lui:0x8003287c",
+   "lui:0x80032924",
+   "lui:0x8003379c"
+  ],
+  "jp": "セ～ブ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0047f0",
+  "file": "SLPS_011.69",
+  "off": "0x0047f0",
+  "ram": "0x80013ff0",
+  "raw_len": 6,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "config_menu",
+  "ptrs": [
+   "lui:0x800326e8",
+   "lui:0x800328bc",
+   "lui:0x80032970",
+   "lui:0x800337d8"
+  ],
+  "jp": "ロ～ド",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0047f8",
+  "file": "SLPS_011.69",
+  "off": "0x0047f8",
+  "ram": "0x80013ff8",
+  "raw_len": 10,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "config_menu",
+  "ptrs": [
+   "lui:0x80032728",
+   "lui:0x800328f0",
+   "lui:0x800329b0",
+   "lui:0x8003381c"
+  ],
+  "jp": "コンフィグ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004804",
+  "file": "SLPS_011.69",
+  "off": "0x004804",
+  "ram": "0x80014004",
+  "raw_len": 10,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "config_menu",
+  "ptrs": [
+   "lui:0x8003276c",
+   "lui:0x800329f4",
+   "lui:0x80033860"
+  ],
+  "jp": "パスワ～ド",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004810",
+  "file": "SLPS_011.69",
+  "off": "0x004810",
+  "ram": "0x80014010",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "config_menu",
+  "ptrs": [
+   "lui:0x80032c18",
+   "lui:0x80032db4",
+   "lui:0x80032e74",
+   "lui:0x800338ac"
+  ],
+  "jp": "サウンド",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00481c",
+  "file": "SLPS_011.69",
+  "off": "0x00481c",
+  "ram": "0x8001401c",
+  "raw_len": 12,
+  "slot_len": 16,
+  "fixed": false,
+  "group": "config_menu",
+  "ptrs": [
+   "lui:0x80032c50",
+   "lui:0x80032df8",
+   "lui:0x80032ec4",
+   "lui:0x800338ec"
+  ],
+  "jp": "ボタンはいち",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00482c",
+  "file": "SLPS_011.69",
+  "off": "0x00482c",
+  "ram": "0x8001402c",
+  "raw_len": 16,
+  "slot_len": 20,
+  "fixed": false,
+  "group": "config_menu",
+  "ptrs": [
+   "lui:0x80032c90",
+   "lui:0x80032e2c",
+   "lui:0x80032f04",
+   "lui:0x80033930"
+  ],
+  "jp": "がめんちょうせい",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004840",
+  "file": "SLPS_011.69",
+  "off": "0x004840",
+  "ram": "0x80014040",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "config_menu",
+  "ptrs": [
+   "lui:0x80033150",
+   "lui:0x800332b8",
+   "lui:0x800333ac"
+  ],
+  "jp": "モノラル",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00484c",
+  "file": "SLPS_011.69",
+  "off": "0x00484c",
+  "ram": "0x8001404c",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "config_menu",
+  "ptrs": [
+   "lui:0x8003319c",
+   "lui:0x800332f8",
+   "lui:0x800333f8"
+  ],
+  "jp": "ステレオ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004858",
+  "file": "SLPS_011.69",
+  "off": "0x004858",
+  "ram": "0x80014058",
+  "raw_len": 30,
+  "slot_len": 32,
+  "fixed": false,
+  "group": "config_menu",
+  "ptrs": [
+   "lui:0x80033604",
+   "lui:0x80033688",
+   "lui:0x800336e4"
+  ],
+  "jp": "ひょうじゅん－キャンセルボタン",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004878",
+  "file": "SLPS_011.69",
+  "off": "0x004878",
+  "ram": "0x80014078",
+  "raw_len": 28,
+  "slot_len": 29,
+  "fixed": false,
+  "group": "config_menu",
+  "ptrs": [
+   "lui:0x80033630",
+   "lui:0x800336b4",
+   "lui:0x80033710"
+  ],
+  "jp": "けってい　　－けっていぼたん",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005098",
+  "file": "SLPS_011.69",
+  "off": "0x005098",
+  "ram": "0x80014898",
+  "raw_len": 16,
+  "slot_len": 17,
+  "fixed": false,
+  "group": "save_magic",
+  "ptrs": [
+   "lui:0x80045e58"
+  ],
+  "jp": "ぶたげ～ＰＳだぞ",
+  "en": "",
+  "status": "data",
+  "notes": "Save-file magic string passed to 0x8002e080 (copy #2); DO NOT translate"
+ }
+]

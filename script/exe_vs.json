@@ -1,0 +1,768 @@
+[
+ {
+  "id": "exe_0051c8",
+  "file": "SLPS_011.69",
+  "off": "0x0051c8",
+  "ram": "0x800149c8",
+  "raw_len": 10,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a5c",
+   "ptr:0x80014a88"
+  ],
+  "jp": "エントリ～",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0051d4",
+  "file": "SLPS_011.69",
+  "off": "0x0051d4",
+  "ram": "0x800149d4",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a60"
+  ],
+  "jp": "グレ～ド",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0051e0",
+  "file": "SLPS_011.69",
+  "off": "0x0051e0",
+  "ram": "0x800149e0",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a64"
+  ],
+  "jp": "　コ～ス",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0051ec",
+  "file": "SLPS_011.69",
+  "off": "0x0051ec",
+  "ram": "0x800149ec",
+  "raw_len": 10,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a68"
+  ],
+  "jp": "レ～スする",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0051f8",
+  "file": "SLPS_011.69",
+  "off": "0x0051f8",
+  "ram": "0x800149f8",
+  "raw_len": 10,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a6c"
+  ],
+  "jp": "すべてＯＫ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005204",
+  "file": "SLPS_011.69",
+  "off": "0x005204",
+  "ram": "0x80014a04",
+  "raw_len": 6,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a70"
+  ],
+  "jp": "　なし",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00520c",
+  "file": "SLPS_011.69",
+  "off": "0x00520c",
+  "ram": "0x80014a0c",
+  "raw_len": 6,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a74"
+  ],
+  "jp": "　１豚",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005214",
+  "file": "SLPS_011.69",
+  "off": "0x005214",
+  "ram": "0x80014a14",
+  "raw_len": 6,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a78"
+  ],
+  "jp": "　２豚",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00521c",
+  "file": "SLPS_011.69",
+  "off": "0x00521c",
+  "ram": "0x80014a1c",
+  "raw_len": 6,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a7c"
+  ],
+  "jp": "　３豚",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005224",
+  "file": "SLPS_011.69",
+  "off": "0x005224",
+  "ram": "0x80014a24",
+  "raw_len": 6,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a80"
+  ],
+  "jp": "　４豚",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00522c",
+  "file": "SLPS_011.69",
+  "off": "0x00522c",
+  "ram": "0x80014a2c",
+  "raw_len": 6,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a84"
+  ],
+  "jp": "　ＯＫ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005234",
+  "file": "SLPS_011.69",
+  "off": "0x005234",
+  "ram": "0x80014a34",
+  "raw_len": 10,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a8c"
+  ],
+  "jp": "パスワ～ド",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005240",
+  "file": "SLPS_011.69",
+  "off": "0x005240",
+  "ram": "0x80014a40",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a90"
+  ],
+  "jp": "さくせん",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00524c",
+  "file": "SLPS_011.69",
+  "off": "0x00524c",
+  "ram": "0x80014a4c",
+  "raw_len": 14,
+  "slot_len": 15,
+  "fixed": false,
+  "group": "vs_entry_ui",
+  "ptrs": [
+   "ptr:0x80014a94"
+  ],
+  "jp": "ポイントクリア",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005298",
+  "file": "SLPS_011.69",
+  "off": "0x005298",
+  "ram": "0x80014a98",
+  "raw_len": 14,
+  "slot_len": 16,
+  "fixed": false,
+  "group": "vs_entry_status",
+  "ptrs": [
+   "lui:0x800498c0"
+  ],
+  "jp": "豚エントリ～の",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0052a8",
+  "file": "SLPS_011.69",
+  "off": "0x0052a8",
+  "ram": "0x80014aa8",
+  "raw_len": 20,
+  "slot_len": 24,
+  "fixed": false,
+  "group": "vs_entry_status",
+  "ptrs": [
+   "lui:0x800498e4"
+  ],
+  "jp": "うけつけちゅうです！",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0052c0",
+  "file": "SLPS_011.69",
+  "off": "0x0052c0",
+  "ram": "0x80014ac0",
+  "raw_len": 20,
+  "slot_len": 21,
+  "fixed": false,
+  "group": "vs_entry_status",
+  "ptrs": [
+   "lui:0x800498b0"
+  ],
+  "jp": "豚エントリ～へんこう",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005364",
+  "file": "SLPS_011.69",
+  "off": "0x005364",
+  "ram": "0x80014b64",
+  "raw_len": 28,
+  "slot_len": 32,
+  "fixed": false,
+  "group": "vs_exit_confirm",
+  "ptrs": [
+   "lui:0x8004af0c"
+  ],
+  "jp": "タイトルにもどるとエントリ～",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005384",
+  "file": "SLPS_011.69",
+  "off": "0x005384",
+  "ram": "0x80014b84",
+  "raw_len": 30,
+  "slot_len": 32,
+  "fixed": false,
+  "group": "vs_exit_confirm",
+  "ptrs": [
+   "lui:0x8004af44"
+  ],
+  "jp": "したデ～タがきえてしまいますが",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0053a4",
+  "file": "SLPS_011.69",
+  "off": "0x0053a4",
+  "ram": "0x80014ba4",
+  "raw_len": 32,
+  "slot_len": 33,
+  "fixed": false,
+  "group": "vs_exit_confirm",
+  "ptrs": [
+   "lui:0x8004af7c"
+  ],
+  "jp": "よろしいですか？（はい／いいえ）",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00543c",
+  "file": "SLPS_011.69",
+  "off": "0x00543c",
+  "ram": "0x80014c3c",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004b9dc"
+  ],
+  "jp": "メモリ～カ～ドをチェックします．　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005468",
+  "file": "SLPS_011.69",
+  "off": "0x005468",
+  "ram": "0x80014c68",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004b9ec"
+  ],
+  "jp": "メモリ～カ～ドがささっていません　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005494",
+  "file": "SLPS_011.69",
+  "off": "0x005494",
+  "ram": "0x80014c94",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004b9fc"
+  ],
+  "jp": "メモリ～カ～ドこわれています！　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0054c0",
+  "file": "SLPS_011.69",
+  "off": "0x0054c0",
+  "ram": "0x80014cc0",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004ba0c"
+  ],
+  "jp": "このメモリ～カ～ドはフォ～マット　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0054ec",
+  "file": "SLPS_011.69",
+  "off": "0x0054ec",
+  "ram": "0x80014cec",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004ba44"
+  ],
+  "jp": "されてません．フォ～マットをして　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005518",
+  "file": "SLPS_011.69",
+  "off": "0x005518",
+  "ram": "0x80014d18",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004ba7c"
+  ],
+  "jp": "からしようしてください．　　　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005544",
+  "file": "SLPS_011.69",
+  "off": "0x005544",
+  "ram": "0x80014d44",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004bab4"
+  ],
+  "jp": "フォ～マットしています．　　　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005570",
+  "file": "SLPS_011.69",
+  "off": "0x005570",
+  "ram": "0x80014d70",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004bac4"
+  ],
+  "jp": "フォ～マットにしっぱいしました．　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00559c",
+  "file": "SLPS_011.69",
+  "off": "0x00559c",
+  "ram": "0x80014d9c",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004baf8"
+  ],
+  "jp": "ロ～ドするエントリ～デ～タを　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0055c8",
+  "file": "SLPS_011.69",
+  "off": "0x0055c8",
+  "ram": "0x80014dc8",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004bb30"
+  ],
+  "jp": "チェックしています．　　　　　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0055f4",
+  "file": "SLPS_011.69",
+  "off": "0x0055f4",
+  "ram": "0x80014df4",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004bc24"
+  ],
+  "jp": "エントリ～するための豚デ～タが　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005620",
+  "file": "SLPS_011.69",
+  "off": "0x005620",
+  "ram": "0x80014e20",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004bc58"
+  ],
+  "jp": "ありません．　　　　　　　　　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00564c",
+  "file": "SLPS_011.69",
+  "off": "0x00564c",
+  "ram": "0x80014e4c",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004bcb4"
+  ],
+  "jp": "どの豚をエントリ～しますか？　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005678",
+  "file": "SLPS_011.69",
+  "off": "0x005678",
+  "ram": "0x80014e78",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004bd10"
+  ],
+  "jp": "プレイじかん　　　　　　　　　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0056a4",
+  "file": "SLPS_011.69",
+  "off": "0x0056a4",
+  "ram": "0x80014ea4",
+  "raw_len": 30,
+  "slot_len": 32,
+  "fixed": false,
+  "group": "time_label",
+  "ptrs": [
+   "lui:0x8004bd54"
+  ],
+  "jp": "　　　じかん　　ふん　　びょう",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0056c4",
+  "file": "SLPS_011.69",
+  "off": "0x0056c4",
+  "ram": "0x80014ec4",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004c140"
+  ],
+  "jp": "ほかのゲ～ムのファイルです．　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0056f0",
+  "file": "SLPS_011.69",
+  "off": "0x0056f0",
+  "ram": "0x80014ef0",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004c184"
+  ],
+  "jp": "なにもデ～タがはいっていません．　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00571c",
+  "file": "SLPS_011.69",
+  "off": "0x00571c",
+  "ram": "0x80014f1c",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004c1b8"
+  ],
+  "jp": "この豚をエントリ～しますか？　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005748",
+  "file": "SLPS_011.69",
+  "off": "0x005748",
+  "ram": "0x80014f48",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004c1ec"
+  ],
+  "jp": "　　　　　　　（　はい／いいえ）　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005774",
+  "file": "SLPS_011.69",
+  "off": "0x005774",
+  "ram": "0x80014f74",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004c268"
+  ],
+  "jp": "豚デ～タをロ～ドします．　　　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0057a0",
+  "file": "SLPS_011.69",
+  "off": "0x0057a0",
+  "ram": "0x80014fa0",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004c290"
+  ],
+  "jp": "ロ～ドにしっぱいしました．　　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0057cc",
+  "file": "SLPS_011.69",
+  "off": "0x0057cc",
+  "ram": "0x80014fcc",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004c2bc"
+  ],
+  "jp": "ロ～ドしています．　　　　　　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0057f8",
+  "file": "SLPS_011.69",
+  "off": "0x0057f8",
+  "ram": "0x80014ff8",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004c2fc"
+  ],
+  "jp": "エントリ～をうけつけました！！　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005824",
+  "file": "SLPS_011.69",
+  "off": "0x005824",
+  "ram": "0x80015024",
+  "raw_len": 40,
+  "slot_len": 44,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004c324"
+  ],
+  "jp": "エントリ～うけつけにもどります．　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_005850",
+  "file": "SLPS_011.69",
+  "off": "0x005850",
+  "ram": "0x80015050",
+  "raw_len": 40,
+  "slot_len": 41,
+  "fixed": false,
+  "group": "vs_memcard_msg",
+  "ptrs": [
+   "lui:0x8004c34c"
+  ],
+  "jp": "げんいんフメイのエラ～だぞ☆　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ }
+]

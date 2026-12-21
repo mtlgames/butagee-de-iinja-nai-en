@@ -1,0 +1,285 @@
+[
+ {
+  "id": "map_000760",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x000760",
+  "ram": "0x800c50e0",
+  "raw_len": 10,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800cdb04"
+  ],
+  "jp": "０００００",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_00076c",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x00076c",
+  "ram": "0x800c50ec",
+  "raw_len": 10,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800cde54"
+  ],
+  "jp": "レ～スめい",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_000778",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x000778",
+  "ram": "0x800c50f8",
+  "raw_len": 6,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800cde9c",
+   "lui:0x800ce2e0",
+   "lui:0x800ce628"
+  ],
+  "jp": "けっか",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_000780",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x000780",
+  "ram": "0x800c5100",
+  "raw_len": 12,
+  "slot_len": 16,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800cdee8"
+  ],
+  "jp": "かくとく賞金",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_000790",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x000790",
+  "ram": "0x800c5110",
+  "raw_len": 2,
+  "slot_len": 4,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800cdfd0"
+  ],
+  "jp": "０",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_000794",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x000794",
+  "ram": "0x800c5114",
+  "raw_len": 4,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800ce04c",
+   "lui:0x800ce4f4",
+   "lui:0x800ce5d8",
+   "lui:0x800ce7d0"
+  ],
+  "jp": "ぶ～",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_00079c",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x00079c",
+  "ram": "0x800c511c",
+  "raw_len": 2,
+  "slot_len": 4,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800ce0b4",
+   "lui:0x800ce100",
+   "lui:0x800ce150",
+   "lui:0x800ce1a0"
+  ],
+  "jp": "．",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_0007a0",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x0007a0",
+  "ram": "0x800c5120",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800ce248"
+  ],
+  "jp": "．．．．あたった！",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_0007b4",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x0007b4",
+  "ram": "0x800c5134",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800ce290"
+  ],
+  "jp": "．．．．はずれたぁ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_0007c8",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x0007c8",
+  "ram": "0x800c5148",
+  "raw_len": 2,
+  "slot_len": 4,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800ce358",
+   "lui:0x800ce6a0"
+  ],
+  "jp": "－",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_0007cc",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x0007cc",
+  "ram": "0x800c514c",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800ce3d4",
+   "lui:0x800ce71c"
+  ],
+  "jp": "けいひん",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_0007d8",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x0007d8",
+  "ram": "0x800c5158",
+  "raw_len": 2,
+  "slot_len": 4,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800ce424"
+  ],
+  "jp": "Ｘ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_0007dc",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x0007dc",
+  "ram": "0x800c515c",
+  "raw_len": 8,
+  "slot_len": 9,
+  "fixed": false,
+  "group": "race_bet_ui",
+  "ptrs": [
+   "lui:0x800ce544",
+   "lui:0x800ce754"
+  ],
+  "jp": "もちぶ～",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_000a30",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x000a30",
+  "ram": "0x800c53b0",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "race_hub_menu",
+  "ptrs": [
+   "ptr:0x800c53d4"
+  ],
+  "jp": "　　豚券",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_000a3c",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x000a3c",
+  "ram": "0x800c53bc",
+  "raw_len": 10,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "race_hub_menu",
+  "ptrs": [
+   "ptr:0x800c53d8"
+  ],
+  "jp": "　レ～ス場",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "map_000a48",
+  "file": "D/BIN/MAP.BIN",
+  "off": "0x000a48",
+  "ram": "0x800c53c8",
+  "raw_len": 10,
+  "slot_len": 11,
+  "fixed": false,
+  "group": "race_hub_menu",
+  "ptrs": [
+   "ptr:0x800c53dc"
+  ],
+  "jp": "　パドック",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ }
+]

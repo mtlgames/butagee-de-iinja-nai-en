@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 4. Extract, not started. Last build: `build/butagee_en.bin` (identity, 574,189,056 B, SHA-1 `1a9ea3c422c286ae5c9fa1b3f275e5829ad913e2`, smoke ok 2600 frames).
+- **Phase:** 5. Engine spike and marker build, not started. Last build: `build/butagee_en.bin` (identity, 574,189,056 B, SHA-1 `1a9ea3c422c286ae5c9fa1b3f275e5829ad913e2`, smoke ok 2600 frames).
 - **Done:**
   - Phase 0 (2026-12-21): repo wired, emulator and disc tools fetched, dump hash recorded, original disc boots
     headless, pad input and Lua work, guard hook blocks the `sed -i` canary in session.
@@ -25,9 +25,17 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `build/butagee_en.bin` + `.cue`. Full unpack+repack verified byte-identical to `rom.sha1`
     (`1a9ea3c422c286ae5c9fa1b3f275e5829ad913e2`, 574,189,056 B, 3.5s). `tests.test_identity` (2 tests),
     `tools/check.py` (5 tests), and headless smoke (`emu.py --frames 2600 --smoke`) all pass.
-- **Next:** Phase 4 (extract): copy `scripts/tbl.py` into `tools/`, extract all dialogue/UI strings from
-  `SLPS_011.69` and `D/BIN/MAP.BIN` (and verify no other overlays/files hold text) into `script/` JSON with `jp`,
-  empty `en`, pointer/reference info, and roundtrip + coverage tests against the original disc.
+  - Phase 4 (2026-12-21): extraction complete (`tools/tbl.py`, `tbl/jp.tbl`, `tools/extract.py`, `script/*.json`,
+    `tests/test_extract.py`). Audited all 97 `SLPS_011.69` callers (80 static, 17 dynamic) and all 33 `MAP.BIN`
+    callers (22 static, 11 dynamic), pointer tables `0x80013eb0` / `0x80014a5c` / `0x800c53d4`, and all 4 overlays
+    (`END_G.BIN`, `EVENT.BIN`, `RACE.BIN` have 0 callers and 0 atlas runs). Identified save magic strings
+    `0x04728` and `0x05098` (`ぶたげ～ＰＳだぞ`) and save ID `0x04580` (`BISLPS-01169BUTA*`), marked `status: "data"`.
+    Extracted 283 entries across 8 JSON files in `script/` (275 `todo`, 3 `data`, 5 `empty`). Verified
+    `tests.test_extract` (6 tests: bijection, exact byte roundtrip, fresh-extract match, 0 uncovered atlas runs,
+    all static callers covered, non-clobber) and `tools/check.py` (11 tests) all pass.
+- **Next:** Phase 5 (engine spike and marker build): design ASCII/VWF font atlas (18 copies) and patch `0x80029f2c`
+  for 1-byte ASCII/VWF, build a marker disc replacing strings with `[id] marker` text, verify in-game box widths
+  and produce `docs/boxes.tsv` passing `boxes.py`.
 - **Open bugs:** none.
 - **Not verified:** keyboard input in the PCSX-Redux window. Its default bindings are set, but it only reads keys while
   focused, and Windows refused to give an unattended launch the focus. Headless pad input is what the tools use.

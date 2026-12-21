@@ -1,0 +1,1028 @@
+[
+ {
+  "id": "exe_004088",
+  "file": "SLPS_011.69",
+  "off": "0x004088",
+  "ram": "0x80013888",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002c864"
+  ],
+  "jp": "メモリ～カ～ドをチェックするわね",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0040ac",
+  "file": "SLPS_011.69",
+  "off": "0x0040ac",
+  "ram": "0x800138ac",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002c8c0"
+  ],
+  "jp": "メモリ～カ～ドがささってないじゃ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0040d0",
+  "file": "SLPS_011.69",
+  "off": "0x0040d0",
+  "ram": "0x800138d0",
+  "raw_len": 6,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002c8f4"
+  ],
+  "jp": "ない！",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0040d8",
+  "file": "SLPS_011.69",
+  "off": "0x0040d8",
+  "ram": "0x800138d8",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002c978"
+  ],
+  "jp": "あっ！　このメモリ～カ～ドこわれ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0040fc",
+  "file": "SLPS_011.69",
+  "off": "0x0040fc",
+  "ram": "0x800138fc",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002c9ac"
+  ],
+  "jp": "てるわ．これじゃつかえないわよ！",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004120",
+  "file": "SLPS_011.69",
+  "off": "0x004120",
+  "ram": "0x80013920",
+  "raw_len": 30,
+  "slot_len": 32,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002ca40"
+  ],
+  "jp": "フォ～マットしなくちゃメモリ～",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004140",
+  "file": "SLPS_011.69",
+  "off": "0x004140",
+  "ram": "0x80013940",
+  "raw_len": 28,
+  "slot_len": 32,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002ca74"
+  ],
+  "jp": "カ～ドがつかえないわ．する？",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004160",
+  "file": "SLPS_011.69",
+  "off": "0x004160",
+  "ram": "0x80013960",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002caac",
+   "lui:0x8002d7c4",
+   "lui:0x8002d884"
+  ],
+  "jp": "　　　　　　　（はい　／いいえ）",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004184",
+  "file": "SLPS_011.69",
+  "off": "0x004184",
+  "ram": "0x80013984",
+  "raw_len": 26,
+  "slot_len": 28,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002cae4"
+  ],
+  "jp": "フォ～マットされてないわよ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0041a0",
+  "file": "SLPS_011.69",
+  "off": "0x0041a0",
+  "ram": "0x800139a0",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002cb3c"
+  ],
+  "jp": "フォ～マットしてるからまっててね",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0041c4",
+  "file": "SLPS_011.69",
+  "off": "0x0041c4",
+  "ram": "0x800139c4",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002cbfc"
+  ],
+  "jp": "フォ～マットができないんだけど．",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0041e8",
+  "file": "SLPS_011.69",
+  "off": "0x0041e8",
+  "ram": "0x800139e8",
+  "raw_len": 14,
+  "slot_len": 16,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002cc30"
+  ],
+  "jp": "．．どうして？",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0041f8",
+  "file": "SLPS_011.69",
+  "off": "0x0041f8",
+  "ram": "0x800139f8",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002ccb0"
+  ],
+  "jp": "あきようりょうはどのくらいかな．",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00421c",
+  "file": "SLPS_011.69",
+  "off": "0x00421c",
+  "ram": "0x80013a1c",
+  "raw_len": 4,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002ccd8"
+  ],
+  "jp": "．．",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004224",
+  "file": "SLPS_011.69",
+  "off": "0x004224",
+  "ram": "0x80013a24",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002cd34"
+  ],
+  "jp": "ロ～ドするデ～タははいっているか",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004248",
+  "file": "SLPS_011.69",
+  "off": "0x004248",
+  "ram": "0x80013a48",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002cd5c"
+  ],
+  "jp": "な．．．",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004254",
+  "file": "SLPS_011.69",
+  "off": "0x004254",
+  "ram": "0x80013a54",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002ce8c"
+  ],
+  "jp": "ブロックがたりないわ．これじゃあ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004278",
+  "file": "SLPS_011.69",
+  "off": "0x004278",
+  "ram": "0x80013a78",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002cec0"
+  ],
+  "jp": "セ～ブできないわよ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00428c",
+  "file": "SLPS_011.69",
+  "off": "0x00428c",
+  "ram": "0x80013a8c",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002cf54"
+  ],
+  "jp": "まあファイルがないんじゃできない",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0042b0",
+  "file": "SLPS_011.69",
+  "off": "0x0042b0",
+  "ram": "0x80013ab0",
+  "raw_len": 6,
+  "slot_len": 8,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002cf88"
+  ],
+  "jp": "わよね",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0042b8",
+  "file": "SLPS_011.69",
+  "off": "0x0042b8",
+  "ram": "0x80013ab8",
+  "raw_len": 24,
+  "slot_len": 28,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002d03c"
+  ],
+  "jp": "セ～ブね．どこにしようか",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0042d4",
+  "file": "SLPS_011.69",
+  "off": "0x0042d4",
+  "ram": "0x80013ad4",
+  "raw_len": 20,
+  "slot_len": 24,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002d0c8"
+  ],
+  "jp": "どれではじめようか？",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0042ec",
+  "file": "SLPS_011.69",
+  "off": "0x0042ec",
+  "ram": "0x80013aec",
+  "raw_len": 12,
+  "slot_len": 16,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002d11c"
+  ],
+  "jp": "プレイじかん",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0042fc",
+  "file": "SLPS_011.69",
+  "off": "0x0042fc",
+  "ram": "0x80013afc",
+  "raw_len": 26,
+  "slot_len": 28,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002d580"
+  ],
+  "jp": "そこにはセ～ブできないのよ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004318",
+  "file": "SLPS_011.69",
+  "off": "0x004318",
+  "ram": "0x80013b18",
+  "raw_len": 30,
+  "slot_len": 32,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002d5f8"
+  ],
+  "jp": "それはほかのゲ～ムのファイルよ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004338",
+  "file": "SLPS_011.69",
+  "off": "0x004338",
+  "ram": "0x80013b38",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002d6a0"
+  ],
+  "jp": "そこにはなにもはいってないんだけ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00435c",
+  "file": "SLPS_011.69",
+  "off": "0x00435c",
+  "ram": "0x80013b5c",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002d6d8"
+  ],
+  "jp": "ど．．．",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004368",
+  "file": "SLPS_011.69",
+  "off": "0x004368",
+  "ram": "0x80013b68",
+  "raw_len": 28,
+  "slot_len": 32,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002d78c"
+  ],
+  "jp": "うわがきしちゃうけどいいの？",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004388",
+  "file": "SLPS_011.69",
+  "off": "0x004388",
+  "ram": "0x80013b88",
+  "raw_len": 20,
+  "slot_len": 24,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002d84c"
+  ],
+  "jp": "これではじめるのね？",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0043a0",
+  "file": "SLPS_011.69",
+  "off": "0x0043a0",
+  "ram": "0x80013ba0",
+  "raw_len": 14,
+  "slot_len": 16,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002d938",
+   "lui:0x8002db60"
+  ],
+  "jp": "ロ～ドするわね",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0043b0",
+  "file": "SLPS_011.69",
+  "off": "0x0043b0",
+  "ram": "0x80013bb0",
+  "raw_len": 14,
+  "slot_len": 16,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002d984",
+   "lui:0x8002dbac"
+  ],
+  "jp": "セ～ブするわね",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0043c0",
+  "file": "SLPS_011.69",
+  "off": "0x0043c0",
+  "ram": "0x80013bc0",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002da00"
+  ],
+  "jp": "あれ？　ロ～ドにしっぱいしちゃっ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0043e4",
+  "file": "SLPS_011.69",
+  "off": "0x0043e4",
+  "ram": "0x80013be4",
+  "raw_len": 10,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002da38"
+  ],
+  "jp": "たわ．．．",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0043f0",
+  "file": "SLPS_011.69",
+  "off": "0x0043f0",
+  "ram": "0x80013bf0",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002dacc"
+  ],
+  "jp": "あれ？　セ～ブにしっぱいしちゃっ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004414",
+  "file": "SLPS_011.69",
+  "off": "0x004414",
+  "ram": "0x80013c14",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002db04"
+  ],
+  "jp": "た．．．",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004420",
+  "file": "SLPS_011.69",
+  "off": "0x004420",
+  "ram": "0x80013c20",
+  "raw_len": 24,
+  "slot_len": 28,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002dc3c"
+  ],
+  "jp": "それじゃあはじまるわよ！",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00443c",
+  "file": "SLPS_011.69",
+  "off": "0x00443c",
+  "ram": "0x80013c3c",
+  "raw_len": 20,
+  "slot_len": 24,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002dc90"
+  ],
+  "jp": "それじゃもどりましょ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004454",
+  "file": "SLPS_011.69",
+  "off": "0x004454",
+  "ram": "0x80013c54",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002dd78"
+  ],
+  "jp": "セ～ブかんりょう！",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004468",
+  "file": "SLPS_011.69",
+  "off": "0x004468",
+  "ram": "0x80013c68",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002ddcc"
+  ],
+  "jp": "（キャンセルボタンでタイトルに　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00448c",
+  "file": "SLPS_011.69",
+  "off": "0x00448c",
+  "ram": "0x80013c8c",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002ddbc"
+  ],
+  "jp": "（キャンセルボタンでシステムに　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0044b0",
+  "file": "SLPS_011.69",
+  "off": "0x0044b0",
+  "ram": "0x80013cb0",
+  "raw_len": 32,
+  "slot_len": 36,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002de00"
+  ],
+  "jp": "　もどります）　　　　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0044d4",
+  "file": "SLPS_011.69",
+  "off": "0x0044d4",
+  "ram": "0x80013cd4",
+  "raw_len": 20,
+  "slot_len": 24,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002deb0"
+  ],
+  "jp": "それじゃあもどるわね",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_0044ec",
+  "file": "SLPS_011.69",
+  "off": "0x0044ec",
+  "ram": "0x80013cec",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002df30"
+  ],
+  "jp": "あら？　もういいの",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004500",
+  "file": "SLPS_011.69",
+  "off": "0x004500",
+  "ram": "0x80013d00",
+  "raw_len": 28,
+  "slot_len": 32,
+  "fixed": false,
+  "group": "memcard_msg",
+  "ptrs": [
+   "lui:0x8002df60"
+  ],
+  "jp": "げんいんフメイのエラ～だぞ☆",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004520",
+  "file": "SLPS_011.69",
+  "off": "0x004520",
+  "ram": "0x80013d20",
+  "raw_len": 8,
+  "slot_len": 12,
+  "fixed": false,
+  "group": "memcard_label",
+  "ptrs": [
+   "lui:0x8002dfd0"
+  ],
+  "jp": "ＳＡＶＥ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_00452c",
+  "file": "SLPS_011.69",
+  "off": "0x00452c",
+  "ram": "0x80013d2c",
+  "raw_len": 8,
+  "slot_len": 9,
+  "fixed": false,
+  "group": "memcard_label",
+  "ptrs": [
+   "lui:0x8002e030"
+  ],
+  "jp": "ＬＯＡＤ",
+  "en": "",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "exe_004580",
+  "file": "SLPS_011.69",
+  "off": "0x004580",
+  "ram": "0x80013d80",
+  "raw_len": 17,
+  "slot_len": 18,
+  "fixed": true,
+  "encoding": "ascii",
+  "group": "save_id",
+  "ptrs": [
+   "lui:0x8002e0ec",
+   "lui:0x8002e2ac"
+  ],
+  "jp": "BISLPS-01169BUTA*",
+  "en": "",
+  "status": "data",
+  "notes": "PS1 memory card filename ID; compared byte-for-byte — DO NOT translate"
+ },
+ {
+  "id": "exe_004594",
+  "file": "SLPS_011.69",
+  "off": "0x004594",
+  "ram": "0x80013d94",
+  "raw_len": 62,
+  "slot_len": 63,
+  "fixed": false,
+  "group": "save_title",
+  "ptrs": [
+   "lui:0x8002e4a0"
+  ],
+  "jp": "「ぶたゲー」　　　　　　　　　　　　　時間　　分　　秒（　　）",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS memory card block title (BIOS Shift-JIS font)"
+ },
+ {
+  "id": "exe_0045d4",
+  "file": "SLPS_011.69",
+  "off": "0x0045d4",
+  "ram": "0x80013dd4",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": true,
+  "group": "pig_name_bios",
+  "ptrs": [
+   "ptr:0x80013eb0"
+  ],
+  "jp": "ナリタブー　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS save-title pig name (uses ー, padded with fullwidth spaces to 18 B)"
+ },
+ {
+  "id": "exe_0045e8",
+  "file": "SLPS_011.69",
+  "off": "0x0045e8",
+  "ram": "0x80013de8",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": true,
+  "group": "pig_name_bios",
+  "ptrs": [
+   "ptr:0x80013eb4"
+  ],
+  "jp": "フジキントン　　　",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS save-title pig name (uses ー, padded with fullwidth spaces to 18 B)"
+ },
+ {
+  "id": "exe_0045fc",
+  "file": "SLPS_011.69",
+  "off": "0x0045fc",
+  "ram": "0x80013dfc",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": true,
+  "group": "pig_name_bios",
+  "ptrs": [
+   "ptr:0x80013eb8"
+  ],
+  "jp": "サクラ　　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS save-title pig name (uses ー, padded with fullwidth spaces to 18 B)"
+ },
+ {
+  "id": "exe_004610",
+  "file": "SLPS_011.69",
+  "off": "0x004610",
+  "ram": "0x80013e10",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": true,
+  "group": "pig_name_bios",
+  "ptrs": [
+   "ptr:0x80013ebc"
+  ],
+  "jp": "マヤノピッグ　　　",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS save-title pig name (uses ー, padded with fullwidth spaces to 18 B)"
+ },
+ {
+  "id": "exe_004624",
+  "file": "SLPS_011.69",
+  "off": "0x004624",
+  "ram": "0x80013e24",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": true,
+  "group": "pig_name_bios",
+  "ptrs": [
+   "ptr:0x80013ec0"
+  ],
+  "jp": "アナライロース　　",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS save-title pig name (uses ー, padded with fullwidth spaces to 18 B)"
+ },
+ {
+  "id": "exe_004638",
+  "file": "SLPS_011.69",
+  "off": "0x004638",
+  "ram": "0x80013e38",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": true,
+  "group": "pig_name_bios",
+  "ptrs": [
+   "ptr:0x80013ec4"
+  ],
+  "jp": "ユーリー　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS save-title pig name (uses ー, padded with fullwidth spaces to 18 B)"
+ },
+ {
+  "id": "exe_00464c",
+  "file": "SLPS_011.69",
+  "off": "0x00464c",
+  "ram": "0x80013e4c",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": true,
+  "group": "pig_name_bios",
+  "ptrs": [
+   "ptr:0x80013ec8"
+  ],
+  "jp": "ブータリアン　　　",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS save-title pig name (uses ー, padded with fullwidth spaces to 18 B)"
+ },
+ {
+  "id": "exe_004660",
+  "file": "SLPS_011.69",
+  "off": "0x004660",
+  "ram": "0x80013e60",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": true,
+  "group": "pig_name_bios",
+  "ptrs": [
+   "ptr:0x80013ecc"
+  ],
+  "jp": "ルリルリ　　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS save-title pig name (uses ー, padded with fullwidth spaces to 18 B)"
+ },
+ {
+  "id": "exe_004674",
+  "file": "SLPS_011.69",
+  "off": "0x004674",
+  "ram": "0x80013e74",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": true,
+  "group": "pig_name_bios",
+  "ptrs": [
+   "ptr:0x80013ed0"
+  ],
+  "jp": "ブラックピッガー　",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS save-title pig name (uses ー, padded with fullwidth spaces to 18 B)"
+ },
+ {
+  "id": "exe_004688",
+  "file": "SLPS_011.69",
+  "off": "0x004688",
+  "ram": "0x80013e88",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": true,
+  "group": "pig_name_bios",
+  "ptrs": [
+   "ptr:0x80013ed4"
+  ],
+  "jp": "バブルトンフェロー",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS save-title pig name (uses ー, padded with fullwidth spaces to 18 B)"
+ },
+ {
+  "id": "exe_00469c",
+  "file": "SLPS_011.69",
+  "off": "0x00469c",
+  "ram": "0x80013e9c",
+  "raw_len": 18,
+  "slot_len": 20,
+  "fixed": true,
+  "group": "pig_name_bios",
+  "ptrs": [
+   "ptr:0x80013ed8"
+  ],
+  "jp": "ブーブーＺ　　　　",
+  "en": "",
+  "status": "todo",
+  "notes": "PS1 BIOS save-title pig name (uses ー, padded with fullwidth spaces to 18 B)"
+ },
+ {
+  "id": "exe_004728",
+  "file": "SLPS_011.69",
+  "off": "0x004728",
+  "ram": "0x80013f28",
+  "raw_len": 16,
+  "slot_len": 17,
+  "fixed": false,
+  "group": "save_magic",
+  "ptrs": [
+   "lui:0x8002fbc8"
+  ],
+  "jp": "ぶたげ～ＰＳだぞ",
+  "en": "",
+  "status": "data",
+  "notes": "Save-file magic string passed to 0x8002e080 (copy #1); DO NOT translate"
+ }
+]

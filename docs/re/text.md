@@ -22,8 +22,9 @@ All offsets are file offsets in `SLPS_011.69` (`RAM = off + 0x8000f800`).
 | `0x04088..0x0453b` | `0x80013888..0x80013d3b` | NUL-terminated C strings | Memory card check/save/load prompts, `ＳＡＶＥ`, `ＬＯＡＤ` |
 | `0x04594..0x045d3` | `0x80013d94..0x80013dd3` | Fixed 62 B | PS1 memcard save block title (`「ぶたゲー」...時間　分　秒（　）`). Note: `0x04580` `BISLPS-01169BUTA*` is the save ID — **do not translate**. |
 | `0x045d4..0x046af` | `0x80013dd4..0x80013eaf` | 11 × `0x14` (20 B) | Pig names table #1 (fullwidth-space padded, uses `ー`) |
-| `0x047f0..0x04894` | `0x80013ff0..0x80014094` | NUL-terminated C strings | System / Config menu (`ロ～ド`, `コンフィグ`, `パスワ～ド`, `サウンド`, `ボタンはいち`, `がめんちょうせい`, `モノラル`, `ステレオ`, button hints) |
-| `0x05098..0x050a8` | `0x80014898..0x800148a8` | 16 B C string | `ぶたげ～ＰＳだぞ` (debug/signature string? check xref) |
+| `0x04728..0x04738` | `0x80013f28..0x80013f38` | 16 B C string | `ぶたげ～ＰＳだぞ` (save-file magic #1, passed to `0x8002e080` from `0x8002fbc8` — **do not translate**) |
+| `0x047e8..0x04894` | `0x80013fe8..0x80014094` | NUL-terminated C strings | System / Config menu (`セ～ブ`, `ロ～ド`, `コンフィグ`, `パスワ～ド`, `サウンド`, `ボタンはいち`, `がめんちょうせい`, `モノラル`, `ステレオ`, button hints) |
+| `0x05098..0x050a8` | `0x80014898..0x800148a8` | 16 B C string | `ぶたげ～ＰＳだぞ` (save-file magic #2, passed to `0x8002e080` from `0x80045e58` — **do not translate**) |
 | `0x051c8..0x0525b` | `0x800149c8..0x80014a5b` | NUL-terminated C strings | VS Entry UI (`エントリ～`, `グレ～ド`, `　コ～ス`, `レ～スする`, `すべてＯＫ`, `　なし`, `　１豚`..`　４豚`, `　ＯＫ`, `パスワ～ド`, `さくせん`, `ポイントクリア`) |
 | `0x052a8..0x053c7` | `0x80014aa8..0x80014bc7` | NUL-terminated C strings | VS Entry status & exit confirmation |
 | `0x0543c..0x0587b` | `0x80014c3c..0x8001507b` | NUL-terminated C strings (4-aligned) | VS Mode memory card messages (~24 strings, fullwidth-space padded to 40 B except `0x056a4` `じかん/ふん/びょう` = 30 B) |
@@ -45,6 +46,20 @@ All offsets are file offsets in `MAP.BIN` (`RAM = off + 0x800c4980`).
 | `0x00760..0x007e6` | `0x800c50e0..0x800c5166` | NUL-terminated C strings | Race/betting UI (`０００００`, `レ～スめい`, `けっか`, `かくとく賞金`, `０`, `ぶ～`, `．`, `．．．．あたった！`, `．．．．はずれたぁ`, `－`, `けいひん`, `Ｘ`, `もちぶ～`) |
 | `0x00a30..0x00a53` | `0x800c53b0..0x800c53d3` | NUL-terminated C strings | Race hub menu (`　　豚券`, `　レ～ス場`, `　パドック`) |
 
-## Open questions (verify in phase 4/5)
-- Trace the 22 dynamic callers in `SLPS_011.69` and 11 dynamic callers in `MAP.BIN` to confirm no pointer table was missed (e.g. `0x800496cc..0x80049a60`, `0x8005eb94..0x8005f4c4`, `0x8006ace0..0x8006adac`, `0x800ce350..0x800ce7c8`).
-- Check if `0x04594` (save block title) renders cleanly with ASCII/halfwidth in the PS1 BIOS memory card manager or should use fullwidth ASCII / stay Shift-JIS.
+## Pointer tables & dynamic callers (verified in phase 4)
+- **All 97 callers in `SLPS_011.69`** (80 static, 17 dynamic) and **all 33 callers in `MAP.BIN`** (22 static, 11 dynamic) are accounted for:
+  - `0x80013eb0`: 11-entry pointer table into `pig_tbl1` (`0x80013dd4..0x80013eaf`), used with `save_title` (`0x80013d94`) at `0x8002e4a0` (PS1 BIOS memory card title).
+  - `0x80014a5c`: 15-entry pointer table into VS entry UI strings (`0x800149c8..0x80014a5a`), copied onto the stack at `0x80049630` and drawn by `0x800496cc..0x80049a60`.
+  - `0x800c53d4` (`MAP.BIN`): 3-entry pointer table into race hub menu strings (`0x800c53b0..0x800c53d2`), copied onto the stack at `0x800d7438` and drawn by `0x800d750c`.
+  - `0x8005eb94`: indexes `barn_menu` (`0x800996bc`, stride `0x0d`).
+  - `0x8005ef7c`, `0x8005f100`, `0x8005f4c4`: index `pig_tbl3` (`0x800994ec`, stride `0x13`).
+  - `0x8005f018` (`EXE`) and `0x800c8e4c` (`MAP.BIN`): index `feed_desc_barn` (`0x800997c0`, stride `0x21`) and `feed_desc_shop` (`0x800c4bf8`, stride `0x21`).
+  - `0x8006ace0`: stack copy of `pig_tbl2` (`0x80015e28`, stride `0x13`).
+  - `0x8006adac`: indexes `commentary` (`0x80015f80`, stride `0x4d`).
+  - `0x800cdbd0`, `0x800ce350`, `0x800ce3cc`, `0x800ce4c0`, `0x800ce5d0`, `0x800ce698`, `0x800ce714`, `0x800ce7c8`: runtime numeric strings from `0x800cd8d0`/`0x800cd9a4` (integer → fullwidth Shift-JIS digits); `0x800cdc14` draws BSS buffer at `0x800de61c` (stride `0x0b`).
+- **Full overlay sweep:** `END_G.BIN`, `EVENT.BIN`, and `RACE.BIN` have **0** `0x80029f2c` callers, **0** `0x8002a2e8` callers, and **0** runs of ≥2 font-atlas characters (`tests/test_extract.py`).
+- **Save ID / magic strings (`status: "data"`):** `0x04580` (`BISLPS-01169BUTA*`), `0x04728` and `0x05098` (both `ぶたげ～ＰＳだぞ`, passed to `0x8002e080`).
+
+## Open questions (verify in phase 5)
+- Check if `0x04594` (PS1 BIOS save block title) and `0x045d4` (`pig_tbl1`) should use fullwidth ASCII or remain Shift-JIS in the BIOS memory card manager.
+- Verify `0x8002a2e8` (0 direct callers, 0 raw word pointers) is dead code during phase 5.
