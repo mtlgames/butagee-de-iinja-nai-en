@@ -135,6 +135,13 @@ def build(out_bin=OUT_BIN, out_cue=OUT_CUE, identity=False, force_unpack=False, 
                                            tmp=WORK_DIR / f"asm_{out_bin.stem}")
         print(f"patched {len(files)} files, string bank {bank} B")
         xml = write_patched_tree(files, WORK_DIR / f"disc_{out_bin.stem}")
+        if out_bin == OUT_BIN.resolve():
+            lines = [
+                f"{e['id']}\t{int(e['ram'], 16):08X}"
+                for e in insert.load_script()
+                if e["status"] not in ("data", "empty") and e["group"] not in insert.BIOS_GROUPS
+            ]
+            (BUILD_DIR / "strings.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     mkpsxiso = _find_tool("mkpsxiso")
     cmd = [str(mkpsxiso), "-y"]

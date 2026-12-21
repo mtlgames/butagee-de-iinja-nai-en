@@ -74,9 +74,11 @@ Every tile/TIM-drawn Japanese element found by inspecting all `.AMI` archives in
 | `D/Z/K_RACE.AMI` | `#12` strategy box, `#13` `レースを選択してください / レース場から出る`, `#14` BG w/ logo corner, `#15` font copy, `#18` `短距離/中距離/長距離`, `#19` `決定/戻る`. | Race select menu. |
 | `D/Z/K_{HARU,NATU,AKI,FUYU}.AMI` | 6 racecourse hub BGs × 4 seasons = 24 TIMs (`競豚場` signs, names in `gfx/names.py` `COURSES`, `豚券`, `padock`). | Fix `padock` → `Paddock` too. |
 
-## Not yet visually inspected (verify in phase 6/8)
-- `D/TIM/CHAR.AMI` (92 MB), `D/TIM/CHAR_V.AMI` (1.6 MB), `D/TIM/COURSE.AMI` (30 MB): appear to be 3D/sprite pig and racecourse textures; confirm no Japanese track banners during phase 2/8 emulator tour.
-- `D/MAP/BARN05.AMI`, `D/MAP/BARN06.AMI`, `D/E/SLEM.AMI`, `D/E/TLEM.AMI`: confirmed pig sprites only from survey sheets.
-- `D/Z/K_BUTA.AMI`, `D/Z/K_RUN.AMI`: confirmed pig sprites only.
-- `D/MOV/PIG_GAME.STR`, `D/MOV/SLGMOVIE.STR`: check for voiced Japanese speech / on-screen Japanese text when warping/playing in phase 2/8.
-- `D/AVOI/V000.STR..V215.STR`: 216 XA voice clips (audio only; confirm in phase 2/6 whether game has subtitles or just announcer/dialogue voices).
+## Verified non-text / movie findings (phase 8)
+- `D/TIM/CHAR.AMI` (92 MB, 396 × `1280×256` 4bpp TIMs): only 12 unique pixel blocks repeated across 33 palette swaps;
+  pure pig sprite sheets, no text (`work/qa/char_check/uniq_sheet.png`).
+- `D/TIM/CHAR_V.AMI` (1.6 MB): pig sprites only, no text.
+- `D/MAP/BARN05.AMI`, `D/MAP/BARN06.AMI`, `D/E/SLEM.AMI`, `D/E/TLEM.AMI`, `D/Z/K_BUTA.AMI`, `D/Z/K_RUN.AMI`: pig sprites only.
+- `D/MOV/SLGMOVIE.STR` (4.9 MB, 2119 sectors, 15 fps MDEC + XA): spinning Shangri-La logo and chime audio only; no speech, no Japanese text.
+- `D/MOV/PIG_GAME.STR` (21.4 MB, 9161 sectors, 15 fps MDEC + XA): attract-mode tutorial video with **music only (no speech)** and **baked-in Japanese captions over original Japanese UI footage** (barn, feed blending, training, race, game over/buy-back). Left untranslated pending owner ruling (re-encoding embeds game footage in the xdelta patch and triggers `patchaudit.py`).
+- `D/AVOI/V000.STR..V215.STR`: 216 XA voice clips (audio only; no on-screen subtitles in the game).

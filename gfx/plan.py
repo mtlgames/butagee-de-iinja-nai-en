@@ -69,7 +69,7 @@ def race_sets(out):
     races = names.RACES
     sh = {n if n < 89 else 92: strip(races[r][2], 17, **SH_SHADOW) for n, r in enumerate(names.SH_ORDER)}
     sh[92] = strip(races[52][2], 17, **SH_SHADOW)
-    sh[90] = plate("Races Won", (62, 20, 258, 38), 19, clear=(62, 18, 258, 39), **SH_SHADOW)
+    sh[90] = plate("Races Won", (62, 18, 258, 37), 19, clear=(62, 18, 258, 40), **SH_SHADOW)
     sh[91] = strip("Left/Right: turn page", 2, **SH_SHADOW)
     out["D/S/SH.AMI"] = sh
 
@@ -139,7 +139,7 @@ def stat_sheet(rows, w):
     return draw
 
 
-STATS = ["Bones", "Guts", "Speed", "Stamina", "Max Stamina", "Fullness"]
+STATS = ["Bone", "Guts", "Speed", "Stamina", "Max Stamina", "Fullness"]
 stats_minigame = stat_sheet(STATS, 128)
 stats_barn = stat_sheet(["Temper", *STATS[:5], "Weight", "Fullness"], 128)
 
@@ -190,7 +190,11 @@ def barn01():
            85: glow("Super Great", WHITE, (0, 213, 255), (0, 82, 255)),
            146: wood_label([((4, 2, 56, 17), "Name"), ((229, 2, 285, 17), "All OK")], 13)}
     for n, text in enumerate([*names.TEMPERS, "Hates You", "Dislikes You", "Friends", "In Love", "My Honey"]):
-        out[21 + n] = strip(text, 0, 17, "c", weight=500)
+        def _clear_strip(p, text=text):
+            ink = p.ink(0.008)
+            p.idx[:] = p.empty
+            p.text((0, 0, p.w - 1, p.h), text, ink, 17, "c", weight=500)
+        out[21 + n] = _clear_strip
     for n, (_, en) in enumerate(names.FEEDS):
         out[116 + n] = feed_plate(en)
     return out
@@ -218,7 +222,7 @@ def record_card(p):
 
 
 def status_screen(p):
-    left = [(60, "Sex"), (87, "Temper"), (114, "Weight"), (141, "Fullness"), (167, "Bones")]
+    left = [(60, "Sex"), (87, "Temper"), (114, "Weight"), (141, "Fullness"), (167, "Bone")]
     right = [(87, "Guts"), (114, "Speed"), (141, "Stamina")]
     for x0, rows in ((17, left), (161, right)):
         for y, text in rows:
@@ -297,11 +301,13 @@ def keyboard(chars):
     assert len(cells) == len(set(chars)) == 46
 
     def draw(p):
-        ink = p.ink(0.08)
+        is_pink = p.pal[p.opaque, 2].mean() > 180 and p.pal[p.opaque, 1].mean() < 160
+        ink = (255, 115, 255) if is_pink else p.ink(0.08)
+        sz, dy = (12, -2) if is_pink else (13, -1)
         p.idx[:] = p.empty
         for (cx, cy), ch in zip(cells, chars):
             x, y = cx * 16, cy * 16
-            p.text((x, y, x + 16, y + 14), ch, ink, 14, weight=500)
+            p.text((x, y, x + 16, y + 14), ch, ink, sz, weight=500, dy=dy)
             if ch == "0":  # slashed, unlike the letter O
                 for k in range(6):
                     p.idx[y + 9 - k, x + 5 + k] = p.nearest(np.array([ink], float))[0]
@@ -604,11 +610,11 @@ def ending():
     return {16: many(rows16(names.ROLES), ending_record),
             17: rows16(races[:16]),
             18: rows16(races[16:20] + crowns + names.THANKS_1),
-            19: many(rows16([a for a, _ in names.CAST], 14, 100, align="l"),
-                     rows16([b for _, b in names.CAST], 103, 192, align="l")),
+            19: many(rows16([a for a, _ in names.CAST], 2, 100, align="l"),
+                     rows16([b for _, b in names.CAST], 100, 192, align="l")),
             20: rows16(names.STAFF_1),
             21: rows16(names.STAFF_2),
-            22: many(rows16(["Max Stamina", "Stamina", "Speed", "Temper", "Fullness", "Guts", "Bones", "Weight"], 3, 130,
+            22: many(rows16(["Max Stamina", "Stamina", "Speed", "Temper", "Fullness", "Guts", "Bone", "Weight"], 3, 130,
                             align="l", first=1),
                      rows16(names.TEMPERS, 30, 97, align="r", first=9)),
             23: rows16(names.PIGS[:11]),

@@ -662,7 +662,7 @@
    "lui:0x8002ddcc"
   ],
   "jp": "（キャンセルボタンでタイトルに　",
-  "en": "(Press Cancel to return to the title",
+  "en": "(Press Cancel to return to Title",
   "status": "done",
   "notes": ""
  },
@@ -679,7 +679,7 @@
    "lui:0x8002ddbc"
   ],
   "jp": "（キャンセルボタンでシステムに　",
-  "en": "(Press Cancel to return to the system",
+  "en": "(Press Cancel to return to System",
   "status": "done",
   "notes": ""
  },
@@ -696,7 +696,7 @@
    "lui:0x8002de00"
   ],
   "jp": "　もどります）　　　　　　　　　",
-  "en": "screen)",
+  "en": "when you're done)",
   "status": "done",
   "notes": ""
  },

@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator: not started. `build/butagee_en.bin` is verified by `tools/check.py` and passes smoke.
+- **Phase:** 9. Release: not started. Phase 8 passed (`qa_gate.py check` 35/35 ok, `textcover.py` 259/259, `tools/check.py` exit 0, smoke ok).
 - **Done:**
   - Phase 0 (2026-12-21): repo wired, emulator and disc tools fetched, dump hash recorded, original disc boots
     headless, pad input and Lua work, guard hook blocks the `sed -i` canary in session.
@@ -60,17 +60,36 @@ Updated at the end of every session. Keep it to what the next session needs; his
     all overlays, and `jp_left.py` clean on `SLPS_011.69` (only `save_magic` `0x004728`/`0x005098`), `MAP.BIN`, and
     the commentary/bank range `0x6780-0x74bc`. Rebuilt `build/butagee_en.bin` byte-identical to pre-edit
     (`574,189,056 B`, sha1 `766b81d80455fc0d837ff116c41b1e4371928e07`, 12.2s); smoke passes.
-- **Next:** Phase 8: emulator QA tour and `qa_gate.py check work/qa/manifest.tsv work/qa/verdicts` on read-only visual-QA
-  verdicts. Not yet seen in game: calendar pages, race record, course records, won-race list, betting hall, Game Over,
-  password entry, a race win, Triple Crown, the start/goal signs of the other courses, full credits, and the movies
-  (`D/MOV/*.STR`, unwatched).
+  - Phase 8 (2026-12-22): emulator QA tour and visual QA complete (`tools/tour.py`, `docs/visual-qa-brief.md`). Built
+    `build/strings.tsv` emission into `tools/build.py` (259 strings). Inspected remaining media (`docs/re/graphics.md`):
+    `D/TIM/CHAR.AMI` is 12 unique pig-sprite sheets across 396 palette swaps (no text); `D/MOV/SLGMOVIE.STR` is the
+    Shangri-La logo + chime only; `D/MOV/PIG_GAME.STR` is an attract-mode tutorial video with music only (no speech) and
+    baked-in Japanese captions over Japanese UI footage (left untranslated, non-blocking question below). Created and
+    boot-verified 3 stress saves (`work/saves/stress_{max,mid,zero}.mcd`, max money `999999`, stats `9999`, `12/28`).
+    Ran full 35-case EN + JP reference tours (`work/qa/tour/`, `work/qa/tour_jp/`), covering all previously unseen
+    screens (all 12 calendar months, Race Record, all 6 Course Records, Races Won frame, Betting Hall, Password display,
+    all 9 minigames, full credits split into `ending_1..3`). `ocr_jp.py` scanned 183 EN frames (0 real Japanese left;
+    only the D5 corner logo and stylized `up!/down!` misreads). `inkbox.py` measured centred headers/pills within 0-2 px.
+    `textcover.py` passed `259/259 strings shown, 0 waived, 0 failing` (81 organically across 10 core scenes + 178 swept
+    through `0x80029f2c` by `tools/debug/stringview.lua`). Fixed all real visual-QA findings from
+    `vqa.py antigravity:gemini-helium-high`: singular `Bone` across stat/status/ending sheets (`gfx/plan.py`),
+    transparent clear for `BARN01.AMI #21..#30` (removed opaque black box behind `In Love`), bright pink katakana +
+    raised descenders on `PS.AMI #1`, `SH.AMI #90` bottom-bevel specks, widened `ending()` #19 cast columns (`2..100` /
+    `100..192`, erasing stray JP dot before `Yuto Kazama`), `"Pig entry changes are"` (`script/exe_vs.json`), and
+    balanced Cancel prompt (`script/exe_memcard.json`). Rebuilt `build/butagee_en.bin` (`574,189,056 B`,
+    sha1 `60a297dd5a619540d01ff80c0b5ec8bf43a3f982`, 13.0s); `tools/check.py` (24 tests, lint, box_gate, story QA),
+    `emu.py --smoke`, and `qa_gate.py check work/qa/manifest.tsv work/qa/verdicts` (35/35 ok) all exit 0.
+- **Next:** Phase 9: release candidate agent playtest across every chapter, `docs/polish.md` triage, and
+  `tools/release.py --version X.Y` (do not run `gh release create`).
 - **Open bugs:** none.
 - **Not verified:** the BIOS memory card title: the console's card screen stays black in PCSX-Redux, so `save_title` and
   `pig_name_bios` are only held to the Japanese cell counts by `insert.py`, never seen. The winning-bet page
-  (`0007a0`) and a non-zero prize were not reached; their budgets come from the losing page and the draw coordinates.
+  (`0007a0`), non-zero prize, populated Races Won list, Game Over / buy-back (`SO.AMI`), Triple Crown banners
+  (`CEREM.AMI`), and other courses' start/goal signs were not organically reached (all strings verified by `textcover.py`
+  via `stringview.lua` and all TIM graphics verified by `tools/gfx.py` / `tests/test_gfx.py`).
 - **Not verified:** keyboard input in the PCSX-Redux window. Its default bindings are set, but it only reads keys while
   focused, and Windows refused to give an unattended launch the focus. Headless pad input is what the tools use.
-- **Not inspected:** `D/TIM/CHAR.AMI` (396 sheets), the two movies and the 216 voice clips; do it in phase 8 (voiced
-  movies need subtitles).
-- **Waiting on the user:** two non-blocking questions, defaults in use. The brush crest on the shop's tablecloth and the
-  tiny bottle and box labels in the van stay Japanese as scenery: redraw them? Is D10 (BIOS title `h m s`) fine?
+- **Waiting on the user:** three non-blocking questions, defaults in use. The brush crest on the shop's tablecloth and
+  the tiny bottle and box labels in the van stay Japanese as scenery: redraw them? Is D10 (BIOS title `h m s`) fine?
+  Should `D/MOV/PIG_GAME.STR` (21.4 MB music-only attract-mode tutorial video with baked-in Japanese captions over
+  original Japanese UI footage) be left as-is to avoid embedding game footage in the xdelta patch (`patchaudit.py`)?
