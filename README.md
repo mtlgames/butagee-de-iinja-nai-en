@@ -13,13 +13,14 @@ helps most.
 
 | Part | Status |
 |---|---|
-| <Dialogue / story> | <Translated> |
-| <Menus, items, skills, system messages> | <Translated> |
-| <Title screen, logos, graphics with text> | <Translated / Left in Japanese> |
-| <Name entry> | <Translated / Japanese kana only> |
-| <Songs, voiced lines, credits roll> | <Left in Japanese> |
+| Dialogue, story, commentary, feed ads | Translated |
+| Menus, items, system messages, memory card prompts | Translated |
+| Title screen, calendars, race names, stat sheets, credits (graphics with text) | Translated (redrawn) |
+| VS passwords | Kana replaced by distinct signs; a Japanese password must be converted cell by cell |
+| Attract-mode tutorial video (`PIG_GAME.STR`: music only, captions baked into the footage) | Left in Japanese |
+| Brush crest on the shop tablecloth, tiny bottle and box labels in the van | Left in Japanese (scenery) |
 
-Known issues: <none known / see [Issues](../../issues)>.
+Known issues: the BIOS memory card title uses `h m s` in the fixed cells (see `docs/decisions.md` D10); see [Issues](../../issues).
 
 ## What's here
 
@@ -40,11 +41,11 @@ Known issues: <none known / see [Issues](../../issues)>.
 Needs Python 3.12+ and your own dump of the Japanese game.
 
 ```sh
-git clone https://github.com/minhnhattonthat/<repo>
-cd <repo>
-# copy your dump to: rom/<file>
-#   (<size> bytes, SHA-1 <sha1>; the build refuses any other dump, see rom.sha1)
-python -X utf8 tools/build.py                          # -> build/<game>_en.<ext>
+git clone https://github.com/minhnhattonthat/butagee-de-iinja-nai-en
+cd butagee-de-iinja-nai-en
+# copy your dump to: rom/'Butagee' de Iinja Nai (Japan).bin
+#   (574,189,056 bytes, SHA-1 1a9ea3c422c286ae5c9fa1b3f275e5829ad913e2; the build refuses any other dump, see rom.sha1)
+python -X utf8 tools/build.py                          # -> build/butagee_en.bin + .cue
 python -X utf8 tools/check.py                          # tests + text lint
 ```
 
@@ -56,8 +57,8 @@ If you enjoy this translation, you can support my work on Ko-fi:
 
 ## Licence
 
-Tools and English translation: MIT. The original Japanese text in `script/` is <publisher>'s and is included only so
-the translation can be checked against it. <Game title> is (c) <publisher>; this project is not affiliated with them.
+Tools and English translation: MIT. The original Japanese text in `script/` is Shangri-La's and is included only so
+the translation can be checked against it. "Butagee" de Iinja Nai? is (c) Shangri-La; this project is not affiliated with them.
 Do not share patched ROMs.
 
 The translation was made with extensive AI assistance (Claude by Anthropic). Corrections are very welcome.

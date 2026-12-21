@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release: not started. Phase 8 passed (`qa_gate.py check` 35/35 ok, `textcover.py` 259/259, `tools/check.py` exit 0, smoke ok).
+- **Phase:** 9. Release: v1.0 zip built and verified (`release/Butagee_de_Iinja_Nai_EN_v1.0.zip`: xdelta 1.4 MB + README; patchaudit ok, re-apply identical). Phase 8 passed (`qa_gate.py check` 35/35 ok, `textcover.py` 259/259, `tools/check.py` exit 0, smoke ok).
 - **Done:**
   - Phase 0 (2026-12-21): repo wired, emulator and disc tools fetched, dump hash recorded, original disc boots
     headless, pad input and Lua work, guard hook blocks the `sed -i` canary in session.
@@ -79,8 +79,13 @@ Updated at the end of every session. Keep it to what the next session needs; his
     balanced Cancel prompt (`script/exe_memcard.json`). Rebuilt `build/butagee_en.bin` (`574,189,056 B`,
     sha1 `60a297dd5a619540d01ff80c0b5ec8bf43a3f982`, 13.0s); `tools/check.py` (24 tests, lint, box_gate, story QA),
     `emu.py --smoke`, and `qa_gate.py check work/qa/manifest.tsv work/qa/verdicts` (35/35 ok) all exit 0.
-- **Next:** Phase 9: release candidate agent playtest across every chapter, `docs/polish.md` triage, and
-  `tools/release.py --version X.Y` (do not run `gh release create`).
+- Phase 9 (2026-12-22): `tools/release.py` (skill template, configured): build, 24 tests, smoke, qa_gate (35 sheets + 4
+  story chapters; 01 and 04 re-reviewed after later script edits), textcover 259/259, box_gate, `docs/polish.md` all
+  ticked (D11), README filled, xdelta (`-B` capped at 256 MiB: xdelta3 did not match source offsets past 512 MiB),
+  re-apply identical, patchaudit ok. Skill `patchaudit.py` `filler` extended for periodic fill (`___DUMMY.DAT`), see
+  `docs/skill-gotchas.md`.
+- **Next:** nothing required. The owner publishes (`gh release create` is never run by the agent). Optional: agent
+  playtest of every chapter on the release candidate (not run).
 - **Open bugs:** none.
 - **Not verified:** the BIOS memory card title: the console's card screen stays black in PCSX-Redux, so `save_title` and
   `pig_name_bios` are only held to the Japanese cell counts by `insert.py`, never seen. The winning-bet page
