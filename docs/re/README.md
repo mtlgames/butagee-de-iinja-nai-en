@@ -12,4 +12,7 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| [disc.md](disc.md) | Disc layout, CDBLIB file table (`0x7c430`/`0x7d1c8`), EXE header, overlays (`0x800c4980`), `.AMI`/`.STR` containers | verified (zero runs unverified) |
+| [text.md](text.md) | Text draw routine (`0x80029f2c`), Shift-JIS format, `SLPS_011.69` & `D/BIN/MAP.BIN` string tables | verified (22+11 dynamic callers to trace) |
+| [font.md](font.md) | 256×256 4bpp font atlas (18 copies), glyph grid & 61-entry kanji table (`0x80096180`) | verified |
+| [graphics.md](graphics.md) | Full graphics-text survey across all `.AMI` archives, multi-copy asset matrix | verified (`D/TIM/` & `.STR` to confirm in tour) |

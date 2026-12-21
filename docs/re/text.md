@@ -1,0 +1,50 @@
+# Text engine and dynamic string tables
+
+Verified against `SLPS_011.69` and `D/BIN/MAP.BIN`.
+
+## Rendering engine (verified)
+- **No BIOS kanji font (`Krom2RawAdd` / `B0:51`) is used.**
+- Primary draw routine: **`0x80029f2c`** (file `0x1a72c` in `SLPS_011.69`).
+  - Signature: `draw_text(char *str, int x, int y, int cols_per_line, int clut_or_slot)` (5th arg at `0x10($sp)`).
+  - Callers: **97** direct `jal 0x80029f2c` in `SLPS_011.69` (53 static `$a0`, 22 dynamic), **33** in `D/BIN/MAP.BIN` (11 static `$a0`, 11 dynamic), **0** in `END_G.BIN`, `EVENT.BIN`, `RACE.BIN`.
+  - Secondary function `0x8002a2e8` (file `0x1aae8`): shares the same glyph table (`0x80096180`) and logic, **0 direct callers** in EXE or overlays (unused/dead code; verify indirect calls during phase 5).
+- **Encoding:** standard **2-byte Shift-JIS (CP932)**, NUL-terminated. No control codes other than `\0` inside `0x80029f2c` (the loop reads 2 bytes unconditionally: `lbu 0($s2), lbu 1($s2), addiu $s2, 2`).
+- **Spacing & wrapping:** fixed 16×16 pixel quad drawn via `0x800227c4`; advances `x += 0x12` (18 px) per character; wraps to `x = 0, y += 0x12` every `$a3` characters (`cols_per_line`).
+- **Fullwidth space `0x8140`:** skipped without emitting a quad, advances `x += 0x12`.
+- **Quirk:** game strings routinely use wave dash `～` (`0x8160`) instead of `ー` (`0x815b`) because `～` is in the custom font atlas and `ー` is not.
+- **Note for phase 5 (English font / VWF):** adding 1-byte ASCII support (with half-width or proportional VWF advance) in `0x80029f2c` is straightforward (~20-30 MIPS instructions) and avoids wasting 18 px per letter.
+
+## `SLPS_011.69` text regions (verified via SJIS scan + `xref`)
+All offsets are file offsets in `SLPS_011.69` (`RAM = off + 0x8000f800`).
+
+| File range | RAM range | Format | Count / notes |
+|---|---|---|---|
+| `0x04088..0x0453b` | `0x80013888..0x80013d3b` | NUL-terminated C strings | Memory card check/save/load prompts, `ＳＡＶＥ`, `ＬＯＡＤ` |
+| `0x04594..0x045d3` | `0x80013d94..0x80013dd3` | Fixed 62 B | PS1 memcard save block title (`「ぶたゲー」...時間　分　秒（　）`). Note: `0x04580` `BISLPS-01169BUTA*` is the save ID — **do not translate**. |
+| `0x045d4..0x046af` | `0x80013dd4..0x80013eaf` | 11 × `0x14` (20 B) | Pig names table #1 (fullwidth-space padded, uses `ー`) |
+| `0x047f0..0x04894` | `0x80013ff0..0x80014094` | NUL-terminated C strings | System / Config menu (`ロ～ド`, `コンフィグ`, `パスワ～ド`, `サウンド`, `ボタンはいち`, `がめんちょうせい`, `モノラル`, `ステレオ`, button hints) |
+| `0x05098..0x050a8` | `0x80014898..0x800148a8` | 16 B C string | `ぶたげ～ＰＳだぞ` (debug/signature string? check xref) |
+| `0x051c8..0x0525b` | `0x800149c8..0x80014a5b` | NUL-terminated C strings | VS Entry UI (`エントリ～`, `グレ～ド`, `　コ～ス`, `レ～スする`, `すべてＯＫ`, `　なし`, `　１豚`..`　４豚`, `　ＯＫ`, `パスワ～ド`, `さくせん`, `ポイントクリア`) |
+| `0x052a8..0x053c7` | `0x80014aa8..0x80014bc7` | NUL-terminated C strings | VS Entry status & exit confirmation |
+| `0x0543c..0x0587b` | `0x80014c3c..0x8001507b` | NUL-terminated C strings (4-aligned) | VS Mode memory card messages (~24 strings, fullwidth-space padded to 40 B except `0x056a4` `じかん/ふん/びょう` = 30 B) |
+| `0x06628..0x0677d` | `0x80015e28..0x80015f7d` | 18 × `0x13` (19 B) | Pig names table #2 (all 18 pigs, uses `～`) |
+| `0x06780..0x074bb` | `0x80015f80..0x80016cbb` | 44 × `0x4d` (77 B) | Paddock/race commentary lines (some slots blank) |
+| `0x86a74..0x86a92` | `0x80096274..0x80096292` | 30 B | `　　　じかん　　ふん　　びょう` (duplicate #1) |
+| `0x87428..0x87446` | `0x80096c28..0x80096c46` | 30 B | `　　　じかん　　ふん　　びょう` (duplicate #2) |
+| `0x89cec..0x89dbd` | `0x800994ec..0x800995bd` | 11 × `0x13` (19 B) | Pig names table #3 (11 main pigs, uses `～`) |
+| `0x89ebc..0x89f31` | `0x800996bc..0x80099731` | 9 × `0x0d` (13 B) | Barn main menu labels (`日めくり`, `状態`, `じょうほう`, `ちょうきょう`, `餌`, `ラジオ`, `レ～ス`, `とんとん`, `システム`) |
+| `0x89fc0..0x8a3df` | `0x800997c0..0x80099bdf` | 32 × `0x21` (33 B) | Feed descriptions (**duplicate copy #1**; copy #2 is in `D/BIN/MAP.BIN`) |
+
+## `D/BIN/MAP.BIN` text regions (verified via SJIS scan + `xref`)
+All offsets are file offsets in `MAP.BIN` (`RAM = off + 0x800c4980`).
+
+| File range | RAM range | Format | Count / notes |
+|---|---|---|---|
+| `0x00278..0x00697` | `0x800c4bf8..0x800c5017` | 32 × `0x21` (33 B) | Feed descriptions (**duplicate copy #2**; entry 0 differs: `えらんでるものをかい．外にでます`) |
+| `0x00698..0x006aa` | `0x800c5018..0x800c502a` | NUL-terminated C strings | `かう`, `外にでる` |
+| `0x00760..0x007e6` | `0x800c50e0..0x800c5166` | NUL-terminated C strings | Race/betting UI (`０００００`, `レ～スめい`, `けっか`, `かくとく賞金`, `０`, `ぶ～`, `．`, `．．．．あたった！`, `．．．．はずれたぁ`, `－`, `けいひん`, `Ｘ`, `もちぶ～`) |
+| `0x00a30..0x00a53` | `0x800c53b0..0x800c53d3` | NUL-terminated C strings | Race hub menu (`　　豚券`, `　レ～ス場`, `　パドック`) |
+
+## Open questions (verify in phase 4/5)
+- Trace the 22 dynamic callers in `SLPS_011.69` and 11 dynamic callers in `MAP.BIN` to confirm no pointer table was missed (e.g. `0x800496cc..0x80049a60`, `0x8005eb94..0x8005f4c4`, `0x8006ace0..0x8006adac`, `0x800ce350..0x800ce7c8`).
+- Check if `0x04594` (save block title) renders cleanly with ASCII/halfwidth in the PS1 BIOS memory card manager or should use fullwidth ASCII / stay Shift-JIS.
