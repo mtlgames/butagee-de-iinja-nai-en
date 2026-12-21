@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check: not started. `build/butagee_en.bin` is a full English build (text and pictures).
+- **Phase:** 8. QA in the emulator: not started. `build/butagee_en.bin` is verified by `tools/check.py` and passes smoke.
 - **Done:**
   - Phase 0 (2026-12-21): repo wired, emulator and disc tools fetched, dump hash recorded, original disc boots
     headless, pad input and Lua work, guard hook blocks the `sed -i` canary in session.
@@ -49,11 +49,21 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `docs/polish.md` was rebuilt from those reports.
   - VS passwords: the 92 kana became 92 distinct signs in the same cells (capitals and digits for hiragana, pink small
     letters and signs for katakana), so a Japanese password must be converted cell by cell (`gfx/plan.py` `keyboard`).
-- **Next:** Phase 7: write the one-command check (`tools/check.py` + `batches.py lint` + `box_gate.py` + `romdiff.py`
-  over the changed files, plus `qa_gate.py check work/qa/story/manifest.tsv work/qa/story/verdicts`, which phase 6's
-  recorded check leaves out) and put it in `docs/status.json`. Then phase 8's tour; not yet seen in game: calendar pages,
-  race record, course records, won-race list, betting hall, Game Over, password entry, a race win, Triple Crown, the
-  start/goal signs of the other courses, full credits, and the movies (`D/MOV/*.STR`, unwatched).
+  - Phase 7 (2026-12-22): one-command check complete (`tools/check.py`, 36.3s): runs `unittest` (24 tests, incl. new
+    `tests/test_romdiff.py`), `tools/batches.py lint` (283 entries, 0 problems), `tools/box_gate.py` (259 strings,
+    0 over), and `qa_gate.py check work/qa/story/manifest.tsv work/qa/story/verdicts` (4 sheets, 0 issues). Copied
+    `tools/romdiff.py` from the skill (`--selftest` ok); added `HOOK_ORIG` byte assertions and optional `writes`
+    logging to `tools/insert.py`. `tests/test_romdiff.py` verifies all 271 translatable entries written (data entries
+    untouched), exact 56-file patch set and sizes, `romdiff.check()` with write logs on `SLPS_011.69` (asm ranges
+    derived by assembling onto inverted dummy buffers) and `D/BIN/MAP.BIN`, `.AMI` diffs bounded to planned TIM pixels
+    and 19 font atlas copies, no external branch/call/pointer landing inside `0x80029f2c..0x8002a6a8` across EXE and
+    all overlays, and `jp_left.py` clean on `SLPS_011.69` (only `save_magic` `0x004728`/`0x005098`), `MAP.BIN`, and
+    the commentary/bank range `0x6780-0x74bc`. Rebuilt `build/butagee_en.bin` byte-identical to pre-edit
+    (`574,189,056 B`, sha1 `766b81d80455fc0d837ff116c41b1e4371928e07`, 12.2s); smoke passes.
+- **Next:** Phase 8: emulator QA tour and `qa_gate.py check work/qa/manifest.tsv work/qa/verdicts` on read-only visual-QA
+  verdicts. Not yet seen in game: calendar pages, race record, course records, won-race list, betting hall, Game Over,
+  password entry, a race win, Triple Crown, the start/goal signs of the other courses, full credits, and the movies
+  (`D/MOV/*.STR`, unwatched).
 - **Open bugs:** none.
 - **Not verified:** the BIOS memory card title: the console's card screen stays black in PCSX-Redux, so `save_title` and
   `pig_name_bios` are only held to the Japanese cell counts by `insert.py`, never seen. The winning-bet page

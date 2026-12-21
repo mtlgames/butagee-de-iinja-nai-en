@@ -21,6 +21,17 @@ from tbl import Table
 ASM = ROOT / "asm" / "text.asm"
 BOXES = ROOT / "docs" / "boxes.tsv"
 HOOK, HOOK_END = 0x80029F2C, 0x8002A6A8  # the draw routine plus the dead twin after it
+# Expected original bytes at fixed single-word hook sites in SLPS_011.69 (RAM -> little-endian bytes).
+HOOK_ORIG = {
+    0x8002E508: bytes.fromhex("0e000526"),  # addiu a1, s0, 0x0e (BIOS title pig name offset)
+    0x8005EEE8: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #1a)
+    0x8005EF28: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #1b)
+    0x8005F060: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #2a)
+    0x8005F0A4: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #2b)
+    0x8005F408: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #3a)
+    0x8005F450: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #3b)
+    0x80096180: bytes.fromhex("92940000"),  # kanji entry 0 (白, unused; repurposed as ring state)
+}
 BANK = 0x6780  # file offset of the commentary table; asm/text.asm has the RAM address
 FONT_COPIES = 19
 FONT_AMI, FONT_OFF = "D/MAP/BUTACONF.AMI", 0x12E20 + 8 + 44 + 12
@@ -145,16 +156,19 @@ class Bank:
     """Long strings, in the unused tails of the commentary slots (77 B each, English fills about half). Offsets from
     BANK are 14-bit, both bytes with bit 7 set so they are never NUL."""
 
-    def __init__(self, exe, free):
+    def __init__(self, exe, free, orig=None, log=None):
         self.exe, self.free, self.seen, self.used = exe, free, {}, 0  # free: [[file offset, size]]
+        self.orig, self.log = orig, log
 
-    def ref(self, raw):
+    def ref(self, raw, writer="bank"):
         if raw not in self.seen:
             need = len(raw) + 1
             fits = [f for f in self.free if f[1] >= need]
             if not fits:
                 sys.exit(f"string bank full: no gap of {need} B left for {raw!r}")
             gap = min(fits, key=lambda f: f[1])
+            if self.log is not None:
+                self.log.append((gap[0], bytes(self.orig[gap[0]:gap[0] + need]), raw + b"\0", writer))
             self.exe[gap[0]:gap[0] + need] = raw + b"\0"
             self.seen[raw] = gap[0] - BANK
             gap[0], gap[1] = gap[0] + need, gap[1] - need
@@ -181,11 +195,24 @@ def assemble(exe, widths, tmp):
     return out.read_bytes()
 
 
-def patched_files(texts, tmp, disc=extract.DISC_ORIG):
-    """texts: {id: English}. Return ({relative path: new bytes}, bank bytes used)."""
+def patched_files(texts, tmp, disc=extract.DISC_ORIG, writes=None):
+    """texts: {id: English}. Return ({relative path: new bytes}, bank bytes used).
+
+    If writes is a dict, append (file_off, orig_bytes, new_bytes, writer) tuples per modified binary file.
+    """
     tbl = Table.load(extract.TBL_PATH)
     entries = {e["id"]: e for e in load_script()}
-    files = {rel: bytearray((disc / rel).read_bytes()) for rel in (extract.EXE_REL, extract.MAP_REL)}
+    orig_files = {rel: (disc / rel).read_bytes() for rel in (extract.EXE_REL, extract.MAP_REL)}
+    exe_orig = orig_files[extract.EXE_REL]
+    for ram, want in HOOK_ORIG.items():
+        foff = ram - extract.EXE_BASE + extract.EXE_HDR
+        got = exe_orig[foff:foff + len(want)]
+        assert got == want, f"SLPS_011.69 hook site {ram:#x} (file {foff:#x}): expected {want.hex()}, got {got.hex()}"
+    files = {rel: bytearray(data) for rel, data in orig_files.items()}
+    def put(rel, off, data, writer):
+        if writes is not None:
+            writes.setdefault(rel, []).append((off, orig_files[rel][off:off + len(data)], bytes(data), writer))
+        files[rel][off:off + len(data)] = data
     widths, pix = font.load()
     encoded, times = {}, []
     for sid, text in texts.items():
@@ -207,21 +234,22 @@ def patched_files(texts, tmp, disc=extract.DISC_ORIG):
             off, slot = int(entries[sid]["off"], 16), entries[sid]["slot_len"]
             kept = len(raw) + 1 if len(raw) < slot else 4  # a 3-byte reference and its NUL
             free.append([off + kept, slot - kept])
-    bank = Bank(files[extract.EXE_REL], free)
+    bank_log = writes.setdefault(extract.EXE_REL, []) if writes is not None else None
+    bank = Bank(files[extract.EXE_REL], free, exe_orig, bank_log)
     for sid, raw in sorted(encoded.items(), key=lambda kv: -len(kv[1])):  # longest first, while gaps are whole
         e = entries[sid]
         off, slot = int(e["off"], 16), e["slot_len"]
         if len(raw) >= slot:
-            raw = bank.ref(raw)
+            raw = bank.ref(raw, f"bank:{sid}")
         end = len(raw) + 1 if e["group"] == "commentary" else slot  # the tail of a commentary slot is the bank's
-        files[e["file"]][off:off + end] = raw.ljust(end, b"\0")
+        put(e["file"], off, raw.ljust(end, b"\0"), sid)
     for sid in times:
         e = entries[sid]
-        raw = encode_time(e, texts[sid], tbl, widths, bank.ref)
+        raw = encode_time(e, texts[sid], tbl, widths, lambda r, s=sid: bank.ref(r, f"bank:{s}"))
         check_pokes(e, raw)
         off, slot = int(e["off"], 16), e["slot_len"]
         assert len(raw) < slot
-        files[e["file"]][off:off + slot] = raw.ljust(slot, b"\0")
+        put(e["file"], off, raw.ljust(slot, b"\0"), sid)
 
     files[extract.EXE_REL] = assemble(bytes(files[extract.EXE_REL]), widths, tmp)
 
