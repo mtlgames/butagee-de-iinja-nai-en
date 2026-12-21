@@ -5,7 +5,7 @@ Verified by disassembling `0x80029f2c` (`SLPS_011.69` file `0x1a72c`), dumping t
 ## Format
 - **256×256 px, 4bpp + CLUT**, 16×16 cell grid (16 cols × 16 rows = 256 glyph slots).
 - **Cute handwritten rounded white glyph style**, transparent index 0.
-- Identical pixel data across **all 18 copies** (`sha1(pixels)[:10] == fcd91dc8d7`):
+- Identical pixel data across **all 19 copies** (`sha1(pixels)[:10] == fcd91dc8d7`): the 18 below plus `TLE.AMI@0x5dbdc`:
   - 17 copies loaded at VRAM `(896, 0)`:
     - `D/Z/K_RACE.AMI@0x1d980`
     - `D/MAP/BARN01.AMI` ×11 (`0x55674`, `0x123c84`, `0x1f2294`, `0x2c08a4`, `0x38eeb4`, `0x45d4c4`, `0x52bad4`, `0x5fa0e4`, `0x6c86f4`, `0x796d04`, `0x865314`)
@@ -16,7 +16,7 @@ Verified by disassembling `0x80029f2c` (`SLPS_011.69` file `0x1a72c`), dumping t
     - `D/MAP/PADDOCK.AMI@0x4bac0`
   - 1 copy loaded at VRAM `(640, 0)`:
     - `D/Z/K_MEM.AMI@0x1ac98`
-- **All 18 copies must be patched identically** (unless unified in code/VRAM during phase 5).
+- **All 19 copies are patched identically** by `tools/insert.py`, which stops if it finds another count.
 
 ## Character layout (verified)
 | Grid range | Shift-JIS code range | Count | Contents |

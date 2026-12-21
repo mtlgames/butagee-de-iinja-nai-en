@@ -64,10 +64,5 @@ def patch_atlas(pixels, pix):
     return bytes(out)
 
 
-def width(text, widths):
-    """Pixel width of one line of plain ASCII."""
-    return sum(widths[ord(c) - 0x20] for c in text)
-
-
 if __name__ == "__main__":
     render(sys.argv[1])

@@ -129,6 +129,9 @@ local last
 
 L.on_frame(function(n)
   cheats()
+  -- After a race the headless emulator never delivers libspu's DMA-done event and SpuIsTransferCompleted (0x8008acb8)
+  -- spins forever, on the original disc too. Drop its retry branch (0x8008ad28 beqz) as soon as the EXE is in RAM.
+  if peek32(0x8008ad28) == 0x1040fffb then poke32(0x8008ad28, 0) end
   -- shots.py: AFTER="8 right;40 -" is pressed once from frame AFTER_AT
   if AFTER and n == AFTER_AT then
     for frames, keys in AFTER:gmatch("(%d+) ([^;]+)") do L.press(keys, tonumber(frames)) end

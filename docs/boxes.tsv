@@ -1,0 +1,40 @@
+# Measured boxes, one row per group; "group:offset" overrides one string. Checked by tools/box_gate.py.
+# line_max = pixels from the string's x to the last pixel that may be drawn (the whole game is VWF: wrap is always px).
+# Shots are sheets of the --ruler build: digits filling the budget exactly, a "|" on its last 3 px. Regenerate: docs/re/engine.md.
+# group	wrap	line_max	shot	lines	note
+barn_menu	px	100	work/qa/shots/menus.png	1	white bubble, 9 positions; centre with {c:98}
+time_label	px	140	work/qa/shots/saves.png	1	digits poked at fixed cells: copy the marker layout in insert.py
+feed_desc_barn	px	288	work/qa/shots/menus.png	1	bottom strip, x 16
+feed_desc_shop	px	288	work/qa/shots/menus.png	1	bottom strip, x 16
+shop_choice:698	px	73	work/qa/shots/menus.png	1	bubble over the van; centre with {c:32}
+shop_choice:6a0	px	90	work/qa/shots/menus.png	1	bubble at the exit; centre with {c:68}
+commentary	px	288	work/qa/shots/race.png	2	paddock strip y 172-210 holds two lines; the JP ran to a third below it
+memcard_msg	px	288	work/qa/shots/saves.png	1	each string is one row (y 176/194/212); 004160 = Yes/No, keep both words under the highlight (JP cells 144 and 216)
+memcard_label	px	90	work/qa/shots/saves.png	1	plaque; centre with {c:72}
+config_menu	px	140	work/qa/shots/menus.png	1	green buttons, x 32
+config_menu:4858	px	288	work/qa/shots/menus.png	1	screen-adjust help, x 16
+config_menu:4878	px	288	work/qa/shots/menus.png	1	screen-adjust help, x 16
+vs_entry_ui	px	90	work/qa/shots/saves.png	1	buttons; one string sits in up to three different buttons; centre with {c:90}
+vs_entry_ui:5204	px	76	work/qa/shots/saves.png	1	right column value; centre with {c:76}
+vs_entry_ui:520c	px	76	work/qa/shots/saves.png	1	right column value; centre with {c:76}
+vs_entry_ui:5214	px	76	work/qa/shots/saves.png	1	right column value; centre with {c:76}
+vs_entry_ui:521c	px	76	work/qa/shots/saves.png	1	right column value; centre with {c:76}
+vs_entry_ui:5224	px	76	work/qa/shots/saves.png	1	right column value; centre with {c:76}
+vs_entry_ui:522c	px	76	work/qa/shots/saves.png	1	right column value; centre with {c:76}
+vs_entry_ui:524c	px	126	work/qa/shots/saves.png	1	wide header button; centre with {c:126}
+vs_entry_status	px	180	work/qa/shots/saves.png	1	free text left of the slot column (x 198)
+vs_exit_confirm	px	288	work/qa/shots/saves.png	1	three rows; 0053a4 ends in Yes/No, keep both words under the highlight (JP cells 162 and 216)
+vs_memcard_msg	px	288	work/qa/shots/saves.png	1	each string is one row; 005748 = Yes/No (JP cells 162 and 216)
+pig_name_main	px	144	work/qa/shots/menus.png	1	feed header (narrowest) and status plate; centred by the engine hook; at most 18 characters (never in the bank)
+pig_name_all	px	144	work/qa/shots/race.png	1	paddock header; same names as pig_name_main; at most 18 characters
+race_hub_menu	px	120	work/qa/shots/race.png	1	white bubble; centre with {c:120}
+race_bet_ui	px	250	work/qa/shots/race.png	1	free rows, x 50
+race_bet_ui:760	px	90	work/qa/shots/race.png	1	digit template: stays Japanese
+race_bet_ui:76c	px	110	work/qa/shots/race.png	1	race name graphic starts at x 165
+race_bet_ui:778	px	54	work/qa/shots/race.png	1	a number starts at x 104
+race_bet_ui:780	px	114	work/qa/shots/race.png	1	prize digits can start at x 170
+race_bet_ui:790	px	18	work/qa/shots/race.png	1	digit: stays Japanese
+race_bet_ui:794	px	44	work/qa/shots/race.png	1	currency, x 260 at the furthest
+race_bet_ui:79c	px	18	work/qa/shots/race.png	1	drawn four times, 18 px apart
+race_bet_ui:7c8	px	18	work/qa/shots/race.png	1	between two numbers
+race_bet_ui:7d8	px	18	work/qa/shots/race.png	1	between prize graphic and number

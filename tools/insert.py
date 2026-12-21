@@ -1,7 +1,7 @@
 """insert.py: turn script/*.json English into patched disc files (engine hook, font, strings). Used by build.py.
 
 `en` notation: ASCII; "\\n" = newline (18 px pitch); "{x:NN}" = move the pen to NN px from the string's x (1-255);
-font symbols such as ♪ ☆ ￥ and U+3000 stay Shift-JIS (18 px cells). A string longer than its slot goes to the bank and
+"{c:NN}" at a line's start = centre that line in NN px; font symbols such as ♪ ☆ ￥ and U+3000 stay Shift-JIS (18 px cells). A string longer than its slot goes to the bank and
 the slot keeps a 3-byte reference, so no pointer changes. Format: docs/re/engine.md.
 """
 import json
@@ -18,15 +18,18 @@ import font
 from tbl import Table
 
 ASM = ROOT / "asm" / "text.asm"
+BOXES = ROOT / "docs" / "boxes.tsv"
 HOOK, HOOK_END = 0x80029F2C, 0x8002A6A8  # the draw routine plus the dead twin after it
 FONT_COPIES = 19
 FONT_AMI, FONT_OFF = "D/MAP/BUTACONF.AMI", 0x12E20 + 8 + 44 + 12
 
 BIOS_GROUPS = {"save_title", "pig_name_bios"}  # drawn by the console's memory card screen: fullwidth only
 BIOS_NAME_CELLS = 9
+IN_SLOT = {"time_label", "pig_name_main", "pig_name_all"}  # code writes into them or measures them: no bank reference
 TITLE_DIGITS = (0x22, 0x24, 0x2A, 0x2C, 0x30, 0x32, 0x38, 0x3A)  # poked by 0x8002e498
-TIME_DIGITS = (0, 2, 12, 14, 20, 22)  # poked by 0x8002c74c / 0x8004c3a4
+TIME_DIGITS = (0, 2, 4, 12, 14, 20, 22)  # poked by 0x8002c74c / 0x8004c3a4
 PEN_RE = re.compile(r"\{x:(\d+)\}")
+CENTRE_RE = re.compile(r"\{c:(\d+)\}")
 SPACE = b"\x81\x40"
 
 
@@ -34,8 +37,56 @@ def load_script(script_dir=extract.SCRIPT_DIR):
     return [e for p in sorted(script_dir.glob("*.json")) for e in json.loads(p.read_text(encoding="utf-8"))]
 
 
-def encode(text, tbl):
+def load_boxes():
+    """docs/boxes.tsv -> {key: (px, lines)}."""
+    rows = [line.split("\t") for line in BOXES.read_text(encoding="utf-8").splitlines() if line and line[0] != "#"]
+    return {r[0]: (int(r[2]), int(r[4])) for r in rows}
+
+
+def box_of(entry, boxes):
+    """(key, px, lines): the string's own row if it has one, else its group's."""
+    own = f"{entry['group']}:{int(entry['off'], 16):x}"
+    key = own if own in boxes else entry["group"]
+    if key not in boxes:
+        raise ValueError(f"{entry['id']}: no box for {own} in {BOXES.name}")
+    return key, *boxes[key]
+
+
+def fill(px):
+    """Digits exactly px wide, the last 3 px a "|" (8 is 8 px wide, 4 is 9)."""
+    n, nines = divmod(px - 3, 8)
+    if n >= nines:
+        return "8" * (n - nines) + "4" * nines + "|"
+    return "8" * n + f"{{x:{px - 3}}}|"
+
+
+def line_width(line, widths):
+    """Pixels from the string's x to the pen after the line; a {x:NN} moves the pen."""
+    x = 0
+    for part in re.split(r"(\{x:\d+\})", line):
+        m = PEN_RE.fullmatch(part)
+        x = int(m[1]) if m else x + sum(widths[ord(c) - 0x20] if " " <= c <= "~" else 18 for c in part)
+    return x
+
+
+def centre(text, widths):
+    """Resolve a leading {c:NN} on each line (centre the line in NN px) to a pen position."""
+    lines = []
+    for line in text.split("\n"):
+        m = CENTRE_RE.match(line)
+        if m:
+            line = line[m.end():]
+            pad = (int(m[1]) - line_width(line, widths)) // 2
+            if pad < 0:
+                raise ValueError(f"wider than its {m[1]} px: {line!r}")
+            line = f"{{x:{pad}}}" * (pad > 0) + line
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def encode(text, tbl, widths):
     """English -> engine bytes (no terminator)."""
+    text = centre(text, widths)
     out, pos = bytearray(), 0
     while pos < len(text):
         m = PEN_RE.match(text, pos)
@@ -114,20 +165,20 @@ def patched_files(texts, tmp, disc=extract.DISC_ORIG):
     entries = {e["id"]: e for e in load_script()}
     files = {rel: bytearray((disc / rel).read_bytes()) for rel in (extract.EXE_REL, extract.MAP_REL)}
     bank = Bank()
+    widths, pix = font.load()
     for sid, text in texts.items():
         e = entries[sid]
         if e["status"] == "data":
             raise ValueError(f"{sid} is data, not text")
-        raw = encode_bios(e, text) if e["group"] in BIOS_GROUPS else encode(text, tbl)
+        raw = encode_bios(e, text) if e["group"] in BIOS_GROUPS else encode(text, tbl, widths)
         check_pokes(e, raw)
         if len(raw) >= e["slot_len"]:
-            if e["group"] in BIOS_GROUPS or e["group"] == "time_label":
+            if e["group"] in BIOS_GROUPS | IN_SLOT:
                 raise ValueError(f"{sid}: {len(raw)} B does not fit its {e['slot_len']} B slot")
             raw = bank.ref(raw)
         off = int(e["off"], 16)
         files[e["file"]][off:off + e["slot_len"]] = raw.ljust(e["slot_len"], b"\0")
 
-    widths, pix = font.load()
     files[extract.EXE_REL] = assemble(bytes(files[extract.EXE_REL]), widths, bytes(bank.data), tmp)
 
     atlas = (disc / FONT_AMI).read_bytes()[FONT_OFF:FONT_OFF + 0x8000]
@@ -146,8 +197,8 @@ def patched_files(texts, tmp, disc=extract.DISC_ORIG):
 
 
 def marker_texts(ruler=False):
-    """Every string replaced by its file offset plus filler (or, with ruler, digits of known width)."""
-    out = {}
+    """Every string replaced by its file offset plus filler (or, with ruler, digits that exactly fill its box)."""
+    out, boxes = {}, load_boxes()
     for e in load_script():
         if e["status"] == "data":
             continue
@@ -158,9 +209,10 @@ def marker_texts(ruler=False):
         elif e["group"] == "pig_name_bios":
             text = tag
         elif e["group"] == "time_label":
-            text = "\u3000\u3000h {x:50}{x:50}{x:50}\u3000\u3000m {x:104}\u3000\u3000s"
+            text = "\u3000\u3000\u3000h {x:68}{x:68}\u3000\u3000m {x:122}\u3000\u3000s"
         elif ruler:
-            text = "1234567890" * 5
+            _, px, lines = box_of(e, boxes)
+            text = "\n".join([fill(px)] * lines)
         else:
             text = f"[{tag}] The quick brown fox jumps over the lazy dog"
             text = text[:room] if room >= len(tag) + 2 else tag[:room]

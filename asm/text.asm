@@ -260,6 +260,34 @@ emit:
     jr      ra
     sw      v0, 0(s5)
 
+; ---- pig name centring (3 screens): the game does x = centre - 18 * (strlen / 4) - (strlen % 4 ? 9 : 0) with two
+; strlen calls. The first now returns 0; the second takes half the pixel width off s0 (= centre there) and returns 0.
+name_len0:
+    jr      ra
+    move    v0, zero
+name_centre:
+    move    t0, zero
+@@loop:
+    lbu     v0, 0(a0)
+    addiu   a0, a0, 1
+    beqz    v0, @@done
+    sltiu   v1, v0, 0x80
+    bnez    v1, @@ascii
+    lui     v1, hi(widths - 0x20)
+    addiu   a0, a0, 1
+    b       @@loop
+    addiu   t0, t0, 18
+@@ascii:
+    addu    v1, v1, v0
+    lbu     v0, lo(widths - 0x20)(v1)
+    b       @@loop
+    addu    t0, t0, v0
+@@done:
+    srl     t0, t0, 1
+    subu    s0, s0, t0
+    jr      ra
+    move    v0, zero
+
 ranges:                             ; first code, count, first font cell
     .halfword 0x829F, 0x53, 0x00
     .halfword 0x8340, 0x3F, 0x53
@@ -271,4 +299,17 @@ widths:
 bank:
     .incbin BANK_BIN
 .endarea
+
+.org 0x8005EEE8
+    jal     name_len0
+.org 0x8005EF28
+    jal     name_centre
+.org 0x8005F060
+    jal     name_len0
+.org 0x8005F0A4
+    jal     name_centre
+.org 0x8005F408
+    jal     name_len0
+.org 0x8005F450
+    jal     name_centre
 .close

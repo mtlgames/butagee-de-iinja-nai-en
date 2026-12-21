@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 5. Engine spike and marker build, not started. Last build: `build/butagee_en.bin` (identity, 574,189,056 B, SHA-1 `1a9ea3c422c286ae5c9fa1b3f275e5829ad913e2`, smoke ok 2600 frames).
+- **Phase:** 6. Translate, not started. Last QA builds: `build/marker.bin`, `build/ruler.bin` (all scenes smoke ok). No English build yet: every `en` is empty.
 - **Done:**
   - Phase 0 (2026-12-21): repo wired, emulator and disc tools fetched, dump hash recorded, original disc boots
     headless, pad input and Lua work, guard hook blocks the `sed -i` canary in session.
@@ -33,10 +33,19 @@ Updated at the end of every session. Keep it to what the next session needs; his
     Extracted 283 entries across 8 JSON files in `script/` (275 `todo`, 3 `data`, 5 `empty`). Verified
     `tests.test_extract` (6 tests: bijection, exact byte roundtrip, fresh-extract match, 0 uncovered atlas runs,
     all static callers covered, non-clobber) and `tools/check.py` (11 tests) all pass.
-- **Next:** Phase 5 (engine spike and marker build): design ASCII/VWF font atlas (18 copies) and patch `0x80029f2c`
-  for 1-byte ASCII/VWF, build a marker disc replacing strings with `[id] marker` text, verify in-game box widths
-  and produce `docs/boxes.tsv` passing `boxes.py`.
+  - Phase 5 (2026-12-22): VWF engine hook and string bank (`asm/text.asm`, `tools/insert.py`, notes in
+    `docs/re/engine.md`), Varela Round font in all 19 atlas copies, `--marker` / `--ruler` builds, all scenes and a full
+    race boot with them, every ASCII glyph seen in game. 263 strings have a measured pixel budget (`docs/boxes.tsv`,
+    proof sheets `work/qa/shots/{menus,saves,race}.png`), checked by `tools/box_gate.py`; `tests/test_insert.py`.
+- **Next:** Phase 6 (translate): copy the skill's `batches.py` and briefs, wire its width adapter to
+  `insert.box_of` / `insert.line_width`, fill `glossary.md`, translate `script/*.json`. Read the notes column of
+  `docs/boxes.tsv` first ({c:NN} centring, Yes/No rows, digit templates that stay Japanese, 18-character pig names).
+- **Graphics text still Japanese** (not strings): VS password screen (kana grid), training results and titles, ending
+  stats, race result words, feed names, plates. Listed in `docs/re/graphics.md`.
 - **Open bugs:** none.
+- **Not verified:** the BIOS memory card title: the console's card screen stays black in PCSX-Redux, so `save_title` and
+  `pig_name_bios` are only held to the Japanese cell counts by `insert.py`, never seen. The winning-bet page
+  (`0007a0`) and a non-zero prize were not reached; their budgets come from the losing page and the draw coordinates.
 - **Not verified:** keyboard input in the PCSX-Redux window. Its default bindings are set, but it only reads keys while
   focused, and Windows refused to give an unattended launch the focus. Headless pad input is what the tools use.
 - **Waiting on the user:** nothing.

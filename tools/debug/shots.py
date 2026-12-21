@@ -27,6 +27,7 @@ ap.add_argument("--frames", type=int, default=0, help="extra frames after the sc
 ap.add_argument("--shots", help="absolute frames to shoot besides the final one")
 ap.add_argument("--lua", action="append", default=[])
 ap.add_argument("--var", action="append", default=[])
+ap.add_argument("--sav", help="memory card (.mcd)")
 ap.add_argument("--cols", type=int, default=4)
 ap.add_argument("--zoom", type=int, default=2)
 args = ap.parse_args()
@@ -44,6 +45,8 @@ def run(job):
         cmd += ["--var", f"AFTER='{steps}'", "--var", f"AFTER_AT={FRAMES[scene]}"]
     if args.shots:
         cmd += ["--shots", args.shots]
+    if args.sav:
+        cmd += ["--sav", args.sav]
     for lua in args.lua:
         cmd += ["--script", lua]
     for var in args.var:

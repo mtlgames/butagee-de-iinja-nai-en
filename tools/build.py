@@ -164,7 +164,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--identity", action="store_true", help="verify output matches rom.sha1 byte-for-byte")
     ap.add_argument("--marker", action="store_true", help="QA: every string shows its [file offset]")
-    ap.add_argument("--ruler", action="store_true", help="QA: every string is 1234567890... to measure its box")
+    ap.add_argument("--ruler", action="store_true", help="QA: every string fills its docs/boxes.tsv budget exactly")
     ap.add_argument("--qa", action="append", default=[], metavar="ID=TEXT", help="QA: override one string (repeatable)")
     ap.add_argument("--unpack", action="store_true", help="force re-unpacking work/disc_orig from the original disc")
     ap.add_argument("--out-bin", type=Path, default=OUT_BIN, help="output .bin path")

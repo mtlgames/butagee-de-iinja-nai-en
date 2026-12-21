@@ -5,5 +5,4 @@ per file; a font with no known licence doesn't go into a release.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| `fonts/ascii.png` | Varela Round, https://github.com/alefalefalef/Varela-Round-Hebrew/ | OFL 1.1 (`fonts/OFL-VarelaRound.txt`) | yes, as rendered glyphs | all in-game text (VWF) | rendered at 12 px by `tools/font.py` |
