@@ -109,7 +109,7 @@ DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 def calendar(m):
     def draw(p):
         paper = p.common((58, 18, 260, 48))
-        p.erase((57, 16, 215, 48), paper)
+        p.erase((50, 16, 215, 48), paper)  # the numerals of 9月 to 12月 start at x 52
         p.text((60, 20, 230, 46), MONTHS[m], BLACK, 25, "l", weight=500)
         p.erase((56, 48, 268, 68), paper)
         for d, x in enumerate((64, 96, 128, 160, 192, 224, 257)):
@@ -117,7 +117,7 @@ def calendar(m):
         for ox, k in ((16, m - 1), (226, m + 1)):
             if 0 <= k < 12:
                 paper = p.common((ox + 3, 170, ox + 74, 178))
-                p.erase((ox + 2, 170, ox + 76, 187), paper)
+                p.erase((ox + 1, 170, ox + 76, 187), paper)
                 p.text((ox + 2, 169, ox + 76, 179), MONTHS[k], BLACK, 9, weight=600)
                 for d, x in enumerate((5, 16, 28, 39, 50, 61, 72)):
                     p.text((ox + x - 5, 178, ox + x + 5, 187), DAYS[d][0], (238, 0, 0) if d == 0 else BLACK, 8, weight=600)
@@ -222,7 +222,9 @@ def status_screen(p):
     right = [(87, "Guts"), (114, "Speed"), (141, "Stamina")]
     for x0, rows in ((17, left), (161, right)):
         for y, text in rows:
-            p.erase((x0, y - 11, x0 + 69, y + 12), p.common((18, 51, 85, 70)))
+            green = p.common((18, 51, 85, 70))
+            p.erase((x0, y - 11, x0 + 69, y + 12), green)
+            p.erase((x0 - 1, y - 8, x0 + 71, y + 9), green)  # 満腹度 touches both ends, inside the round corners
             p.text((x0, y - 11, x0 + 69, y + 10), text, WHITE, 18, outline=[(BLACK, 1)], weight=500)
 
 
@@ -258,10 +260,23 @@ def key_config(p):
         p.text((86, y - 7, 140, y + 7), text, WHITE, 11, weight=500)
 
 
+EMPTY = """
+### #   # ##  ### # #
+#   ## ## # #  #  # #
+#   # # # # #  #  # #
+##  # # # ##   #   #
+#   #   # #    #   #
+#   #   # #    #   #
+### #   # #    #   #"""  # the outline font blurs at 24 px a word
+
+
 def empty_slot(p):
     for x in (0, 24):
-        p.erase_ink((x, 0, x + 24, 24), lambda c: lum(c) < 75, grow=1)
-        p.text((x, 0, x + 24, 24), "EMPTY", BLACK, 9, weight=700, min_size=7)
+        p.erase_ink((x, 0, x + 24, 24), lambda c: c[..., 0] < 200, grow=1)
+        for y, row in enumerate(EMPTY.split("\n")[1:]):
+            for dx, c in enumerate(row):
+                if c == "#":
+                    p.idx[8 + y, x + 1 + dx] = p.nearest(np.array([BLACK], float))[0]
 
 
 def wood_frame(p):
@@ -380,7 +395,8 @@ def betting_hall(p):
         orange = p.common((x - 8, 94, x + 9, 128))
         p.erase((x - 8, 94 + dy, x + 9, 127 + dy), orange)
         for y, s in ((103 + dy, words[0]), (118 + dy, words[1])):
-            p.text((x - 10, y - 7, x + 10, y + 7), s, (255, 0, 0), 12, outline=[(BLACK, 1)], weight=700, min_size=6)
+            rim = [] if s == "CIGS" else [(BLACK, 1)]  # an outline closes the C at this size
+            p.text((x - 10, y - 7, x + 10, y + 7), s, (255, 0, 0), 12, outline=rim, weight=700, min_size=6)
     # graffiti かねかえせ, half of it under the darkened panel
     for x0, x1 in ((0, 29), (32, 51)):
         for y in range(172, 189):

@@ -17,3 +17,4 @@ D1-D8 come from the owner's standing answers for harness runs.
 | D7 | 2026-12-21 | Existing saves or savestates | - | None provided: build the debug tool |
 | D8 | 2026-12-21 | Review agent | claude, codex, opencode, antigravity | `antigravity:gemini-helium-high` |
 | D9 | 2026-12-21 | Publishing | - | Never `gh release create`, never change the repo's visibility. The run ends at a built and verified release zip |
+| D10 | 2026-12-22 | BIOS memory card title (`exe_004594`): `h` `m` `s`, no quotes around Butagee | full words, colons, h/m/s | Agent's call under D4 (last resort), open to the user: the console draws this line, 31 fullwidth cells with digits the game writes at fixed cells. There is one cell for "minutes" and one for "seconds"; colons read badly with the game's blank-padded digits (`0: 5:26`). Quotes need 2 more cells, but the 9-cell pig name starts right after "Butagee ". Every in-game playtime label says hours / minutes / seconds in full |

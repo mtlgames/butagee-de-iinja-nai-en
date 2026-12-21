@@ -54,25 +54,25 @@ Every tile/TIM-drawn Japanese element found by inspecting all `.AMI` archives in
 | `D/E/{BEN,BOX,BUN,DASH,FRI,HURD,KON,SWIM,TILE}_{0,1,2}.AMI` | 9 minigame title banners (`256×32` 4bpp: `ベンチプレス`, `ボクシング`, `バンジージャンプ`, `ダッシュ`, `フリスビー`, `ハードル`, `おもいコンダラ`, `すいえい`, `かわらわり` — English subtitle already present under JP) + stat-up sheet (`128×192` 4bpp). | Redraw JP banners & stat-up sheet (27 files). |
 | `D/S/PS.AMI` | `#0` header, `#1` katakana keyboard, `#5` WARNING box, `#6` VS password header, `#8` hiragana keyboard, `#9` `← → BS END`, `#11` quit prompt. | Password entry screen. |
 | `D/S/SH.AMI` | `#0..#89,#92` 91 race strips, `#90` `取得レース一覧` frame, `#91` `左右のページ決定…` hint. | Won-race list. |
-| `D/S/CR.AMI` | `#2..#37` 18 pig names × 2 colors (`128×24` 4bpp), `#38..#43` 6 racecourse names (`128×24` 4bpp), `#44` `コースレコード` frame, `#45..#46` `分`/`秒`. | Course records. |
-| `D/S/SO.AMI` | `#15` `げーむおーばー`, `#16` `払い戻し金額 / 残金 / ぶ～`. | Game over / payout screen. |
+| `D/S/CR.AMI` | `#2..#37` 18 pig names × 2 colors (`128×24` 4bpp), `#38..#43` 6 racecourse names (`128×24` 4bpp), `#44` `コースレコード` frame. `#45..#47` `P1`, `P2`, `P3,OPEN` already English. | Course records. |
+| `D/S/SO.AMI` | `#15` `げーむおーばー`, `#17` `お金がたりません。`, `#19` `買い戻しますか？ (はい／いいえ)`. | Game over / buy-back screen. `#16` is a blank grey panel. |
 | `D/S/ENDING.AMI` | 4-byte prefix `62 0d 0a 1a` then 28 TIMs: `#16..#23` credits, race lists, stat labels, character & pig names (`192×256` 4bpp), `#25` save-for-VS prompt (`192×256` 4bpp). | Ending / credits (translate per D3). |
 | `D/K/CEREM.AMI` | `#0..#4` Triple Crown banners (`256×64` 4bpp: `ピューピュー/カチカチ/モリモリ/メラメラ/デタデタ 三冠達成!`). | Rest are pig trophy stills (`#5..#87`, no text). |
 | `D/MAP/BARN01.AMI` | 11 identical blocks (`#0..#149`, only `#148` pig sprite differs): `#8` `所持金`, `#17` `ご使用中`, `#18` `いく/いかない`, `#19..#30` sex/temperament/affection labels, `#32` font copy, `#40` stat-up sheet, `#42` menu strip (`カレンダー/戦績/コースレコード/取得レース一覧`), `#80..#85` radio ratings (`出番無し`..`超すごい`), `#116..#145` 30 feed strips, `#146` `ねんね/ちゅうけい` banner. | Patch all 11 blocks together. |
 | `D/MAP/BARN02.AMI` | `#0..#3` barn BG (4 seasons, `更衣室` sign, `りんご` vending machine — same BG in `BARN07.AMI` `#0..#3`), `#4..#15` 12 monthly calendar screens (`320×240` 8bpp, `1月..12月` + `日月火水木金土` + race markers). | Calendar & barn signs. |
-| `D/MAP/BARN03.AMI` | `#0..#90` 91 race name strips (`152×16` 4bpp). | See multi-copy #2. |
+| `D/MAP/BARN03.AMI` | `#0..#89` 90 race name strips (`152×16` 4bpp). | See multi-copy #2. `#90` `open` already English. |
 | `D/MAP/BARN04.AMI` | `#0` status screen (`性別/気性/体重/満腹度/骨/根性/スピード/スタミナ/MAX`), `#1` race record card (`PI/PII/PIII/オープン/合計/対ライバル/勝/敗/獲得賞金/ぶ～`), `#5` `げーむおーばー`, `#6` `調教メニュー` (9 minigame names), `#7` intensity (`ぶたなり/それなり/めいっぱい`). | Status, record & training menus. |
 | `D/MAP/BARN07.AMI` | `#0..#3` barn BG (same `更衣室`/`りんご` as `BARN02.AMI`), `#4..#7` seasonal calendar corner icon (`月`). | Changing room / calendar. |
 | `D/MAP/BUTACONF.AMI` | `#0` BG w/ title logo corner, `#1` font copy, `#6` `KEY CONFIG` panel (`けってい/キャンセル/メニュー/めくり/デフォルト/やめる/これでOK` + prompt). | Key config screen. |
 | `D/MAP/BUTASHOP.AMI` | `#0..#10` shop van signs (`貧乏の味方 格安331`, `健康的 娘`, `⇒ 出口`, `盗み食い厳禁`, `ぶた～い最高!` — confirmed in-game via `work/states/shop.png`), `#15` font copy, `#52..#81` 30 feed strips, `#83` `もちぶ～/合計/すべてOK`. | Feed shop. |
 | `D/MAP/CERE_01.AMI` | `#0..#3` cardboard podium (`みかん` box label, optional/minor). | `#4..#15` wooden/silver/gold podiums (no JP text). |
-| `D/MAP/CERE_02.AMI` | `#1..#4` `優勝/2位/3位/着外`, `#5..#8` `1着/2着/3着/着外`, `#9..#39` 30 feed strips, `#52..#142` 91 race banners, `#143` font copy. | Verify `#144..#160` in phase 6 (small/dup?). |
+| `D/MAP/CERE_02.AMI` | `#1..#4` `優勝/2位/3位/着外`, `#5..#8` `1着/2着/3着/着外`, `#9..#39` 30 feed strips, `#52..#141` 90 race banners. | `#142` `OPEN` already English; `#143..#156` are palette strips. |
 | `D/MAP/MCGRAPH.AMI` | `#0` BG w/ title logo corner, `#13` `空` badge, `#14` `NO USE` (already EN), `#15` font copy. | Memory card select screen. |
 | `D/MAP/OZZ.AMI` | `#0` betting screen (`ひいふうに入れてください` + labels), `#9..#38` 30 feed prize strips. | Betting / odds screen. |
 | `D/MAP/PADDOCK.AMI` | `#5` font copy; rest are paddock BG & pig walk sprites (no JP text). | Font copy only. |
-| `D/Z/K_MEM.AMI` | `#2` `コース選択`, `#4` `対戦モード`, `#6` `グレードセレクト`, `#9` `総合ポイント`, `#10` BG w/ logo corner, `#15` font copy (`640,0`), `#18..#19` `空`/`空空`, `#23..#28` 6 racecourse names, `#39` strategy box. | VS mode menus. |
+| `D/Z/K_MEM.AMI` | `#2` `コース選択`, `#4` `対戦モード`, `#6` `グレードセレクト`, `#9` `総合ポイント`, `#10` BG w/ logo corner, `#15` font copy (`640,0`), `#19` `空空` (`#18` `NO USE` already English), `#23..#28` 6 racecourse names, `#39` strategy box. | VS mode menus. |
 | `D/Z/K_RACE.AMI` | `#12` strategy box, `#13` `レースを選択してください / レース場から出る`, `#14` BG w/ logo corner, `#15` font copy, `#18` `短距離/中距離/長距離`, `#19` `決定/戻る`. | Race select menu. |
-| `D/Z/K_{HARU,NATU,AKI,FUYU}.AMI` | 6 racecourse hub BGs × 4 seasons = 24 TIMs (`外山/東豚/富士/鈴鹿/鳴門/中央 競豚場`, `豚券`, `padock`). | Fix `padock` → `Paddock` too. |
+| `D/Z/K_{HARU,NATU,AKI,FUYU}.AMI` | 6 racecourse hub BGs × 4 seasons = 24 TIMs (`競豚場` signs, names in `gfx/names.py` `COURSES`, `豚券`, `padock`). | Fix `padock` → `Paddock` too. |
 
 ## Not yet visually inspected (verify in phase 6/8)
 - `D/TIM/CHAR.AMI` (92 MB), `D/TIM/CHAR_V.AMI` (1.6 MB), `D/TIM/COURSE.AMI` (30 MB): appear to be 3D/sprite pig and racecourse textures; confirm no Japanese track banners during phase 2/8 emulator tour.

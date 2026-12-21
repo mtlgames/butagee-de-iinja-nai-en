@@ -38,6 +38,14 @@ class Insert(unittest.TestCase):
         self.assertEqual(len(check(insert.fill(54) + "i")), 1)
         self.assertEqual(len(check("a\nb")), 1)
 
+    def test_time_label_keeps_the_digit_bytes(self):
+        tbl, e = Table.load(extract.TBL_PATH), self.entries["exe_0056a4"]
+        raw = insert.encode_time(e, insert.TIME_LABEL, tbl, self.widths, lambda _: b"\x01\x80\x80")
+        insert.check_pokes(e, raw)
+        self.assertEqual(len(raw), 27)
+        with self.assertRaises(ValueError):
+            insert.encode_time(e, "hours", tbl, self.widths, lambda _: b"\x01\x80\x80")
+
     def test_long_pig_name_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp, self.assertRaises(ValueError):
             insert.patched_files({"exe_006628": "i" * 19}, Path(tmp))

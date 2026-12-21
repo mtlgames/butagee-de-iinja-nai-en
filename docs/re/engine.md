@@ -24,8 +24,9 @@ A string longer than its slot goes to the bank, and the slot holds the 3-byte re
   the style template and the upper halves as one shared ring, so a long line can't run out.
 - **Pig names** are centred by the game from `strlen`; six calls (`0x8005eee8`...`0x8005f450`) go to `name_len0` /
   `name_centre`. They read the slot itself, so a name must fit in 18 bytes (`insert.py` refuses more).
-- **Playtime label:** the game pokes fullwidth digits at fixed byte offsets (`TIME_DIGITS`); so does the BIOS save title
-  (`TITLE_DIGITS`).
+- **Playtime label:** the game pokes fullwidth digits at fixed byte offsets (`TIME_DIGITS`), 6 and 4 bytes apart. The
+  words between them are bank references that start and end with `{x:NN}` (`insert.py` `encode_time`), so they can be
+  any length. The BIOS save title has fixed digits too (`TITLE_DIGITS`), but the console draws it: no references.
 - **Yes/No rows:** the highlight is a fixed rectangle, so both words need `{x:NN}` under it.
 - **Paddock tables** are copied to the stack in fixed 19 and 77 byte rows; bank references survive the copy.
 - **BIOS save title and names:** drawn by the console's memory card screen, fullwidth only, same cell count as the

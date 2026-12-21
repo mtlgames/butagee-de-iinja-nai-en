@@ -3,7 +3,7 @@
 # Shots are sheets of the --ruler build: digits filling the budget exactly, a "|" on its last 3 px. Regenerate: docs/re/engine.md.
 # group	wrap	line_max	shot	lines	note
 barn_menu	px	100	work/qa/shots/menus.png	1	white bubble, 9 positions; centre with {c:98}
-time_label	px	168	work/qa/shots/saves.png	1	digits poked at fixed cells: copy the marker layout in insert.py
+time_label	px	288	work/qa/shots/saves.png	1	digits poked at fixed bytes: keep the layout of insert.py TIME_LABEL
 feed_desc_barn	px	288	work/qa/shots/menus.png	1	bottom strip, x 16
 feed_desc_shop	px	288	work/qa/shots/menus.png	1	bottom strip, x 16
 shop_choice:698	px	73	work/qa/shots/menus.png	1	bubble over the van; centre with {c:32}
@@ -35,6 +35,6 @@ race_bet_ui:778	px	54	work/qa/shots/race.png	1	a number starts at x 104
 race_bet_ui:780	px	114	work/qa/shots/race.png	1	prize digits can start at x 170
 race_bet_ui:790	px	18	work/qa/shots/race.png	1	digit: stays Japanese
 race_bet_ui:794	px	44	work/qa/shots/race.png	1	currency, x 260 at the furthest
-race_bet_ui:79c	px	18	work/qa/shots/race.png	1	drawn four times, 18 px apart
-race_bet_ui:7c8	px	18	work/qa/shots/race.png	1	between two numbers
+race_bet_ui:79c	px	18	work/qa/shots/race.png	1	dot, drawn four times, 18 px apart: stays as it is
+race_bet_ui:7c8	px	18	work/qa/shots/race.png	1	dash between two numbers: stays as it is
 race_bet_ui:7d8	px	18	work/qa/shots/race.png	1	between prize graphic and number

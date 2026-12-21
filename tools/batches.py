@@ -161,7 +161,11 @@ def width_problems(entry, en):
             insert.check_pokes(entry, insert.encode_bios(entry, en))
             return []
         widths = font.load()[0]
-        raw = insert.encode(en, insert.Table.load(insert.extract.TBL_PATH), widths)
+        tbl = insert.Table.load(insert.extract.TBL_PATH)
+        if entry["group"] == "time_label":
+            raw = insert.encode_time(entry, en, tbl, widths, lambda _: b"\x01\x80\x80")
+        else:
+            raw = insert.encode(en, tbl, widths)
         insert.check_pokes(entry, raw)
         if entry["group"] in insert.IN_SLOT and len(raw) >= entry["slot_len"]:
             return [f"{len(raw)} B, slot holds {entry['slot_len'] - 1}"]

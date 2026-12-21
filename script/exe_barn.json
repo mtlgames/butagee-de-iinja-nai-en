@@ -14,7 +14,7 @@
    "lui:0x8002d404"
   ],
   "jp": "　　　じかん　　ふん　　びょう",
-  "en": "　　　h {x:68}{x:68}　　m {x:122}　　s",
+  "en": "　　　{x:56}hours{x:95}　　{x:133}minutes{x:191}　　{x:230}seconds",
   "status": "done",
   "notes": "Duplicate #1 of playtime units (cf. exe_0056a4, exe_087428)"
  },
@@ -33,7 +33,7 @@
    "lui:0x8004c3c4"
   ],
   "jp": "　　　じかん　　ふん　　びょう",
-  "en": "　　　h {x:68}{x:68}　　m {x:122}　　s",
+  "en": "　　　{x:56}hours{x:95}　　{x:133}minutes{x:191}　　{x:230}seconds",
   "status": "done",
   "notes": "Duplicate #2 of playtime units (cf. exe_0056a4, exe_086a74)"
  },
@@ -503,7 +503,7 @@
   "group": "feed_desc_barn",
   "ptrs": [],
   "jp": "根性がたりないあなたへあいを　　",
-  "en": "Sending love to the gutless. Get some guts!",
+  "en": "Sending love to you who lack guts.",
   "status": "done",
   "notes": "Barn feed description (copy #1; copy #2 in MAP.BIN feed_desc_shop; entry 0 differs)"
  },
@@ -638,7 +638,7 @@
   "group": "feed_desc_barn",
   "ptrs": [],
   "jp": "これでいいの　　　　　　　　　　",
-  "en": "Yeah, this'll do just fine.",
+  "en": "This'll do.",
   "status": "done",
   "notes": "Barn feed description (copy #1; copy #2 in MAP.BIN feed_desc_shop; entry 0 differs)"
  },

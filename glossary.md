@@ -9,7 +9,9 @@ picture is drawn from it.
 - Romanisation source: official English, else an earlier fan patch, else Hepburn without macrons.
 - Credits: English.
 - Register / flavour: light comedy. Horse racing parodied with pigs: keep the pig joke in every name.
-- Abbreviations: full names and terms everywhere, prefer engine changes over shortening.
+- Abbreviations: full names and terms everywhere, prefer engine changes over shortening. Only exceptions, both forced by
+  the console's own memory card screen: the short pig names below, and `h` `m` `s` and no quotes around Butagee in
+  `exe_004594` (D10).
 
 ## Style rules
 - Punctuation map: 「」 -> "...", ．．． -> ..., ！？ -> !?, ～ (used as a long vowel) -> dropped.

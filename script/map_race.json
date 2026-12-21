@@ -13,8 +13,8 @@
   ],
   "jp": "０００００",
   "en": "",
-  "status": "todo",
-  "notes": ""
+  "status": "data",
+  "notes": "Digit template the game overwrites"
  },
  {
   "id": "map_00076c",
@@ -83,8 +83,8 @@
   ],
   "jp": "０",
   "en": "",
-  "status": "todo",
-  "notes": ""
+  "status": "data",
+  "notes": "Digit"
  },
  {
   "id": "map_000794",
@@ -123,8 +123,8 @@
   ],
   "jp": "．",
   "en": "",
-  "status": "todo",
-  "notes": ""
+  "status": "data",
+  "notes": "Dot, drawn four times before the result"
  },
  {
   "id": "map_0007a0",
@@ -175,8 +175,8 @@
   ],
   "jp": "－",
   "en": "",
-  "status": "todo",
-  "notes": ""
+  "status": "data",
+  "notes": "Dash between two pig numbers"
  },
  {
   "id": "map_0007cc",

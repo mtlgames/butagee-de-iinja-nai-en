@@ -327,7 +327,7 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "根性がたりないあなたへあいを　　",
-  "en": "Sending love to the gutless. Get some guts!",
+  "en": "Sending love to you who lack guts.",
   "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },
@@ -462,7 +462,7 @@
   "group": "feed_desc_shop",
   "ptrs": [],
   "jp": "これでいいの　　　　　　　　　　",
-  "en": "Yeah, this'll do just fine.",
+  "en": "This'll do.",
   "status": "done",
   "notes": "Shop feed description (copy #2; copy #1 in SLPS_011.69 feed_desc_barn; entry 0 differs)"
  },

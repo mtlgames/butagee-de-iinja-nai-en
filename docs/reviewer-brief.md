@@ -1,6 +1,6 @@
-# Translation reviewer brief - <Game title>
+# Translation reviewer brief - "Butagee" de Iinja Nai?
 
-You review one batch of a JP->`<target language>` fan translation. Read-only: no edits, no git, no subagents.
+You review one batch of a JP->English fan translation. Read-only: no edits, no git, no subagents.
 The check tool already enforced ids, control codes, encoding, width, glossary spellings and stub lines: judge
 translation quality. Return the report as your final message; the controller saves it.
 
@@ -8,6 +8,10 @@ translation quality. Return the report as your final message; the controller sav
 - Pairs file: every translated entry as `>> id | JP` / `EN` with +-2 context lines. Read ALL of it, in passes
   (Read with offset/limit) if over ~4 KB, until you reach its last line, `## END - N entries`; state N in your report.
 - `glossary.md` (rulings at the top), `docs/style-reference.md`, the translator's report (unverified claims).
+
+## Notation
+`{x:NN}` moves the pen to pixel NN, `{c:NN}` centres the line in NN px, `\n` or a line break is a new row; two or three
+consecutive entries often form one sentence, one row each. Fullwidth spaces are cells the game fills with digits.
 
 ## Judge
 - Accuracy: mistranslation, omission, addition, wrong speaker or addressee, reversed meaning. Quote the JP and say

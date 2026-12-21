@@ -31,6 +31,8 @@ IN_SLOT = {"time_label", "pig_name_main", "pig_name_all"}  # code writes into th
 TITLE_DIGITS = (0x22, 0x24, 0x2A, 0x2C, 0x30, 0x32, 0x38, 0x3A)  # poked by 0x8002e498
 TIME_DIGITS = (0, 2, 4, 12, 14, 20, 22)  # poked by 0x8002c74c / 0x8004c3a4
 PEN_RE = re.compile(r"\{x:(\d+)\}")
+TIME_RE = re.compile("\u3000{3}(\\{x:[^\u3000]+)\u3000{2}(\\{x:[^\u3000]+)\u3000{2}(\\{x:[^\u3000]+)")
+TIME_LABEL = "\u3000\u3000\u3000{x:56}hours{x:95}\u3000\u3000{x:133}minutes{x:191}\u3000\u3000{x:230}seconds"
 CENTRE_RE = re.compile(r"\{c:(\d+)\}")
 SPACE = b"\x81\x40"
 
@@ -120,6 +122,17 @@ def encode_bios(entry, text):
     return raw
 
 
+def encode_time(entry, text, tbl, widths, ref):
+    """The playtime label: the game writes digits at fixed bytes, too close together for English words, so each word is
+    a bank reference (ref(raw) -> 3 bytes) padded to its gap. Every word must start with {x:NN}: the padding moves the
+    pen."""
+    m = TIME_RE.fullmatch(text)
+    if not m:
+        raise ValueError(f"{entry['id']}: want 3 fullwidth spaces, {{x:NN}}word, 2, {{x:NN}}word, 2, {{x:NN}}word")
+    hours, minutes, seconds = (ref(encode(t, tbl, widths)) for t in m.groups())
+    return SPACE * 3 + hours.rjust(6) + SPACE * 2 + minutes.rjust(4) + SPACE * 2 + seconds
+
+
 def check_pokes(entry, raw):
     """Cells the game overwrites with digits must stay blank fullwidth cells at the same byte offsets."""
     offs = {"save_title": TITLE_DIGITS, "time_label": TIME_DIGITS}.get(entry["group"], ())
@@ -174,12 +187,15 @@ def patched_files(texts, tmp, disc=extract.DISC_ORIG):
     entries = {e["id"]: e for e in load_script()}
     files = {rel: bytearray((disc / rel).read_bytes()) for rel in (extract.EXE_REL, extract.MAP_REL)}
     widths, pix = font.load()
-    encoded = {}
+    encoded, times = {}, []
     for sid, text in texts.items():
         e = entries[sid]
         if e["status"] == "data":
             raise ValueError(f"{sid} is data, not text")
         raw = encode_bios(e, text) if e["group"] in BIOS_GROUPS else encode(text, tbl, widths)
+        if e["group"] == "time_label":
+            times.append(sid)  # needs the bank, which needs every other length first
+            continue
         check_pokes(e, raw)
         if len(raw) >= e["slot_len"] and e["group"] in BIOS_GROUPS | IN_SLOT:
             raise ValueError(f"{sid}: {len(raw)} B does not fit its {e['slot_len']} B slot")
@@ -199,6 +215,13 @@ def patched_files(texts, tmp, disc=extract.DISC_ORIG):
             raw = bank.ref(raw)
         end = len(raw) + 1 if e["group"] == "commentary" else slot  # the tail of a commentary slot is the bank's
         files[e["file"]][off:off + end] = raw.ljust(end, b"\0")
+    for sid in times:
+        e = entries[sid]
+        raw = encode_time(e, texts[sid], tbl, widths, bank.ref)
+        check_pokes(e, raw)
+        off, slot = int(e["off"], 16), e["slot_len"]
+        assert len(raw) < slot
+        files[e["file"]][off:off + slot] = raw.ljust(slot, b"\0")
 
     files[extract.EXE_REL] = assemble(bytes(files[extract.EXE_REL]), widths, tmp)
 
@@ -232,10 +255,11 @@ def marker_texts(ruler=False):
         elif e["group"] == "pig_name_bios":
             text = tag
         elif e["group"] == "time_label":
-            text = "\u3000\u3000\u3000h {x:68}{x:68}\u3000\u3000m {x:122}\u3000\u3000s"
+            text = TIME_LABEL
         elif ruler:
             _, px, lines = box_of(e, boxes)
-            text = "\n".join([fill(px)] * lines)
+            # commentary slots hold the bank in their tails: rule only the end of the line there
+            text = "\n".join([f"{{x:{px - 48}}}44444|" if e["group"] == "commentary" else fill(px)] * lines)
         else:
             text = f"[{tag}] The quick brown fox jumps over the lazy dog"
             text = text[:room] if room >= len(tag) + 2 else tag[:room]

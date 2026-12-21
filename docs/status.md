@@ -42,10 +42,16 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `docs/polish.md`. Every picture with Japanese lettering redrawn (`tools/gfx.py`, `gfx/plan.py`), including
     `COURSE.AMI` and other copies the survey had missed (`docs/re/graphics.md`); `tests/test_gfx.py` proves that only
     planned pixels change. Seen in the emulator: menus, barn, status, shop, a race from hub to podium, training, ending.
+    Review fixes (same day): numeral strokes left on the calendar pages for September to December and on the small
+    October/December calendars; `Configuration`; the playtime label in full words (`insert.py` `encode_time`), seen in
+    game on the load, save and VS entry screens; `h m s` in the BIOS title ruled as an exception (D10). The whole shipped
+    script was re-reviewed as it stands: `review.py all`, all 8 files Approved; story chapters `ok` again.
+    `docs/polish.md` was rebuilt from those reports.
   - VS passwords: the 92 kana became 92 distinct signs in the same cells (capitals and digits for hiragana, pink small
     letters and signs for katakana), so a Japanese password must be converted cell by cell (`gfx/plan.py` `keyboard`).
 - **Next:** Phase 7: write the one-command check (`tools/check.py` + `batches.py lint` + `box_gate.py` + `romdiff.py`
-  over the changed files) and put it in `docs/status.json`. Then phase 8's tour; not yet seen in game: calendar pages,
+  over the changed files, plus `qa_gate.py check work/qa/story/manifest.tsv work/qa/story/verdicts`, which phase 6's
+  recorded check leaves out) and put it in `docs/status.json`. Then phase 8's tour; not yet seen in game: calendar pages,
   race record, course records, won-race list, betting hall, Game Over, password entry, a race win, Triple Crown, the
   start/goal signs of the other courses, full credits, and the movies (`D/MOV/*.STR`, unwatched).
 - **Open bugs:** none.
@@ -54,4 +60,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (`0007a0`) and a non-zero prize were not reached; their budgets come from the losing page and the draw coordinates.
 - **Not verified:** keyboard input in the PCSX-Redux window. Its default bindings are set, but it only reads keys while
   focused, and Windows refused to give an unattended launch the focus. Headless pad input is what the tools use.
-- **Waiting on the user:** nothing.
+- **Not inspected:** `D/TIM/CHAR.AMI` (396 sheets), the two movies and the 216 voice clips; do it in phase 8 (voiced
+  movies need subtitles).
+- **Waiting on the user:** two non-blocking questions, defaults in use. The brush crest on the shop's tablecloth and the
+  tiny bottle and box labels in the van stay Japanese as scenery: redraw them? Is D10 (BIOS title `h m s`) fine?
