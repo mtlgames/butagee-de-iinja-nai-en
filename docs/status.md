@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 2. Debug tool, not started. Last build: none (`tools/build.py` comes in phase 3).
+- **Phase:** 3. Identity build, not started. Last build: none (`tools/build.py` comes in phase 3).
 - **Done:**
   - Phase 0 (2026-12-21): repo wired, emulator and disc tools fetched, dump hash recorded, original disc boots
     headless, pad input and Lua work, guard hook blocks the `sed -i` canary in session.
@@ -12,9 +12,16 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `MAP.BIN`, 0 in other overlays), custom 256×256 4bpp font atlas (18 identical copies, 61 kanji/symbols at
     `0x80096180`), and all TIM-drawn UI text across `.AMI` files (including 4× 91 race names, 4× 30 feed names,
     38× stat-up sheet, 11× `BARN01.AMI` identical blocks).
-- **Next:** Phase 2 (debug tool): inspect game state/scene machine in `SLPS_011.69` (and `MAP.BIN`/`EVENT.BIN`/`RACE.BIN`/`END_G.BIN`),
-  build `tools/debug/warp.lua` + `tools/debug/scenes.tsv` to reach barn, menus, shop, racecourse, races, minigames,
-  odds, ceremony, game over, and ending from a cold boot; verify `scene_states.py regen` exits 0.
+  - Phase 2 (2026-12-21): debug tool complete (`docs/re/scenes.md`, `tools/debug/warp.lua`, `tools/debug/scenes.tsv`,
+    `tools/debug/stringview.lua`, `tools/debug/save.py`, `tools/debug/save_layout.md`). Mapped master scene byte
+    `0x800c2768`, title ready flag `0x800bc0ac`, Barn submenu/cursor/exit (`0x800bff30`, `0x800be9ac`, `0x800be308`),
+    minigame selectors (`0x800c4930`, `0x800bdb9c`), and save struct (`0x800c3070`, `0x4d4` B, XOR checksum at
+    `blk+0x6fe` via `0x8002fed4`/`0x8002ffa0`). Verified `scene_states.py regen` exits 0 with 24/24 ok (22 scenes in
+    `work/states/` + `work/saves/base.mcd` and edited `work/saves/rich.mcd` loading with `money=99999`, `date=615`).
+    Verified `stringview.lua` renders swapped Shift-JIS text cleanly inside the game's own box and logs `TEXT <id>`.
+- **Next:** Phase 3 (identity build): write `tools/build.py` (calling `tools/check_rom.py` first) using `dumpsxiso`/
+  `mkpsxiso` v2.30 to unpack and repack `work/disc_orig` with no edits, and add a test proving `build/butagee_en.bin`
+  is byte-identical to the original disc.
 - **Open bugs:** none.
 - **Not verified:** keyboard input in the PCSX-Redux window. Its default bindings are set, but it only reads keys while
   focused, and Windows refused to give an unattended launch the focus. Headless pad input is what the tools use.

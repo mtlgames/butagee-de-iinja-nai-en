@@ -52,7 +52,7 @@ Every tile/TIM-drawn Japanese element found by inspecting all `.AMI` archives in
 | `D/MAP/BARN04.AMI` | `#0` status screen (`性別/気性/体重/満腹度/骨/根性/スピード/スタミナ/MAX`), `#1` race record card (`PI/PII/PIII/オープン/合計/対ライバル/勝/敗/獲得賞金/ぶ～`), `#5` `げーむおーばー`, `#6` `調教メニュー` (9 minigame names), `#7` intensity (`ぶたなり/それなり/めいっぱい`). | Status, record & training menus. |
 | `D/MAP/BARN07.AMI` | `#0..#3` barn BG (same `更衣室`/`りんご` as `BARN02.AMI`), `#4..#7` seasonal calendar corner icon (`月`). | Changing room / calendar. |
 | `D/MAP/BUTACONF.AMI` | `#0` BG w/ title logo corner, `#1` font copy, `#6` `KEY CONFIG` panel (`けってい/キャンセル/メニュー/めくり/デフォルト/やめる/これでOK` + prompt). | Key config screen. |
-| `D/MAP/BUTASHOP.AMI` | `#0..#10` shop van sign (`ぶた～い最高!` etc. — zoom in phase 6), `#15` font copy, `#52..#81` 30 feed strips, `#83` `もちぶ～/合計/すべてOK`. | Feed shop. |
+| `D/MAP/BUTASHOP.AMI` | `#0..#10` shop van signs (`貧乏の味方 格安331`, `健康的 娘`, `⇒ 出口`, `盗み食い厳禁`, `ぶた～い最高!` — confirmed in-game via `work/states/shop.png`), `#15` font copy, `#52..#81` 30 feed strips, `#83` `もちぶ～/合計/すべてOK`. | Feed shop. |
 | `D/MAP/CERE_01.AMI` | `#0..#3` cardboard podium (`みかん` box label, optional/minor). | `#4..#15` wooden/silver/gold podiums (no JP text). |
 | `D/MAP/CERE_02.AMI` | `#1..#4` `優勝/2位/3位/着外`, `#5..#8` `1着/2着/3着/着外`, `#9..#39` 30 feed strips, `#52..#142` 91 race banners, `#143` font copy. | Verify `#144..#160` in phase 6 (small/dup?). |
 | `D/MAP/MCGRAPH.AMI` | `#0` BG w/ title logo corner, `#13` `空` badge, `#14` `NO USE` (already EN), `#15` font copy. | Memory card select screen. |

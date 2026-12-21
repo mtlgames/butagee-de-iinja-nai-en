@@ -8,7 +8,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Check:    `python -X utf8 tools/check.py` (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/butagee_en.cue --out work/qa/smoke --frames 2600 --smoke` (until a build exists, use the original: `"rom/'Butagee' de Iinja Nai (Japan).cue"`)
 - Setup:    `python -X utf8 tools/check_setup.py` (doctor + smoke on the original disc)
-- Warp:     written in phase 2 (`tools/debug/warp.lua`, scenes in `tools/debug/scenes.tsv`; never ask the user to play to a scene)
+- Warp:     `tools/debug/warp.lua`, `tools/debug/scenes.tsv` (22 scenes + `work/saves/*.mcd` via `scene_states.py regen`; `tools/debug/stringview.lua` for in-box string viewer; `tools/debug/save.py` save editor)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; xdelta vs the .bin; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py`
 
