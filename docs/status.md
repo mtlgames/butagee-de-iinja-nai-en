@@ -84,8 +84,16 @@ Updated at the end of every session. Keep it to what the next session needs; his
   ticked (D11), README filled, xdelta (`-B` capped at 256 MiB: xdelta3 did not match source offsets past 512 MiB),
   re-apply identical, patchaudit ok. Skill `patchaudit.py` `filler` extended for periodic fill (`___DUMMY.DAT`), see
   `docs/skill-gotchas.md`.
-- **Next:** nothing required. The owner publishes (`gh release create` is never run by the agent). Optional: agent
-  playtest of every chapter on the release candidate (not run).
+- **Human QA (from 2026-12-24):** reports in `work/qa/human/`, fixed builds as `build/butagee_en_r<N>.cue`. 001: pig names
+  on the select screen (`D/E/SLE.AMI`) redrawn, in `r1` (sha1 `d637822a579e7fff3a90f02dd0a4e90ba6def86e`), verified by the
+  user; 7 of 11 names seen in game, not Anarai Roast, Black Porker, Mayano Pig, Yuri. 002: the barn radio (voice only)
+  has English subtitles, in `r2` (sha1 `81e249dc149e3d05f895de2ddddf17e065636841`), verified by the user:
+  2023 clips, 3210 lines, `docs/re/radio.md`. Seen in game: the first 40 s of programmes 0x01, 0x2c, 0x74, 0x76. The
+  Japanese is a machine transcript and nobody listened to it against the English; about 90 lines are guesses.
+  003 (open): the race commentary's voice needs subtitles too.
+- **Next:** finish human QA, then a new release: the v1.0 zip has neither the pig names nor the radio subtitles. It needs the main build
+  redone and `pig_select` re-toured (its case now presses confirm). The owner publishes (`gh release create` is never run by
+  the agent). Optional: agent playtest of every chapter on the release candidate (not run).
 - **Open bugs:** none.
 - **Not verified:** the BIOS memory card title: the console's card screen stays black in PCSX-Redux, so `save_title` and
   `pig_name_bios` are only held to the Japanese cell counts by `insert.py`, never seen. The winning-bet page

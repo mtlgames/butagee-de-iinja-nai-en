@@ -297,7 +297,13 @@ ranges:                             ; first code, count, first font cell
     .halfword 0, 0
 widths:
     .incbin WIDTHS_BIN
+    .align  4
+.relativeinclude on
+.include "subs.asm"
 .endarea
+
+.org 0x8001886C                 ; file name search: 434 names, not 435. The end marker "0" was searched too, and sorts
+    addiu   v0, zero, 0x1B2     ; before ___DUMMY.DAT, the last name: looking that one up ran off the table and crashed
 
 .org 0x8002E508                 ; memory card title: pig name one cell later, "Butagee" is longer than the Japanese
     addiu   a1, s0, 0x10
@@ -314,4 +320,13 @@ widths:
     jal     name_len0
 .org 0x8005F450
     jal     name_centre
+.close
+
+.open MAP_OUT, 0x800C4980       ; the barn radio's only calls of CHOOSE, STEP and PLAY
+.org 0x800C58F8
+    jal     sub_load
+.org 0x800C592C
+    jal     sub_frame
+.org 0x800C60F0
+    jal     sub_play
 .close

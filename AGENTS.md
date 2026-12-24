@@ -8,6 +8,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Check:    `python -X utf8 tools/check.py` (tests + lint; the pre-commit hook runs this)
 - Boxes:    `python -X utf8 tools/box_gate.py` (every English line against `docs/boxes.tsv`; `en` notation: `tools/insert.py`; engine: `docs/re/engine.md`)
 - Graphics: `python -X utf8 tools/gfx.py [D/S/SH.AMI ..] [--only 0-30]` (JP beside EN in `work/gfx/`; edit `gfx/plan.py`, `gfx/names.py`; `build.py` applies it)
+- Radio:    `python -X utf8 tools/subs.py check` (subtitles of the barn radio, `script/radio.tsv`; `docs/re/radio.md`, `docs/radio-brief.md`)
 - Text QA:  `python -X utf8 tools/batches.py check`; `python -X utf8 tools/review.py story` (run `batches.py chapters` first)
 - Shots:    `python -X utf8 tools/debug/shots.py SHEET.png CUE SCENE[:ROUTE]...` (parallel warps onto one sheet; `build.py --marker` / `--ruler` for QA builds)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/butagee_en.cue --out work/qa/smoke --frames 2600 --smoke` (until a build exists, use the original: `"rom/'Butagee' de Iinja Nai (Japan).cue"`)
@@ -18,7 +19,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 
 ## Paths
 - Original disc: `rom/'Butagee' de Iinja Nai (Japan).bin/.cue` (gitignored; one MODE2/2352 track; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). The name holds apostrophes and spaces: double-quote it in shells.
-- Tools (gitignored, this repo's own copies, all from the skill's `fetch_emu.py`; version and URL in each `SOURCE.txt`): `tools/pcsx/` PCSX-Redux QA fork (`--version qa-2`, https://github.com/mtlgames/pcsx-redux/releases/tag/qa-2), BIOS `tools/bios/scph5500.bin` (`psx-bios`), `tools/mkpsxiso/` v2.30, `tools/armips/` v0.11.0, `tools/xdelta3/` v3.1.0.
+- Tools (gitignored, this repo's own copies, from the skill's `fetch_emu.py` except pcsx; version and URL in each `SOURCE.txt`): `tools/pcsx/` PCSX-Redux upstream nightly 1047, unzipped by hand (not the qa-2 fork: Defender blocks it, D12), BIOS `tools/bios/scph5500.bin` (`psx-bios`), `tools/mkpsxiso/` v2.30, `tools/armips/` v0.11.0, `tools/xdelta3/` v3.1.0.
 - Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
 - Text: `script/`. Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
 

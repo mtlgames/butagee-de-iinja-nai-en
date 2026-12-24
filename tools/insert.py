@@ -16,6 +16,7 @@ sys.path.append(str(ROOT / "tools"))
 import extract
 import font
 import gfx
+import subs
 from tbl import Table
 
 ASM = ROOT / "asm" / "text.asm"
@@ -23,6 +24,7 @@ BOXES = ROOT / "docs" / "boxes.tsv"
 HOOK, HOOK_END = 0x80029F2C, 0x8002A6A8  # the draw routine plus the dead twin after it
 # Expected original bytes at fixed single-word hook sites in SLPS_011.69 (RAM -> little-endian bytes).
 HOOK_ORIG = {
+    0x8001886C: bytes.fromhex("b3010224"),  # addiu v0, zero, 0x1b3 (file name search: entries)
     0x8002E508: bytes.fromhex("0e000526"),  # addiu a1, s0, 0x0e (BIOS title pig name offset)
     0x8005EEE8: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #1a)
     0x8005EF28: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #1b)
@@ -31,6 +33,11 @@ HOOK_ORIG = {
     0x8005F408: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #3a)
     0x8005F450: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #3b)
     0x80096180: bytes.fromhex("92940000"),  # kanji entry 0 (白, unused; repurposed as ring state)
+}
+MAP_HOOK_ORIG = {  # the same for D/BIN/MAP.BIN: the barn radio
+    0x800C58F8: bytes.fromhex("6816030c"),  # jal CHOOSE 0x800c59a0
+    0x800C592C: bytes.fromhex("c616030c"),  # jal STEP 0x800c5b18
+    0x800C60F0: bytes.fromhex("0573000c"),  # jal PLAY 0x8001cc14
 }
 BANK = 0x6780  # file offset of the commentary table; asm/text.asm has the RAM address
 FONT_COPIES = 19
@@ -178,13 +185,14 @@ class Bank:
         return bytes((1, 0x80 | off >> 7, 0x80 | off & 0x7F))
 
 
-def assemble(exe, widths, tmp):
-    """Run armips over a copy of the EXE; return the patched bytes."""
+def assemble(exe, map_bin, widths, tmp):
+    """Run armips over copies of the EXE and MAP.BIN; return the patched bytes of both."""
     tmp.mkdir(parents=True, exist_ok=True)
-    out, wbin = tmp / "hook.exe", tmp / "widths.bin"
+    out, map_out, wbin = tmp / "hook.exe", tmp / "hook_map.bin", tmp / "widths.bin"
     out.write_bytes(exe)
+    map_out.write_bytes(map_bin)
     wbin.write_bytes(bytes(widths))
-    names = [("EXE_OUT", out), ("WIDTHS_BIN", wbin)]
+    names = [("EXE_OUT", out), ("MAP_OUT", map_out), ("WIDTHS_BIN", wbin)]
     cmd = [str(ROOT / "tools/armips/armips.exe" if sys.platform == "win32" else ROOT / "tools/armips/armips"),
            str(ASM), "-erroronwarning"]
     for name, path in names:
@@ -192,7 +200,7 @@ def assemble(exe, widths, tmp):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         sys.exit(f"armips failed:\n{r.stdout}{r.stderr}")
-    return out.read_bytes()
+    return out.read_bytes(), map_out.read_bytes()
 
 
 def patched_files(texts, tmp, disc=extract.DISC_ORIG, writes=None):
@@ -208,6 +216,9 @@ def patched_files(texts, tmp, disc=extract.DISC_ORIG, writes=None):
         foff = ram - extract.EXE_BASE + extract.EXE_HDR
         got = exe_orig[foff:foff + len(want)]
         assert got == want, f"SLPS_011.69 hook site {ram:#x} (file {foff:#x}): expected {want.hex()}, got {got.hex()}"
+    for ram, want in MAP_HOOK_ORIG.items():
+        got = orig_files[extract.MAP_REL][ram - extract.OV_BASE:][:4]
+        assert got == want, f"MAP.BIN hook site {ram:#x}: expected {want.hex()}, got {got.hex()}"
     files = {rel: bytearray(data) for rel, data in orig_files.items()}
     def put(rel, off, data, writer):
         if writes is not None:
@@ -251,7 +262,9 @@ def patched_files(texts, tmp, disc=extract.DISC_ORIG, writes=None):
         assert len(raw) < slot
         put(e["file"], off, raw.ljust(slot, b"\0"), sid)
 
-    files[extract.EXE_REL] = assemble(bytes(files[extract.EXE_REL]), widths, tmp)
+    files[extract.EXE_REL], files[extract.MAP_REL] = assemble(bytes(files[extract.EXE_REL]),
+                                                              bytes(files[extract.MAP_REL]), widths, tmp)
+    files[subs.DUMMY_REL] = subs.build((disc / subs.DUMMY_REL).stat().st_size, disc=disc)
 
     atlas = (disc / FONT_AMI).read_bytes()[FONT_OFF:FONT_OFF + 0x8000]
     new_atlas, copies = font.patch_atlas(atlas, pix), 0

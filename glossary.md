@@ -26,6 +26,10 @@ picture is drawn from it.
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
 | 涼子 | Ryoko | | the heroine | |
+| 白石涼子 / リョーコ | Ryoko Shiraishi | | radio serial | |
+| 白石養豚場 | Shiraishi Pig Farm | | radio serial | |
+| 豚っていいとも | It's Okay to Oink! | | title of the radio serial, after the TV show 笑っていいとも | |
+| PRA豚競走協会 | the PRA, the Pig Racing Association | | radio serial's sponsor, after the JRA | |
 | ナリタブ～ / ナリタブー | Narita Boo / Narita | | after Narita Brian; short form: 9-cell BIOS title only | Narita Bu |
 | フジキントン | Fuji Kinton / Kinton | | after Fuji Kiseki; short form: BIOS title only | |
 | サクラ | Sakura | | | |
