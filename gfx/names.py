@@ -127,6 +127,7 @@ PIGS = ["Narita Boo", "Fuji Kinton", "Sakura", "Mayano Pig", "Anarai Roast", "Yu
         "Black Porker", "Bubble Pork Fellow", "Boo Boo Z", "Strawberry Pinkboo", "Let's & Boo", "Speed Booy",
         "Twin Turboo", "Meiner Boot", "Giga Boon", "Pikaboo"]
 CR_PIGS = [7, 1, 2, 3, 4, 5, 6, 0] + list(range(8, 18)) + list(range(18))  # D/S/CR.AMI #2..#37
+SLE_PIGS = {0: 4, 1: 9, 2: 8, 3: 6, 4: 1, 5: 3, 6: 0, 7: 2, 8: 5, 9: 10, 11: 7}  # D/E/SLE.AMI picture: PIGS number
 
 COURSES = {"外山": "Toyama", "東": "Azuma", "富士": "Fuji", "鈴鹿": "Suzuka", "錦乃": "Nishikino", "中央": "Chuo"}
 CR_COURSES = ["中央", "東", "富士", "鈴鹿", "錦乃", "外山"]  # D/S/CR.AMI #38..#43

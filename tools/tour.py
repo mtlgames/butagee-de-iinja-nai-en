@@ -48,7 +48,8 @@ RACE_ROUTE = (
 CASES = {
     # Front-end
     "title": dict(scene="title", extra_frames=200, shots="2600,2750", cols=2, zoom=2),
-    "pig_select": dict(scene="pig_select", extra_frames=400, shots="2900,3100,3300,3450", cols=2, zoom=2),
+    # the pig's name shows only after confirm
+    "pig_select": dict(scene="pig_select", route="8 circle;150 -", shots="2900,3100,3240", cols=2, zoom=2),
     "config": dict(
         scene="config",
         route="8 circle;150 -;8 down;20 -;8 down;20 -;8 circle;150 -",

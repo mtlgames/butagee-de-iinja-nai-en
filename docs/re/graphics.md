@@ -11,6 +11,10 @@
 > all 11 blocks (barn background, calendar corner) and `D/K/CEREM.AMI` (11 blocks of 8, not one). `CHAR.AMI` is 396
 > sheets of one size and was only counted; `CHAR_V.AMI` was looked at: pig sprites, no text.
 > The movies (`D/MOV/*.STR`) are still unwatched.
+>
+> Missed until human QA report 001 (2026-12-24): `D/E/SLE.AMI` #0-#9, #11 (`128×32` 8bpp), the 11 pig names shown
+> after you confirm a pig on the select screen. `disc.md` called the file non-TIM, so nobody rendered it. A sweep that
+> day of every other archive found no further file with TIMs that this survey or `gfx/plan.py` doesn't name.
 
 Every tile/TIM-drawn Japanese element found by inspecting all `.AMI` archives in `work/disc_orig/`. Most files are uncompressed back-to-back PS1 TIMs (`tag=0x10`); sizes and indices below are **verified** from the rendered contact sheets in `work/qa/survey/` and `work/qa/survey2/`.
 

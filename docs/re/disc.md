@@ -47,7 +47,8 @@ Most `.AMI` files are **uncompressed back-to-back standard PS1 TIM images** (tag
 - `D/TIM/CHAR_V.AMI`: 1,667,072 B, 11 × 4bpp TIMs starting at `0x10800`, stride `0x25000` (guess: pig sprite textures).
 - `D/TIM/CHAR.AMI`: 92,454,912 B, starts with `0xff` padding; TIMs at `0x31800`, `0x5a000`, `0x82800`, etc. (guess: 3D/sprite pig character sheets).
 - `D/TIM/COURSE.AMI`: 30,375,936 B, raw/TIM course textures (TIM headers from `0x200`).
-- `D/E/BRI.AMI` (24,640 B), `D/E/SLE.AMI` (151,520 B), `D/E/VIC.AMI` (20,104 B): non-TIM data (`SLE.AMI` has TIMs from `0x800`; `VIC.AMI` loaded before `voice_load_ok`).
+- `D/E/SLE.AMI` (151,520 B): 14 TIMs from `0x800`, the pig select screen (`graphics.md`).
+- `D/E/BRI.AMI` (24,640 B), `D/E/VIC.AMI` (20,104 B): non-TIM data (`VIC.AMI` loaded before `voice_load_ok`).
 
 ## Audio & video streams (verified headers)
 - `D/AVOI/V000.STR`..`V215.STR`: 216 files (289.8 MB), 2336-byte Mode 2 XA voice streams.

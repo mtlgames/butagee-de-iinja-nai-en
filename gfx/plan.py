@@ -683,6 +683,9 @@ def plan(disc):
         13: lines([(11, "Choose a race"), (137, "Leave the racecourse")], 40, 215, 14, align="c"),
         18: lines([(8, "Sprint"), (24, "Middle"), (40, "Long")], 1, 47, 14, fill=(16, 41, 222), align="c", weight=600),
         19: many(lines([(11, "OK")], 5, 37, 14), lines([(11, "Back")], 54, 90, 14))}
+    # The name over the pig you pick: white with a blue glow that fades out (the glow's colours blend with the barn).
+    out["D/E/SLE.AMI"] = {n: outlined(names.PIGS[i], 23, WHITE, [((0, 32, 148), 1), ((0, 16, 90), 2), ((0, 0, 32), 3)], dy=-2)
+                          for n, i in names.SLE_PIGS.items()}
     for season in ("HARU", "NATU", "AKI", "FUYU"):
         out[f"D/Z/K_{season}.AMI"] = {n: hub(c) for n, c in enumerate(names.HUB_COURSES)}
 
