@@ -19,4 +19,5 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 | [graphics.md](graphics.md) | Full graphics-text survey across all `.AMI` archives, multi-copy asset matrix | verified (`D/TIM/` & `.STR` to confirm in tour) |
 | [scenes.md](scenes.md) | Top-level dispatcher, `0x800c2768` scene IDs, Barn submenus, minigame IDs, save struct base | verified (`work/states/`, 22 scenes + 2 saves) |
 | [radio.md](radio.md) | Barn radio: programme bytecode, voice clips, clip clock, subtitle engine and data | verified in game (`work/qa/hq002_t5`) |
+| [voices.md](voices.md) | Every caller that plays a voice clip, and which have no English yet | static search and transcripts; not listened to in game |
 | [race-voice.md](race-voice.md) | Race commentary: voice tables, heap and VRAM gaps in a race, subtitle engine and data | verified in game (single race, VS race) |

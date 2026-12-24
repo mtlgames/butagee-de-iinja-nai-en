@@ -94,10 +94,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (sha1 `e63ec5b5adcf85a1fee9081dba2329386db37a7c`): 1901 clips, 2534 lines,
   `docs/re/race-voice.md`. Seen in game: single race (snow), VS Open race, VS P1 race. Also a machine transcript; pig names
   were checked against the game's table order where a table has one entry per pig. No Triple Crown race was seen.
-- **Next:** finish human QA, then a new release: the v1.0 zip has neither the pig names nor the radio and race subtitles. It needs the main build
+  Pig select voices (user's request, D15): 11 slogans and the prompt have subtitles, in `r4`
+  (sha1 `e26415c9e0f93f782302e2860904b4a65399cf50`), all seen in game; waits for the user's check. `docs/re/voices.md`.
+- **Next:** finish human QA, then a new release: the v1.0 zip has neither the pig names nor any of the subtitles. It needs the main build
   redone and `pig_select` re-toured (its case now presses confirm). The owner publishes (`gh release create` is never run by
   the agent). Optional: agent playtest of every chapter on the release candidate (not run).
-- **Open bugs:** none.
+- **Open bugs:** none. About 70 spoken menu and shop lines stay without subtitles (D15).
 - **Not verified:** the BIOS memory card title: the console's card screen stays black in PCSX-Redux, so `save_title` and
   `pig_name_bios` are only held to the Japanese cell counts by `insert.py`, never seen. The winning-bet page
   (`0007a0`), non-zero prize, populated Races Won list, Game Over / buy-back (`SO.AMI`), Triple Crown banners

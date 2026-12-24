@@ -70,6 +70,12 @@ def race_voices(disc=DISC):
     return sorted(v for v in found if 0 < v < (0x80090532 - REMAP) // 2 and v != 0xFF)
 
 
+def select_voices(disc=DISC):
+    """Voice numbers of the pig select screen: its table of slogans, 1 = no pig there, and the prompt after them."""
+    exe = (disc / "SLPS_011.69").read_bytes()
+    return sorted({v for v in struct.unpack_from("<14i", exe, 0x80096AE0 - EXE_BASE) if v != 1} | {0x7FE})
+
+
 def wav(sectors, path, rate=16000):
     with tempfile.NamedTemporaryFile(suffix=".str", delete=False) as t:
         t.write(b"".join(SYNC + s for _, s in sectors))

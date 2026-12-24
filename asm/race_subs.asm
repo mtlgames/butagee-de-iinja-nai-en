@@ -1,5 +1,6 @@
-; Subtitles for the race commentary (docs/re/radio.md). tools/race_subs.py appends the data to this code and stores the
-; block in the dummy file at RACE_OFF; race_load (subs.asm) reads it to SUBS before the race.
+; Subtitles for the race commentary and the pig select screen (docs/re/race-voice.md). tools/race_subs.py appends each
+; one's data to this code and stores the blocks in the dummy file at RACE_OFF and SELECT_OFF; race_load and select_load
+; (subs.asm) read them to SUBS before the scene.
 ; The race has no font in VRAM and no room for one: a line is composed in RAM when it starts and sent each frame as
 ; four small images to gaps between the textures. The start-gate intro draws none: its voice reads out the title on the screen.
 RS_GLYPHS equ SUBS + 0x600      ; 96 cells, 16x18 4bpp, outline included: 144 bytes each
@@ -42,11 +43,17 @@ race_draw:                      ; in place of the last layer's DrawOTag (table):
     lui     a1, hi(VS_MODE)
     lw      a1, lo(VS_MODE)(a1)
     lui     t0, hi(rs_single)
-    beqz    a1, @@set
+    beqz    a1, rs_over
     addiu   a1, t0, lo(rs_single)
     lui     a1, hi(rs_vs)
+    b       rs_over
     addiu   a1, a1, lo(rs_vs)
-@@set:
+
+select_draw:                    ; the same for the only DrawOTag of the pig select screen
+    lui     a1, hi(rs_select)
+    addiu   a1, a1, lo(rs_select)
+
+rs_over:                        ; a0 the game's table, a1 the set to draw with
     addiu   sp, sp, -0x20
     sw      ra, 0x18(sp)
     sw      a1, 0x14(sp)
@@ -222,36 +229,38 @@ rs_shown:                       ; the cue in VRAM
     .word   RS_BUF + RS_TILE * n
 .endmacro
 
-.macro rs_sprite, next, tx, ty, x, y, clut_x
+.macro rs_sprite, next, tx, ty, x, y, clut_x, clut_y
     .word   0x05000000 | (next & 0xFFFFFF)
     .word   0xE1000000 | (ty >> 8 << 4) | (tx >> 6)
     .word   0x65808080
     .halfword x, y
     .byte   (tx & 63) * 4, ty & 255
-    .halfword 500 << 6 | clut_x >> 4
+    .halfword clut_y << 6 | clut_x >> 4
     .halfword 160, 18
 .endmacro
 
-.macro rs_set, set, clut_x, x1, y1, x2, y2, x3, y3, x4, y4 ; images, then the finished packets: nothing in them changes
-    .halfword clut_x, 500, 16, 1
+.macro rs_set, set, y, clut_x, clut_y, x1, y1, x2, y2, x3, y3, x4, y4 ; images, then the finished packets: nothing in them changes
+    .halfword clut_x, clut_y, 16, 1
     .word   rs_palette
     rs_image x1, y1, 0
     rs_image x2, y2, 1
     rs_image x3, y3, 2
     rs_image x4, y4, 3
     .word   0
-    rs_sprite set + RS_LIST + 0x18, x1, y1, 0, RS_Y, clut_x
-    rs_sprite set + RS_LIST + 0x30, x2, y2, 160, RS_Y, clut_x
-    rs_sprite set + RS_LIST + 0x48, x3, y3, 0, RS_Y + 17, clut_x
-    rs_sprite 0xFFFFFF, x4, y4, 160, RS_Y + 17, clut_x
+    rs_sprite set + RS_LIST + 0x18, x1, y1, 0, y, clut_x, clut_y
+    rs_sprite set + RS_LIST + 0x30, x2, y2, 160, y, clut_x, clut_y
+    rs_sprite set + RS_LIST + 0x48, x3, y3, 0, y + 17, clut_x, clut_y
+    rs_sprite 0xFFFFFF, x4, y4, 160, y + 17, clut_x, clut_y
 .endmacro
 
     ; corners of the pigs' pages, words 24-63 of the last 32 rows: only the wide poses reach in, to word 40
 rs_single:
-    rs_set  rs_single, 736, 728, 480, 792, 480, 856, 480, 920, 480
+    rs_set  rs_single, RS_Y, 736, 500, 728, 480, 792, 480, 856, 480, 920, 480
     ; VS mode packs other sheets, one per pig, and leaves these gaps
 rs_vs:
-    rs_set  rs_vs, 640, 384, 480, 448, 480, 640, 448, 640, 466
+    rs_set  rs_vs, RS_Y, 640, 500, 384, 480, 448, 480, 640, 448, 640, 466
+rs_select:                      ; x 704-863, rows 144-239 are blank all through the scene and no packet of it reads them
+    rs_set  rs_select, SUB_Y, 704, 228, 704, 176, 768, 176, 704, 194, 768, 194
 
 rs_palette:                     ; clear, outline, then 14 greys up to white
     .halfword 0, 0x8000

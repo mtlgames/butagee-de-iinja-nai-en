@@ -28,6 +28,10 @@ HOOK, HOOK_END = 0x80029F2C, 0x8002A6A8  # the draw routine plus the dead twin a
 HOOK_ORIG = {
     0x8001886C: bytes.fromhex("b3010224"),  # addiu v0, zero, 0x1b3 (file name search: entries)
     0x8002E508: bytes.fromhex("0e000526"),  # addiu a1, s0, 0x0e (BIOS title pig name offset)
+    0x80037C48: bytes.fromhex("f2e1000c"),  # jal 0x800387c8 (pig select, after its loads)
+    0x800387B0: bytes.fromhex("e1dd010c"),  # jal DrawOTag 0x80077784 (pig select)
+    0x8003A190: bytes.fromhex("0573000c"),  # jal PLAY 0x8001cc14 (pig select, slogan)
+    0x8003A6E4: bytes.fromhex("0573000c"),  # jal PLAY 0x8001cc14 (pig select, prompt)
     0x8005EEE8: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #1a)
     0x8005EF28: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #1b)
     0x8005F060: bytes.fromhex("9db6010c"),  # jal strlen (pig name centring #2a)
@@ -274,8 +278,9 @@ def patched_files(texts, tmp, disc=extract.DISC_ORIG, writes=None):
     files[extract.EXE_REL], files[extract.MAP_REL], files[RACE_REL], race_code = assemble(
         bytes(files[extract.EXE_REL]), bytes(files[extract.MAP_REL]), race_bin, widths, tmp)
     dummy = bytearray(subs.build((disc / subs.DUMMY_REL).stat().st_size, disc=disc))
-    race = race_subs.block(race_code, subs.load(race_subs.TSV), radio.Radio(disc), widths, pix)
-    dummy[race_subs.OFFSET:race_subs.OFFSET + race_subs.SIZE] = race.ljust(race_subs.SIZE, b"\0")
+    for tsv, off, size in race_subs.BLOCKS:
+        data = race_subs.block(race_code, subs.load(tsv), radio.Radio(disc), widths, pix, size)
+        dummy[off:off + size] = data.ljust(size, b"\0")
     files[subs.DUMMY_REL] = bytes(dummy)
 
     atlas = (disc / FONT_AMI).read_bytes()[FONT_OFF:FONT_OFF + 0x8000]

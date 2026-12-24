@@ -8,7 +8,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Check:    `python -X utf8 tools/check.py` (tests + lint; the pre-commit hook runs this)
 - Boxes:    `python -X utf8 tools/box_gate.py` (every English line against `docs/boxes.tsv`; `en` notation: `tools/insert.py`; engine: `docs/re/engine.md`)
 - Graphics: `python -X utf8 tools/gfx.py [D/S/SH.AMI ..] [--only 0-30]` (JP beside EN in `work/gfx/`; edit `gfx/plan.py`, `gfx/names.py`; `build.py` applies it)
-- Radio:    `python -X utf8 tools/subs.py check` (subtitles of the barn radio, `script/radio.tsv`; `docs/re/radio.md`, `docs/radio-brief.md`); `tools/race_subs.py check` for the race commentary (`script/race.tsv`; `docs/re/race-voice.md`)
+- Radio:    `python -X utf8 tools/subs.py check` (subtitles of the barn radio, `script/radio.tsv`; `docs/re/radio.md`, `docs/radio-brief.md`); `tools/race_subs.py check` for the race commentary and pig select (`script/race.tsv`, `script/select.tsv`; `docs/re/race-voice.md`, `docs/re/voices.md`)
 - Text QA:  `python -X utf8 tools/batches.py check`; `python -X utf8 tools/review.py story` (run `batches.py chapters` first)
 - Shots:    `python -X utf8 tools/debug/shots.py SHEET.png CUE SCENE[:ROUTE]...` (parallel warps onto one sheet; `build.py --marker` / `--ruler` for QA builds)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/butagee_en.cue --out work/qa/smoke --frames 2600 --smoke` (until a build exists, use the original: `"rom/'Butagee' de Iinja Nai (Japan).cue"`)

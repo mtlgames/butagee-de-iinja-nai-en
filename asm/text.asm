@@ -308,6 +308,15 @@ widths:
 .org 0x8002E508                 ; memory card title: pig name one cell later, "Butagee" is longer than the Japanese
     addiu   a1, s0, 0x10
 
+.org 0x80037C48                 ; pig select: first call after its loads, DrawOTag, PLAY of the slogans and of the prompt
+    jal     select_load
+.org 0x800387B0
+    jal     select_draw
+.org 0x8003A190
+    jal     race_play
+.org 0x8003A6E4
+    jal     race_play
+
 .org 0x8005EEE8
     jal     name_len0
 .org 0x8005EF28

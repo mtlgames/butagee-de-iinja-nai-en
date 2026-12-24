@@ -16,6 +16,8 @@ helps most.
 | Dialogue, story, commentary, feed ads | Translated |
 | Menus, items, system messages, memory card prompts | Translated |
 | Title screen, calendars, race names, stat sheets, credits (graphics with text) | Translated (redrawn) |
+| Barn radio, race commentary, pig select voices (voice only in the original) | English subtitles added; the Japanese was transcribed by machine, so some lines are guesses |
+| About 70 short spoken lines in menus and the shop | Left in Japanese, no subtitles |
 | VS passwords | Kana replaced by distinct signs; a Japanese password must be converted cell by cell |
 | Attract-mode tutorial video (`PIG_GAME.STR`: music only, captions baked into the footage) | Left in Japanese |
 | Brush crest on the shop tablecloth, tiny bottle and box labels in the van | Left in Japanese (scenery) |
@@ -41,7 +43,7 @@ Known issues: the BIOS memory card title uses `h m s` in the fixed cells (see `d
 Needs Python 3.12+ and your own dump of the Japanese game.
 
 ```sh
-git clone https://github.com/minhnhattonthat/butagee-de-iinja-nai-en
+git clone https://github.com/mtlgames/butagee-de-iinja-nai-en
 cd butagee-de-iinja-nai-en
 # copy your dump to: rom/'Butagee' de Iinja Nai (Japan).bin
 #   (574,189,056 bytes, SHA-1 1a9ea3c422c286ae5c9fa1b3f275e5829ad913e2; the build refuses any other dump, see rom.sha1)

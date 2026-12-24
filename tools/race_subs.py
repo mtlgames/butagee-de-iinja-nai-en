@@ -1,9 +1,10 @@
-"""race_subs.py: English subtitles of the race commentary, script/race.tsv -> one block in the dummy file (asm/race_subs.asm).
+"""race_subs.py: English subtitles of the race commentary, script/race.tsv, and of the pig select screen's voices,
+script/select.tsv -> a block each in the dummy file (asm/race_subs.asm).
 
     python -X utf8 tools/race_subs.py draft   # work/radio/asr.jsonl -> new rows of script/race.tsv, en empty
     python -X utf8 tools/race_subs.py check   # rows without English, reading speed, block size
 
-script/race.tsv has the columns of script/radio.tsv (tools/subs.py).
+Both have the columns of script/radio.tsv (tools/subs.py).
 """
 import struct
 import sys
@@ -18,6 +19,9 @@ import subs  # noqa: E402
 
 TSV = ROOT / "script" / "race.tsv"
 OFFSET, SIZE = 0x100000, 0x1B000  # RACE_OFF, RACE_SIZE in asm/subs.asm
+SELECT_TSV = ROOT / "script" / "select.tsv"
+SELECT_OFFSET, SELECT_SIZE = 0x11B000, 0x5000  # SELECT_OFF, SELECT_SIZE
+BLOCKS = (TSV, OFFSET, SIZE), (SELECT_TSV, SELECT_OFFSET, SELECT_SIZE)
 CODE, CELL_H = 0x600, 18
 FIRST_CODE = 0x80
 
@@ -62,8 +66,8 @@ def pack(lines):
     return [bytes(s) for s in seqs], [strings.get(c, b"") for c in range(FIRST_CODE, 0x100)]
 
 
-def block(code, rows, r, widths, pix):
-    """The race's bytes: code, font, dictionary, texts, cues."""
+def block(code, rows, r, widths, pix, size=SIZE):
+    """One scene's bytes: code, font, dictionary, texts, cues."""
     by_voice = {}
     for row in rows:
         by_voice.setdefault(int(row["voice"], 16), []).append(row)
@@ -92,8 +96,8 @@ def block(code, rows, r, widths, pix):
     data += struct.pack("<4H", 0xFFFF, 0, 0, 0)
     assert len(code) == CODE
     out = code + cells(pix) + data
-    if len(out) > SIZE:
-        raise ValueError(f"race subtitle block of {len(out)} B, room for {SIZE}")
+    if len(out) > size:
+        raise ValueError(f"subtitle block of {len(out)} B, room for {size}")
     return out
 
 
@@ -102,9 +106,11 @@ def main(argv):
         subs.draft(TSV, {f"{v:04x}" for v in radio.race_voices()})
     elif argv == ["check"]:
         widths, pix = font.load()
-        rows = subs.load(TSV)
-        todo = subs.report(rows)
-        print(f"race block {len(block(bytes(CODE), rows, radio.Radio(), widths, pix))} of {SIZE} B")
+        todo = []
+        for tsv, _, size in BLOCKS:
+            rows = subs.load(tsv)
+            todo += subs.report(rows)
+            print(f"{tsv.stem} block {len(block(bytes(CODE), rows, radio.Radio(), widths, pix, size))} of {size} B")
         return bool(todo)
     else:
         return __doc__

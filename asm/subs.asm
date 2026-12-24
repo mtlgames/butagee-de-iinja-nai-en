@@ -20,6 +20,9 @@ CLIP_LEFT equ 0x800B5C74
 MALLOC    equ 0x8001B800
 RACE_OFF  equ 0x100000          ; the race's block in the dummy file, after the radio's
 RACE_SIZE equ 0x1B000           ; the heap is free from 0x800EE400 to 0x8010B000 all through a race; RS_BUF follows
+SELECT_OFF equ 0x11B000         ; the pig select screen's block, after the race's; its own files start at 0x80147880
+SELECT_SIZE equ 0x5000
+SELECT_INIT equ 0x800387C8
 
 sub_load:                       ; in place of CHOOSE: also fetch the programme's subtitles
     addiu   sp, sp, -0x20
@@ -40,7 +43,17 @@ race_load:                      ; in place of the race's malloc of its commentar
     nop
     sw      v0, 0x14(sp)
     li      a2, RACE_OFF
+    b       sub_fetch
     li      a3, RACE_SIZE
+
+select_load:                    ; in place of the pig select screen's first call after its own files are in: fetch its block
+    addiu   sp, sp, -0x20
+    sw      ra, 0x18(sp)
+    jal     SELECT_INIT
+    nop
+    sw      v0, 0x14(sp)
+    li      a2, SELECT_OFF
+    li      a3, SELECT_SIZE
 
 sub_fetch:                      ; a2 offset, a3 bytes of the dummy file -> SUBS; returns for its caller, v0 = 0x14(sp)
     lui     a0, hi(sub_file)
