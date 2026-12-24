@@ -96,9 +96,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   were checked against the game's table order where a table has one entry per pig. No Triple Crown race was seen.
   Pig select voices (user's request, D15): 11 slogans and the prompt have subtitles, in `r4`
   (sha1 `e26415c9e0f93f782302e2860904b4a65399cf50`), all seen in game; waits for the user's check. `docs/re/voices.md`.
-- **Next:** finish human QA, then a new release: the v1.0 zip has neither the pig names nor any of the subtitles. It needs the main build
-  redone and `pig_select` re-toured (its case now presses confirm). The owner publishes (`gh release create` is never run by
-  the agent). Optional: agent playtest of every chapter on the release candidate (not run).
+- **Release v1.0 (2026-12-25, D16):** rebuilt with the pig names and all subtitles; same image as `r4`. All 35 English tour
+  sheets redone on it and reviewed (`work/qa/verdicts/`), `tools/release.py --version 1.0 --force` passes.
+- **Next:** the user checks pig select in game and makes the repo public (until then nobody else can download v1.0).
+  Optional: agent playtest of every chapter (not run).
 - **Open bugs:** none. About 70 spoken menu and shop lines stay without subtitles (D15).
 - **Not verified:** the BIOS memory card title: the console's card screen stays black in PCSX-Redux, so `save_title` and
   `pig_name_bios` are only held to the Japanese cell counts by `insert.py`, never seen. The winning-bet page
