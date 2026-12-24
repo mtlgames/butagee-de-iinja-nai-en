@@ -42,12 +42,16 @@ def pieces(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--model", default="large-v3")
+    ap.add_argument("--all", action="store_true", help="after the radio and the race commentary, every other voice")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--batch", type=int, default=8)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     r = radio.Radio()
     order = list(dict.fromkeys(v for p in range(1, 0x7A) for v in r.voices(p)))  # programme order
+    order += [v for v in radio.race_voices() if v not in order]
+    if args.all:
+        order += sorted(set(range(1, (0x80090532 - radio.REMAP) // 2)) - set(order))
     log = OUT / "asr.jsonl"
     done = {json.loads(line)["voice"] for line in log.read_text("utf-8").splitlines()} if log.exists() else set()
     todo = [v for v in order if f"{v:04x}" not in done][:args.limit]

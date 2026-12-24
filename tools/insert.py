@@ -16,6 +16,8 @@ sys.path.append(str(ROOT / "tools"))
 import extract
 import font
 import gfx
+import race_subs
+import radio
 import subs
 from tbl import Table
 
@@ -39,7 +41,13 @@ MAP_HOOK_ORIG = {  # the same for D/BIN/MAP.BIN: the barn radio
     0x800C592C: bytes.fromhex("c616030c"),  # jal STEP 0x800c5b18
     0x800C60F0: bytes.fromhex("0573000c"),  # jal PLAY 0x8001cc14
 }
-BANK = 0x6780  # file offset of the commentary table; asm/text.asm has the RAM address
+RACE_HOOK_ORIG = {  # D/BIN/RACE.BIN: the race commentary
+    0x800C6970: bytes.fromhex("e1dd010c"),  # jal DrawOTag 0x80077784
+    0x800D9390: bytes.fromhex("006e000c"),  # jal malloc 0x8001b800
+    0x800DA674: bytes.fromhex("0573000c"),  # jal PLAY 0x8001cc14
+}
+RACE_REL = "D/BIN/RACE.BIN"
+BANK = 0x6780 # file offset of the commentary table; asm/text.asm has the RAM address
 FONT_COPIES = 19
 FONT_AMI, FONT_OFF = "D/MAP/BUTACONF.AMI", 0x12E20 + 8 + 44 + 12
 
@@ -185,14 +193,13 @@ class Bank:
         return bytes((1, 0x80 | off >> 7, 0x80 | off & 0x7F))
 
 
-def assemble(exe, map_bin, widths, tmp):
-    """Run armips over copies of the EXE and MAP.BIN; return the patched bytes of both."""
+def assemble(exe, map_bin, race_bin, widths, tmp):
+    """Run armips over copies of the EXE, MAP.BIN and RACE.BIN; return the patched bytes of each and the race block's code."""
     tmp.mkdir(parents=True, exist_ok=True)
-    out, map_out, wbin = tmp / "hook.exe", tmp / "hook_map.bin", tmp / "widths.bin"
-    out.write_bytes(exe)
-    map_out.write_bytes(map_bin)
-    wbin.write_bytes(bytes(widths))
-    names = [("EXE_OUT", out), ("MAP_OUT", map_out), ("WIDTHS_BIN", wbin)]
+    names = [("EXE_OUT", tmp / "hook.exe"), ("MAP_OUT", tmp / "hook_map.bin"), ("RACE_BIN_OUT", tmp / "hook_race.bin"),
+             ("RACE_OUT", tmp / "race_subs.bin"), ("WIDTHS_BIN", tmp / "widths.bin")]
+    for (_, path), data in zip(names, (exe, map_bin, race_bin, b"", bytes(widths))):
+        path.write_bytes(data)
     cmd = [str(ROOT / "tools/armips/armips.exe" if sys.platform == "win32" else ROOT / "tools/armips/armips"),
            str(ASM), "-erroronwarning"]
     for name, path in names:
@@ -200,7 +207,7 @@ def assemble(exe, map_bin, widths, tmp):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         sys.exit(f"armips failed:\n{r.stdout}{r.stderr}")
-    return out.read_bytes(), map_out.read_bytes()
+    return tuple(path.read_bytes() for _, path in names[:4])
 
 
 def patched_files(texts, tmp, disc=extract.DISC_ORIG, writes=None):
@@ -216,9 +223,11 @@ def patched_files(texts, tmp, disc=extract.DISC_ORIG, writes=None):
         foff = ram - extract.EXE_BASE + extract.EXE_HDR
         got = exe_orig[foff:foff + len(want)]
         assert got == want, f"SLPS_011.69 hook site {ram:#x} (file {foff:#x}): expected {want.hex()}, got {got.hex()}"
-    for ram, want in MAP_HOOK_ORIG.items():
-        got = orig_files[extract.MAP_REL][ram - extract.OV_BASE:][:4]
-        assert got == want, f"MAP.BIN hook site {ram:#x}: expected {want.hex()}, got {got.hex()}"
+    race_bin = (disc / RACE_REL).read_bytes()
+    for rel, data, hooks in ((extract.MAP_REL, orig_files[extract.MAP_REL], MAP_HOOK_ORIG), (RACE_REL, race_bin, RACE_HOOK_ORIG)):
+        for ram, want in hooks.items():
+            got = data[ram - extract.OV_BASE:][:4]
+            assert got == want, f"{rel} hook site {ram:#x}: expected {want.hex()}, got {got.hex()}"
     files = {rel: bytearray(data) for rel, data in orig_files.items()}
     def put(rel, off, data, writer):
         if writes is not None:
@@ -262,9 +271,12 @@ def patched_files(texts, tmp, disc=extract.DISC_ORIG, writes=None):
         assert len(raw) < slot
         put(e["file"], off, raw.ljust(slot, b"\0"), sid)
 
-    files[extract.EXE_REL], files[extract.MAP_REL] = assemble(bytes(files[extract.EXE_REL]),
-                                                              bytes(files[extract.MAP_REL]), widths, tmp)
-    files[subs.DUMMY_REL] = subs.build((disc / subs.DUMMY_REL).stat().st_size, disc=disc)
+    files[extract.EXE_REL], files[extract.MAP_REL], files[RACE_REL], race_code = assemble(
+        bytes(files[extract.EXE_REL]), bytes(files[extract.MAP_REL]), race_bin, widths, tmp)
+    dummy = bytearray(subs.build((disc / subs.DUMMY_REL).stat().st_size, disc=disc))
+    race = race_subs.block(race_code, subs.load(race_subs.TSV), radio.Radio(disc), widths, pix)
+    dummy[race_subs.OFFSET:race_subs.OFFSET + race_subs.SIZE] = race.ljust(race_subs.SIZE, b"\0")
+    files[subs.DUMMY_REL] = bytes(dummy)
 
     atlas = (disc / FONT_AMI).read_bytes()[FONT_OFF:FONT_OFF + 0x8000]
     new_atlas, copies = font.patch_atlas(atlas, pix), 0

@@ -17,6 +17,9 @@ STEP      equ 0x800C5B18        ; MAP.BIN: run the programme one frame
 PLAY      equ 0x8001CC14        ; (voice, 0)
 CLIP_STATE equ 0x80093AFC       ; 3 = playing
 CLIP_LEFT equ 0x800B5C74
+MALLOC    equ 0x8001B800
+RACE_OFF  equ 0x100000          ; the race's block in the dummy file, after the radio's
+RACE_SIZE equ 0x1B000           ; the heap is free from 0x800EE400 to 0x8010B000 all through a race; RS_BUF follows
 
 sub_load:                       ; in place of CHOOSE: also fetch the programme's subtitles
     addiu   sp, sp, -0x20
@@ -26,14 +29,26 @@ sub_load:                       ; in place of CHOOSE: also fetch the programme's
     sw      v0, 0x14(sp)
     lui     v1, hi(SUB_VOICE)
     sw      zero, lo(SUB_VOICE)(v1)
+    sll     a2, v0, 13          ; * SUB_SIZE
+    b       sub_fetch
+    li      a3, SUB_SIZE
+
+race_load:                      ; in place of the race's malloc of its commentary state: also fetch race_subs.asm's block
+    addiu   sp, sp, -0x20
+    sw      ra, 0x18(sp)
+    jal     MALLOC
+    nop
+    sw      v0, 0x14(sp)
+    li      a2, RACE_OFF
+    li      a3, RACE_SIZE
+
+sub_fetch:                      ; a2 offset, a3 bytes of the dummy file -> SUBS; returns for its caller, v0 = 0x14(sp)
     lui     a0, hi(sub_file)
     addiu   a0, a0, lo(sub_file)
     lui     a1, hi(SUBS)
     addiu   a1, a1, lo(SUBS)
-    sw      zero, 0(a1)
-    sll     a2, v0, 13          ; * SUB_SIZE
     jal     LOAD_FILE
-    li      a3, SUB_SIZE
+    sw      zero, 0(a1)
 @@wait:
     jal     LOAD_BUSY
     nop

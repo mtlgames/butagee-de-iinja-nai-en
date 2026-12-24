@@ -19,11 +19,11 @@ import tim  # noqa: E402
 from skill import SKILL  # noqa: E402
 
 
-def _asm_ranges(exe_len, map_len, tmp):
-    """Derive every byte asm/text.asm touches in the EXE and in MAP.BIN by assembling onto inverted dummy buffers."""
-    z = insert.assemble(b"\x00" * exe_len, b"\x00" * map_len, [0xFF] * 96, tmp / "asm0")
-    f = insert.assemble(b"\xFF" * exe_len, b"\xFF" * map_len, [0x00] * 96, tmp / "asmf")
-    return _touched(z[0], f[0]), _touched(z[1], f[1])
+def _asm_ranges(sizes, tmp):
+    """Derive every byte asm/text.asm touches in the EXE, MAP.BIN and RACE.BIN by assembling onto inverted dummy buffers."""
+    z = insert.assemble(*(b"\x00" * n for n in sizes), [0xFF] * 96, tmp / "asm0")
+    f = insert.assemble(*(b"\xFF" * n for n in sizes), [0x00] * 96, tmp / "asmf")
+    return [_touched(a, b) for a, b in zip(z[:3], f[:3])]
 
 
 def _touched(z, f):
@@ -73,7 +73,9 @@ class RomDiffTests(unittest.TestCase):
         cls.files, cls.bank_used = insert.patched_files(cls.texts, cls.tmp / "asm", writes=cls.writes)
         cls.orig_exe = (extract.DISC_ORIG / extract.EXE_REL).read_bytes()
         cls.orig_map = (extract.DISC_ORIG / extract.MAP_REL).read_bytes()
-        cls.asm_ranges, cls.map_asm_ranges = _asm_ranges(len(cls.orig_exe), len(cls.orig_map), cls.tmp)
+        cls.orig_race = (extract.DISC_ORIG / insert.RACE_REL).read_bytes()
+        cls.asm_ranges, cls.map_asm_ranges, cls.race_asm_ranges = _asm_ranges(
+            [len(cls.orig_exe), len(cls.orig_map), len(cls.orig_race)], cls.tmp)
 
     @classmethod
     def tearDownClass(cls):
@@ -98,7 +100,7 @@ class RomDiffTests(unittest.TestCase):
             for ami in extract.DISC_ORIG.rglob("*.AMI")
             if atlas in ami.read_bytes()
         }
-        want_files = {extract.EXE_REL, extract.MAP_REL, subs.DUMMY_REL} | set(plans.keys()) | font_amis
+        want_files = {extract.EXE_REL, extract.MAP_REL, insert.RACE_REL, subs.DUMMY_REL} | set(plans.keys()) | font_amis
         self.assertEqual(set(self.files.keys()), want_files)
         for rel, data in self.files.items():
             self.assertEqual(len(data), (extract.DISC_ORIG / rel).stat().st_size, rel)
@@ -128,6 +130,11 @@ class RomDiffTests(unittest.TestCase):
         errs, ok = romdiff.check(self.orig_map, new_map, self.map_asm_ranges, map_writes)
         self.assertEqual(errs, [], "\n".join(errs[:20]))
         self.assertGreater(ok, 0)
+
+    def test_race_romdiff(self):
+        errs, _ = romdiff.check(self.orig_race, self.files[insert.RACE_REL], self.race_asm_ranges, [])
+        self.assertEqual(errs, [], "\n".join(errs[:20]))
+        self.assertEqual(sum(len(r) for r in self.race_asm_ranges), 4 * len(insert.RACE_HOOK_ORIG))
 
     def test_ami_changes_stay_in_planned_gfx_and_font(self):
         plans = gfx.plans(extract.DISC_ORIG)

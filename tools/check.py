@@ -12,6 +12,7 @@ STEPS = (
     ["tools/batches.py", "lint"],
     ["tools/box_gate.py"],
     ["tools/subs.py", "check"],
+    ["tools/race_subs.py", "check"],
     [str(Path(SKILL) / "scripts/qa_gate.py"), "check", "work/qa/story/manifest.tsv", "work/qa/story/verdicts"],
 )
 

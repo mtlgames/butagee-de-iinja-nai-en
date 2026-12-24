@@ -62,6 +62,14 @@ class Radio:
         return [(o // SECTOR, b[o:o + SECTOR]) for o in range(0, len(b), SECTOR) if b[o + 2] & 4 and b[o + 1] == ch]
 
 
+def race_voices(disc=DISC):
+    """Voice numbers of the race commentary: RACE.BIN's tables, read by its dispatcher 0x800d951c, and one fixed clip."""
+    race = (disc / "D/BIN/RACE.BIN").read_bytes()
+    a, b = 0x800E6794 - MAP_BASE, 0x800E7908 - MAP_BASE
+    found = {v for v, in struct.iter_unpack("<h", race[a:b])} | {0x1869}
+    return sorted(v for v in found if 0 < v < (0x80090532 - REMAP) // 2 and v != 0xFF)
+
+
 def wav(sectors, path, rate=16000):
     with tempfile.NamedTemporaryFile(suffix=".str", delete=False) as t:
         t.write(b"".join(SYNC + s for _, s in sectors))

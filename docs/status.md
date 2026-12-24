@@ -90,8 +90,11 @@ Updated at the end of every session. Keep it to what the next session needs; his
   has English subtitles, in `r2` (sha1 `81e249dc149e3d05f895de2ddddf17e065636841`), verified by the user:
   2023 clips, 3210 lines, `docs/re/radio.md`. Seen in game: the first 40 s of programmes 0x01, 0x2c, 0x74, 0x76. The
   Japanese is a machine transcript and nobody listened to it against the English; about 90 lines are guesses.
-  003 (open): the race commentary's voice needs subtitles too.
-- **Next:** finish human QA, then a new release: the v1.0 zip has neither the pig names nor the radio subtitles. It needs the main build
+  003 (fixed, committed on the user's word): the race commentary has English subtitles, in `r3`
+  (sha1 `e63ec5b5adcf85a1fee9081dba2329386db37a7c`): 1901 clips, 2534 lines,
+  `docs/re/race-voice.md`. Seen in game: single race (snow), VS Open race, VS P1 race. Also a machine transcript; pig names
+  were checked against the game's table order where a table has one entry per pig. No Triple Crown race was seen.
+- **Next:** finish human QA, then a new release: the v1.0 zip has neither the pig names nor the radio and race subtitles. It needs the main build
   redone and `pig_select` re-toured (its case now presses confirm). The owner publishes (`gh release create` is never run by
   the agent). Optional: agent playtest of every chapter on the release candidate (not run).
 - **Open bugs:** none.

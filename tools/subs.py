@@ -132,13 +132,13 @@ def build(size, rows=None, disc=radio.DISC):
     return bytes(data)
 
 
-def draft():
-    """Add a row per spoken sentence for every transcribed clip that has none yet; keep the rows that exist."""
-    rows = load() if TSV.exists() else []
+def draft(path, voices):
+    """Add a row per spoken sentence for every transcribed clip of voices that has none yet; keep the rows that exist."""
+    rows = load(path) if path.exists() else []
     have = {r["voice"] for r in rows}
     for line in ASR.read_text("utf-8").splitlines():
         c = json.loads(line)
-        if c["voice"] in have:
+        if c["voice"] in have or c["voice"] not in voices:
             continue
         have.add(c["voice"])
         part, start, end = "", None, 0
@@ -150,30 +150,37 @@ def draft():
             if word is not None:
                 start = a if start is None else start
                 part, end = part + word.replace("\t", " "), b
-    save(rows)
+    save(rows, path)
     print(f"{len(rows)} rows, {len(have)} clips")
 
 
-def check():
-    widths, _ = font.load()
-    rows, r = load(), radio.Radio()
+def report(rows):
+    """Print the lines that go by too fast; return the rows without English."""
     todo = [x for x in rows if not x["en"].strip()]
     fast = [x for x in rows if len(x["en"]) > 12 and
             len(x["en"]) / (float(x["end"]) - float(x["start"]) + HOLD) > MAX_CPS]
     for x in fast[:40]:
         print(f"fast\tv{x['voice']}\t{x['start']}-{x['end']}\t{x['en']}")
+    print(f"{len(rows)} rows, {len(todo)} without English, {len(fast)} over {MAX_CPS} characters/s")
+    return todo
+
+
+def check():
+    widths, _ = font.load()
+    rows, r = load(), radio.Radio()
+    todo = report(rows)
     by_voice = {}
     for x in rows:
         by_voice.setdefault(int(x["voice"], 16), []).append(x)
     sizes = [len(block(r.voices(p), by_voice, r, widths)) for p in range(1, PROGRAMMES)]
-    print(f"{len(rows)} rows, {len(todo)} without English, {len(fast)} over {MAX_CPS} characters/s, "
-          f"largest block {max(sizes)} of {BLOCK} B")
+    print(f"largest block {max(sizes)} of {BLOCK} B")
     return len(todo)
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["draft"]:
-        draft()
+        r = radio.Radio()
+        draft(TSV, {f"{v:04x}" for p in range(1, PROGRAMMES) for v in r.voices(p)})
     elif sys.argv[1:] == ["check"]:
         sys.exit(bool(check()))
     else:

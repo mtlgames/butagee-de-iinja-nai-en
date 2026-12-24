@@ -322,6 +322,17 @@ widths:
     jal     name_centre
 .close
 
+.include "race_subs.asm"
+
+.open RACE_BIN_OUT, 0x800C4980  ; the race: DrawOTag of its last layer, malloc of the commentary state, PLAY
+.org 0x800C6970
+    jal     race_draw
+.org 0x800D9390
+    jal     race_load
+.org 0x800DA674
+    jal     race_play
+.close
+
 .open MAP_OUT, 0x800C4980       ; the barn radio's only calls of CHOOSE, STEP and PLAY
 .org 0x800C58F8
     jal     sub_load
