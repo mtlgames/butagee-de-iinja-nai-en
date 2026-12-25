@@ -98,7 +98,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (sha1 `e26415c9e0f93f782302e2860904b4a65399cf50`), all seen in game; waits for the user's check. `docs/re/voices.md`.
 - **Release v1.0 (2026-12-25, D16):** rebuilt with the pig names and all subtitles; same image as `r4`. All 35 English tour
   sheets redone on it and reviewed (`work/qa/verdicts/`), `tools/release.py --version 1.0 --force` passes.
-  Published on GitHub, repo public.
+  Published on GitHub, repo public. Page screenshots (4, from the v1.0 image) are in `docs/screenshots/`.
 - **Next:** the user checks pig select and the race subtitles (report 003) in game on `build/butagee_en.cue`. Optional: agent playtest of every chapter (not run).
 - **Open bugs:** none. About 70 spoken menu and shop lines stay without subtitles (D15).
 - **Not verified:** the BIOS memory card title: the console's card screen stays black in PCSX-Redux, so `save_title` and
