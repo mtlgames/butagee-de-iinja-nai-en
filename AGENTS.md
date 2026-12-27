@@ -15,7 +15,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Setup:    `python -X utf8 tools/check_setup.py` (doctor + smoke on the original disc)
 - Warp:     `tools/debug/warp.lua`, `tools/debug/scenes.tsv` (22 scenes + `work/saves/*.mcd` via `scene_states.py regen`; `tools/debug/stringview.lua` for in-box string viewer; `tools/debug/save.py` save editor)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; xdelta vs the .bin; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py`
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"`
 
 ## Paths
 - Original disc: `rom/'Butagee' de Iinja Nai (Japan).bin/.cue` (gitignored; one MODE2/2352 track; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). The name holds apostrophes and spaces: double-quote it in shells.
